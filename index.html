@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>태준선생 성명학</title>
+<meta name="description" content="한글 이름만 넣으면 발음오행 상생·상극을 무료로 확인하고, 한자 원획을 넣으면 전통 81수리 4격까지 진단합니다. 로그인·앱 설치 없이 바로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="태준선생 성명학 — 무료 이름 풀이">
+<meta property="og:description" content="내 이름, 지금 괜찮을까? 10초 만에 발음오행·81수리 4격을 무료로 확인하세요.">
+<meta property="og:url" content="https://pkh70837083.github.io/naming/">
+<style>
+:root {
+  --ground: #F5F4F0;
+  --card: #FFFFFF;
+  --fill: #F0EFEA;
+  --line: #E4E2DA;
+  --text: #16181D;
+  --quiet: #5C626D;
+  --faint: #8C929C;
+  --key: #162436;
+  --on-key: #FFFFFF;
+  --gold: #B8872F;
+  --gold-bg: rgb(184 135 47 / .12);
+  --good: #15803D;
+  --good-bg: rgb(21 128 61 / .10);
+  --mid: #B45309;
+  --mid-bg: rgb(180 83 9 / .11);
+  --warn: #B91C1C;
+  --warn-bg: rgb(185 28 28 / .09);
+  --wood: #2D7A4D;
+  --fire: #C2410C;
+  --earth: #A16207;
+  --metal: #475569;
+  --water: #1D4ED8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0F1218;
+    --card: #171C26;
+    --fill: rgb(255 255 255 / .06);
+    --line: rgb(255 255 255 / .10);
+    --text: #F2F4F8;
+    --quiet: #AAB2C0;
+    --faint: #778091;
+    --key: #E8C06A;
+    --on-key: #12161E;
+    --gold: #E8C06A;
+    --gold-bg: rgb(232 192 106 / .14);
+    --good: #4ADE80;
+    --good-bg: rgb(74 222 128 / .14);
+    --mid: #FBBF24;
+    --mid-bg: rgb(251 191 36 / .14);
+    --warn: #F87171;
+    --warn-bg: rgb(248 113 113 / .14);
+    --wood: #6EE7A8;
+    --fire: #FB923C;
+    --earth: #FACC15;
+    --metal: #CBD5E1;
+    --water: #60A5FA;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 14px;
+}
+.header {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 18px;
+}
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+h1 {
+  margin: 0;
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tagline {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  min-width: 0;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .row-2 { grid-template-columns: 1.2fr 1fr; }
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+input[type="text"], input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 0;
+}
+.stroke-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+.stroke-grid.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+.stroke-item {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.stroke-char {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stroke-item input {
+  text-align: center;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 15px;
+}
+.toggle-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 0;
+  min-height: 44px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.btn-primary:active { transform: scale(.985); transition: transform 120ms ease-out; }
+.hint {
+  font-size: 12px;
+  color: var(--faint);
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+
+.verdict-box {
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+.verdict-box.good { background: var(--good-bg); }
+.verdict-box.mid { background: var(--mid-bg); }
+.verdict-box.warn { background: var(--warn-bg); }
+.verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.verdict-name {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge.good { background: var(--card); color: var(--good); }
+.badge.mid { background: var(--card); color: var(--mid); }
+.badge.warn { background: var(--card); color: var(--warn); }
+.verdict-msg {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 6px;
+}
+.el-node {
+  min-width: 78px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  text-align: center;
+}
+.el-char {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.el-meta {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.el-wood { color: var(--wood); }
+.el-fire { color: var(--fire); }
+.el-earth { color: var(--earth); }
+.el-metal { color: var(--metal); }
+.el-water { color: var(--water); }
+.arrow-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.arrow-chip.sangsaeng { color: var(--good); background: var(--good-bg); }
+.arrow-chip.sangguk { color: var(--warn); background: var(--warn-bg); }
+.arrow-chip.bihwa { color: var(--mid); background: var(--mid-bg); }
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.suri-card {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+.suri-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.suri-label { font-size: 13px; font-weight: 700; color: var(--quiet); }
+.suri-num { font-size: 18px; font-weight: 800; }
+.suri-grade {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.suri-grade.g { background: var(--good-bg); color: var(--good); }
+.suri-grade.m { background: var(--mid-bg); color: var(--mid); }
+.suri-grade.w { background: var(--warn-bg); color: var(--warn); }
+.suri-desc { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.points li {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rename-box {
+  background: var(--warn-bg);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+.rename-box h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--warn);
+}
+.steps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.hist-list {
+  display: grid;
+  gap: 8px;
+}
+.hist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  cursor: pointer;
+  min-height: 44px;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+}
+.hist-item:active { transform: scale(.985); }
+.hist-left { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.hist-right { font-size: 12px; font-weight: 700; }
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.link-btn.primary {
+  background: var(--key);
+  color: var(--on-key);
+}
+.disclaimer {
+  font-size: 12px;
+  color: var(--faint);
+  line-height: 1.55;
+  padding: 0 4px;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand-row">
+      <h1>태준선생 성명학</h1>
+      <span class="tagline">심플 · 직설 · 현실 진단</span>
+    </div>
+    <p class="subtitle">한글 이름만 넣으면 발음오행 흐름을 바로 진단합니다. 한자 원획을 함께 넣으면 전통 81수리 4격(원·형·이·정)까지 짚어, 좋으면 유지하고 아쉬우면 개명 검토 여부까지 솔직하게 알려 드립니다.</p>
+  </header>
+
+  <section class="card">
+    <div class="field">
+      <label for="nameInput">성 + 이름 (한글 2~4자)</label>
+      <input id="nameInput" type="text" maxlength="4" placeholder="예: 박태준" autocomplete="off">
+    </div>
+
+    <button id="toggleStroke" class="toggle-btn" type="button">＋ 한자 획수(원획) 같이 넣고 81수리 4격 보기</button>
+
+    <div id="strokeArea" class="hidden">
+      <div id="strokeInputs" class="stroke-grid"></div>
+      <p class="hint">※ 족보·옥편의 <strong>원획(원래 획수)</strong> 기준 숫자를 입력하세요. 예: 삼수변(氵)=4획, 초두머리(艹)=6획. 모르면 비워 두고 발음오행만 보셔도 됩니다.</p>
+    </div>
+
+    <button id="analyzeBtn" class="btn-primary" type="button">성명 풀이 보기</button>
+    <p id="errMsg" class="hint" style="color: var(--warn);"></p>
+  </section>
+
+  <section id="resultSection" class="card hidden">
+    <div id="verdictBox" class="verdict-box">
+      <div class="verdict-top">
+        <span id="resName" class="verdict-name"></span>
+        <span id="resBadge" class="badge"></span>
+      </div>
+      <p id="resSummary" class="verdict-msg"></p>
+    </div>
+
+    <h2 style="margin-top: 16px;">1. 발음오행 (음령오행) 흐름</h2>
+    <div id="flowWrap" class="flow"></div>
+    <ul id="phoneticNotes" class="points"></ul>
+
+    <div id="suriSection" class="hidden" style="margin-top: 18px;">
+      <h2>2. 전통 81수리 4격 (한자 원획 기준)</h2>
+      <div id="suriGrid" class="grid-4"></div>
+    </div>
+
+    <div id="renameAdvice" class="rename-box hidden" style="margin-top: 16px;">
+      <h3>현실 직시 — 개명을 검토해 볼 신호입니다</h3>
+      <p id="renameText" style="margin:0; font-size:14px; line-height:1.55;"></p>
+      <ol class="steps">
+        <li>관할 가정법원(또는 대법원 전자소송 <strong>ecfs.scourt.go.kr</strong>) 신청</li>
+        <li>준비물: 기본·가족관계증명서(상세), 부모·성년자녀 가족관계증명서, 주민등록 등·초본, 사유 소명자료</li>
+        <li>비용: 인지 1,000원(전자 900원) + 송달료 6회분(약 3.4만 원 수준)</li>
+        <li>허가 결정등본 수령 후 <strong>1개월 이내</strong> 구청·주민센터 개명신고</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="histCard" class="card hidden">
+    <h2>최근 풀이 기록 (눌러서 다시 비교)</h2>
+    <div id="histList" class="hist-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>함께 보면 좋은 곳</h2>
+    <div class="link-row">
+      <a class="link-btn primary" href="https://www.youtube.com/@taejun7499" target="_blank" rel="noopener">태준선생 유튜브</a>
+      <a class="link-btn" href="https://kmong.com/@태준선생" target="_blank" rel="noopener">크몽 전자책</a>
+      <a class="link-btn" href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener">2027 신년운세 보기</a>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    안내: 발음오행·81수리 4격은 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택이며, 법적 절차나 비용은 접수 시점의 대한민국 법원 전자민원센터 안내를 다시 확인하시기 바랍니다.
+  </p>
+</div>
+
+<script>
+const CHOSUNG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const EL_INFO = {
+  "목": { label: "목(木)", cls: "el-wood", trait: "성장·추진·시작의 기운" },
+  "화": { label: "화(火)", cls: "el-fire", trait: "표현·열정·확산의 기운" },
+  "토": { label: "토(土)", cls: "el-earth", trait: "중심·안정·포용의 기운" },
+  "금": { label: "금(金)", cls: "el-metal", trait: "결단·원칙·정리의 기운" },
+  "수": { label: "수(水)", cls: "el-water", trait: "지혜·유연·흐름의 기운" }
+};
+const SANGSAENG = { "목":"화", "화":"토", "토":"금", "금":"수", "수":"목" };
+const SANGGUK   = { "목":"토", "토":"수", "수":"화", "화":"금", "금":"목" };
+
+function getCho(ch) {
+  const code = ch.charCodeAt(0) - 0xAC00;
+  if (code < 0 || code > 11171) return null;
+  return CHOSUNG[Math.floor(code / 588)];
+}
+function getElement(ch) {
+  const cho = getCho(ch);
+  if (!cho) return null;
+  if ("ㄱㄲㅋ".includes(cho)) return "목";
+  if ("ㄴㄷㄸㄹㅌ".includes(cho)) return "화";
+  if ("ㅇㅎ".includes(cho)) return "토";
+  if ("ㅅㅆㅈㅉㅊ".includes(cho)) return "금";
+  if ("ㅁㅂㅃㅍ".includes(cho)) return "수";
+  return null;
+}
+function relType(a, b) {
+  if (a === b) return { key: "bihwa", text: "비화(동일)" };
+  if (SANGSAENG[a] === b) return { key: "sangsaeng", text: "상생 ↗" };
+  if (SANGSAENG[b] === a) return { key: "sangsaeng", text: "상생 ↙" };
+  if (SANGGUK[a] === b) return { key: "sangguk", text: "상극 ✕" };
+  if (SANGGUK[b] === a) return { key: "sangguk", text: "상극 ✕" };
+  return { key: "bihwa", text: "평" };
+}
+
+const GOOD_NUMS = new Set([1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,38,39,41,45,47,48,52,57,61,63,65,67,68,81]);
+const MID_NUMS  = new Set([26,27,30,36,40,42,43,50,51,53,55,58,71,73,75,77,78]);
+const SURI_HINTS = {
+  1:"시작·독립·기반이 뚜렷한 수", 3:"발전·총명·기회가 따르는 수", 5:"복록·균형·신뢰를 쌓는 수",
+  6:"안정·지원·덕망을 얻는 수", 7:"결단·돌파·집중력이 강한 수", 8:"인내·성실·뒷심이 단단한 수",
+  11:"성장·부활·기틀이 잡히는 수", 13:"재능·인기·지혜가 드러나는 수", 15:"복덕·조화·주변 덕이 많은 수",
+  16:"귀인·신망·성취가 따르는 수", 17:"의지·주관·목표 달성의 수", 18:"실행·발전·자수성가형 수",
+  21:"통솔·자립·리더십이 강한 수", 23:"기세·확장·존재감이 뚜렷한 수", 24:"재물·실속·풍요로 이어지는 수",
+  25:"지혜·기획·내실이 강한 수", 29:"추진·성공·판이 커지는 수", 31:"조화·신뢰·롱런하는 수",
+  32:"행운·타이밍·조력이 따르는 수", 33:"열정·영향력·큰 성취의 수", 35:"온화·안정·평안한 수",
+  37:"성실·명예·인정을 받는 수", 38:"기술·전문성·연구형 수", 39:"권위·확대·장기 성취의 수",
+  41:"덕망·실력·안정적 성취의 수", 45:"순풍·발전·기회가 열리는 수", 47:"개화·도움·결실이 좋은 수",
+  48:"참모·지혜·실속의 수", 52:"선견·재능·성취가 따르는 수", 57:"고비 뒤 크게 펴는 수",
+  61:"명예·풍요·안정의 수", 63:"신망·확장·조화의 수", 65:"원만·장수·안정의 수",
+  67:"소통·도약·결실의 수", 68:"치밀·집중·전문 성취의 수", 81:"완성과 새 출발의 수"
+};
+function wrap81(n) { return ((n - 1) % 81) + 1; }
+function getSuriGrade(raw) {
+  const n = wrap81(raw);
+  if (GOOD_NUMS.has(n)) return { num: n, key: "g", label: "길(吉)", desc: SURI_HINTS[n] || "안정·발전에 우호적인 수" };
+  if (MID_NUMS.has(n))  return { num: n, key: "m", label: "반길(평)", desc: "장점과 부침이 공존 — 선택과 환경 관리가 관건" };
+  return { num: n, key: "w", label: "주의(흉)", desc: "변동·에너지 소모가 잦기 쉬운 수로 분류" };
+}
+
+const nameInput = document.getElementById("nameInput");
+const toggleStroke = document.getElementById("toggleStroke");
+const strokeArea = document.getElementById("strokeArea");
+const strokeInputs = document.getElementById("strokeInputs");
+const errMsg = document.getElementById("errMsg");
+let showStrokes = false;
+
+function buildStrokeFields() {
+  const name = nameInput.value.trim().replace(/\s+/g, "");
+  const chars = [...name].slice(0, 4);
+  strokeInputs.innerHTML = "";
+  strokeInputs.className = chars.length === 4 ? "stroke-grid four" : "stroke-grid";
+  if (chars.length < 2) return;
+  chars.forEach((ch, idx) => {
+    const wrap = document.createElement("div");
+    wrap.className = "stroke-item";
+    wrap.innerHTML = `<span class="stroke-char">${ch}${idx===0 ? " (성)" : ""}</span><input type="number" min="1" max="35" inputmode="numeric" data-sidx="${idx}" placeholder="획수">`;
+    strokeInputs.appendChild(wrap);
+  });
+}
+
+toggleStroke.addEventListener("click", () => {
+  showStrokes = !showStrokes;
+  strokeArea.classList.toggle("hidden", !showStrokes);
+  toggleStroke.textContent = showStrokes ? "－ 한자 획수 입력 닫기" : "＋ 한자 획수(원획) 같이 넣고 81수리 4격 보기";
+  if (showStrokes) buildStrokeFields();
+});
+nameInput.addEventListener("input", () => {
+  if (showStrokes) buildStrokeFields();
+});
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem("tj_naming_history");
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+function saveHistory(entry) {
+  const list = loadHistory().filter(x => x.name !== entry.name);
+  list.unshift(entry);
+  localStorage.setItem("tj_naming_history", JSON.stringify(list.slice(0, 8)));
+  renderHistory();
+}
+function renderHistory() {
+  const list = loadHistory();
+  const card = document.getElementById("histCard");
+  const wrap = document.getElementById("histList");
+  if (!list.length) { card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  wrap.innerHTML = "";
+  list.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hist-item";
+    const cls = item.level === "good" ? "var(--good)" : item.level === "mid" ? "var(--mid)" : "var(--warn)";
+    btn.innerHTML = `<span class="hist-left">${item.name}</span><span class="hist-right" style="color:${cls}">${item.badge}</span>`;
+    btn.addEventListener("click", () => {
+      nameInput.value = item.name;
+      if (item.strokes && item.strokes.length) {
+        showStrokes = true;
+        strokeArea.classList.remove("hidden");
+        toggleStroke.textContent = "－ 한자 획수 입력 닫기";
+        buildStrokeFields();
+        const ins = strokeInputs.querySelectorAll("input");
+        item.strokes.forEach((v, i) => { if (ins[i]) ins[i].value = v || ""; });
+      }
+      runAnalysis(false);
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function runAnalysis(doSave = true) {
+  errMsg.textContent = "";
+  const name = nameInput.value.trim().replace(/\s+/g, "");
+  const chars = [...name];
+  if (chars.length < 2 || chars.length > 4 || chars.some(c => !getElement(c))) {
+    errMsg.textContent = "한글 성+이름 2~4자를 정확히 입력해 주세요. (예: 박태준)";
+    return;
+  }
+
+  // 1) 발음오행
+  const els = chars.map(getElement);
+  const flowWrap = document.getElementById("flowWrap");
+  flowWrap.innerHTML = "";
+  let sangsaengCount = 0;
+  let sanggukCount = 0;
+  let bihwaCount = 0;
+
+  chars.forEach((ch, i) => {
+    const info = EL_INFO[els[i]];
+    const node = document.createElement("div");
+    node.className = "el-node";
+    node.innerHTML = `<div class="el-char ${info.cls}">${ch}</div><div class="el-meta ${info.cls}">${info.label}</div>`;
+    flowWrap.appendChild(node);
+    if (i < chars.length - 1) {
+      const r = relType(els[i], els[i+1]);
+      if (r.key === "sangsaeng") sangsaengCount++;
+      else if (r.key === "sangguk") sanggukCount++;
+      else bihwaCount++;
+      const arrow = document.createElement("span");
+      arrow.className = `arrow-chip ${r.key}`;
+      arrow.textContent = r.text;
+      flowWrap.appendChild(arrow);
+    }
+  });
+
+  const phoneticNotes = document.getElementById("phoneticNotes");
+  phoneticNotes.innerHTML = "";
+  const pushNote = txt => {
+    const li = document.createElement("li");
+    li.textContent = txt;
+    phoneticNotes.appendChild(li);
+  };
+  if (sanggukCount === 0 && sangsaengCount > 0) {
+    pushNote("음령 흐름이 막힘없이 이어집니다(상생 위주). 부를 때 어감이 부드럽고 기운이 자연스럽게 흐르는 배치입니다.");
+  } else if (sanggukCount === 0 && bihwaCount > 0) {
+    pushNote("같은 오행이 겹친 비화(比和) 위주입니다. 기질은 뚜렷하지만 균형이 한쪽으로 치우칠 수 있어 한자·뜻 보완이 유리합니다.");
+  } else if (sanggukCount === 1) {
+    pushNote("중간에 상극(衝突) 구간이 1곳 있습니다. 추진력과 긴장감이 동시에 생기며, 초·중년 변화 폭이 커질 수 있습니다.");
+  } else {
+    pushNote("상극이 2곳 이상 겹칩니다. 부를 때 기운의 충돌이 잦은 편이라, 실제 삶에서 반복되는 걸림돌이 느껴진다면 개명을 검토할 만합니다.");
+  }
+  pushNote(`기운 구성: ${chars.map((c,i) => `${c}(${els[i]}: ${EL_INFO[els[i]].trait.split("·")[0]})`).join(" · ")}`);
+
+  // 2) 선택: 한자 원획 81수리 4격
+  let suriWeak = 0;
+  let suriGood = 0;
+  let hasSuri = false;
+  const strokeVals = [];
+  if (showStrokes) {
+    strokeInputs.querySelectorAll("input").forEach(inp => {
+      const v = parseInt(inp.value, 10);
+      strokeVals.push(Number.isFinite(v) && v > 0 ? v : null);
+    });
+    if (strokeVals.length === chars.length && strokeVals.every(v => v !== null)) {
+      hasSuri = true;
+      const S = strokeVals[0];
+      const A = strokeVals[1];
+      const B = chars.length >= 3 ? strokeVals[2] : null;
+      const four = chars.length === 2
+        ? [
+            { label: "원격 (초년)", val: A + 1 },
+            { label: "형격 (청년)", val: S + A },
+            { label: "이격 (중년)", val: S + 1 },
+            { label: "정격 (말년·총운)", val: S + A }
+          ]
+        : [
+            { label: "원격 (초년)", val: A + B },
+            { label: "형격 (청년)", val: S + A },
+            { label: "이격 (중년)", val: S + B },
+            { label: "정격 (말년·총운)", val: S + A + B + (strokeVals[3] || 0) }
+          ];
+      const suriGrid = document.getElementById("suriGrid");
+      suriGrid.innerHTML = "";
+      four.forEach(g => {
+        const res = getSuriGrade(g.val);
+        if (res.key === "g") suriGood++;
+        if (res.key === "w") suriWeak++;
+        const card = document.createElement("div");
+        card.className = "suri-card";
+        card.innerHTML = `
+          <div class="suri-top">
+            <span class="suri-label">${g.label}</span>
+            <span class="suri-grade ${res.key}">${res.label}</span>
+          </div>
+          <div class="suri-num">${res.num}수</div>
+          <div class="suri-desc">${res.desc}</div>
+        `;
+        suriGrid.appendChild(card);
+      });
+      document.getElementById("suriSection").classList.remove("hidden");
+    } else {
+      document.getElementById("suriSection").classList.add("hidden");
+    }
+  } else {
+    document.getElementById("suriSection").classList.add("hidden");
+  }
+
+  // 3) 종합 직설 판정
+  let level = "good";
+  let badge = "좋음 · 유지 권장";
+  let summary = "";
+  let showRename = false;
+  let renameMsg = "";
+
+  if ((hasSuri && suriWeak >= 2) || sanggukCount >= 2 || (hasSuri && suriWeak >= 1 && sanggukCount >= 1)) {
+    level = "warn";
+    badge = "주의 · 개명 검토";
+    summary = hasSuri
+      ? `솔직하게 말씀드리면 발음 상극 ${sanggukCount}곳, 81수리 주의(흉) ${suriWeak}격이 겹쳤습니다. 지금 크게 불편함이 없다면 참고만 하셔도 되지만, 100세 시대 남은 인생을 생각하면 개명을 진지하게 검토해 볼 만한 신호입니다.`
+      : `솔직하게 말씀드리면 발음오행에 상극이 ${sanggukCount}곳 겹쳐 기운 충돌이 큰 편입니다. 정확한 판단을 위해 한자 원획 81수리도 꼭 함께 확인하시고, 반복되는 답답함이 있다면 개명을 검토해 보세요.`;
+    showRename = true;
+    renameMsg = "몸이 아프면 병원에 가 검진하고 치료하듯이, 100세 시대에는 성명도 보완하여 보호해 가면서 설계하세요. 고정관념을 내려놓고 점검하는 것 자체가 남은 인생을 잘 준비하는 일입니다. 아래는 실제 대한민국 가정법원 개명 절차 요약입니다.";
+  } else if (sanggukCount === 1 || (hasSuri && suriWeak === 1) || (!hasSuri && bihwaCount > 0 && sangsaengCount === 0)) {
+    level = "mid";
+    badge = "보통 · 보완 참고";
+    summary = hasSuri
+      ? `전반적으로 무난하지만 아쉬운 구석이 1곳 이상 보입니다(길 ${suriGood}격 / 주의 ${suriWeak}격). 당장 바꿀 정도는 아니어도, 중요한 전환기라면 한자 뜻과 호출감을 함께 점검해 보세요.`
+      : `발음오행은 크게 나쁘진 않지만 아주 매끄럽지도 않은 중간 구간입니다. 한자 획수(원획)를 넣어 81수리 4격까지 확인해 보시면 판단이 훨씬 분명해집니다.`;
+  } else {
+    level = "good";
+    badge = "좋음 · 유지 권장";
+    summary = hasSuri
+      ? `발음오행과 81수리 4격 모두 안정적으로 받쳐 줍니다(길 ${suriGood}격). 괜히 흔들릴 필요 없이, 지금 이름에 자부심을 갖고 실행과 습관에 집중하셔도 좋습니다.`
+      : `발음오행 흐름이 부드럽고 상극이 없습니다. 기본 발음은 아주 좋으니, 원하시면 한자 원획을 넣어 81수리 4격까지 최종 확인해 보세요.`;
+  }
+
+  const vbox = document.getElementById("verdictBox");
+  vbox.className = `verdict-box ${level}`;
+  document.getElementById("resName").textContent = name;
+  const badgeEl = document.getElementById("resBadge");
+  badgeEl.className = `badge ${level}`;
+  badgeEl.textContent = badge;
+  document.getElementById("resSummary").textContent = summary;
+
+  const rBox = document.getElementById("renameAdvice");
+  rBox.classList.toggle("hidden", !showRename);
+  if (showRename) document.getElementById("renameText").textContent = renameMsg;
+
+  document.getElementById("resultSection").classList.remove("hidden");
+  if (doSave) saveHistory({ name, level, badge, strokes: hasSuri ? strokeVals : [] });
+}
+
+document.getElementById("analyzeBtn").addEventListener("click", () => runAnalysis(true));
+nameInput.addEventListener("keydown", e => { if (e.key === "Enter") runAnalysis(true); });
+renderHistory();
+</script>
+</body>
+</html>
