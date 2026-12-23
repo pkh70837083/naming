@@ -732,7 +732,13 @@ function runAnalysis(doSave = true) {
   let showRename = false;
   let renameMsg = "";
 
-  if ((hasSuri && suriWeak >= 2) || sanggukCount >= 2 || (hasSuri && suriWeak >= 1 && sanggukCount >= 1)) {
+  if (hasSuri && suriWeak === 0 && suriGood === 4) {
+    level = sanggukCount >= 2 ? "mid" : "good";
+    badge = sanggukCount >= 2 ? "4격 대길 · 발음 참고" : "좋음 · 유지 권장";
+    summary = sanggukCount >= 2
+      ? `한자 원획 81수리 4격이 모두 길(吉)로 아주 탄탄합니다! 발음오행에 상극 ${sanggukCount}곳이 있어도 수리 기반이 든든하니, 굳이 흔들리지 말고 지금 이름의 좋은 뜻을 살려 가셔도 좋습니다.`
+      : `발음오행과 81수리 4격(4격 전부 길) 모두 안정적으로 받쳐 줍니다. 지금 이름에 자부심을 갖고 실행과 습관에 집중하셔도 좋습니다.`;
+  } else if ((hasSuri && suriWeak >= 2) || (!hasSuri && sanggukCount >= 2) || (hasSuri && suriWeak >= 1 && sanggukCount >= 2)) {
     level = "warn";
     badge = "주의 · 개명 검토";
     summary = hasSuri
@@ -740,7 +746,7 @@ function runAnalysis(doSave = true) {
       : `솔직하게 말씀드리면 발음오행에 상극이 ${sanggukCount}곳 겹쳐 기운 충돌이 큰 편입니다. 정확한 판단을 위해 한자 원획 81수리도 꼭 함께 확인하시고, 반복되는 답답함이 있다면 개명을 검토해 보세요.`;
     showRename = true;
     renameMsg = "몸이 아프면 병원에 가 검진하고 치료하듯이, 100세 시대에는 성명도 보완하여 보호해 가면서 설계하세요. 고정관념을 내려놓고 점검하는 것 자체가 남은 인생을 잘 준비하는 일입니다. 아래는 실제 대한민국 가정법원 개명 절차 요약입니다.";
-  } else if (sanggukCount === 1 || (hasSuri && suriWeak === 1) || (!hasSuri && bihwaCount > 0 && sangsaengCount === 0)) {
+  } else if (sanggukCount >= 1 || (hasSuri && suriWeak === 1) || (!hasSuri && bihwaCount > 0 && sangsaengCount === 0)) {
     level = "mid";
     badge = "보통 · 보완 참고";
     summary = hasSuri
