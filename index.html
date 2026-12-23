@@ -426,15 +426,13 @@ input:focus {
       <input id="nameInput" type="text" maxlength="4" placeholder="예: 박태준" autocomplete="off">
     </div>
 
-    <button id="toggleStroke" class="toggle-btn" type="button">＋ 한자 획수(원획) 같이 넣고 81수리 4격 보기</button>
-
-    <div id="strokeArea" class="hidden">
+    <div id="strokeArea" style="margin-top: 12px;">
       <div class="field" style="margin-bottom: 8px;">
-        <label for="hanjaFullInput">한자 이름 통째로 붙여넣기 (선택)</label>
-        <input id="hanjaFullInput" type="text" maxlength="4" placeholder="예: 朴兌峻 (자동으로 아래 칸에 원획이 채워져요)" autocomplete="off">
+        <label for="hanjaFullInput">한자 이름 (선택 · 넣으면 81수리 4격 자동 계산)</label>
+        <input id="hanjaFullInput" type="text" maxlength="4" placeholder="예: 朴兌峻" autocomplete="off">
       </div>
       <div id="strokeInputs" class="stroke-grid"></div>
-      <p class="hint">※ 각 칸에 <strong>한자(예: 朴·兌·峻)</strong>나 <strong>원획 숫자</strong> 중 편한 쪽을 넣으세요. 내장 원획표에 없는 희귀 한자만 숫자로 직접 입력하시면 됩니다.</p>
+      <p class="hint">※ 각 칸에 한자나 원획 숫자를 넣으셔도 됩니다. 모르면 비워 두고 발음오행만 보셔도 됩니다.</p>
     </div>
 
     <button id="analyzeBtn" class="btn-primary" type="button">성명 풀이 보기</button>
@@ -607,11 +605,9 @@ function parseStrokeInput(raw) {
 
 const nameInput = document.getElementById("nameInput");
 const hanjaFullInput = document.getElementById("hanjaFullInput");
-const toggleStroke = document.getElementById("toggleStroke");
-const strokeArea = document.getElementById("strokeArea");
 const strokeInputs = document.getElementById("strokeInputs");
 const errMsg = document.getElementById("errMsg");
-let showStrokes = false;
+let showStrokes = true;
 
 function syncHanjaFull() {
   const hs = [...hanjaFullInput.value.trim()].filter(c => /^[\u4e00-\u9fff]$/.test(c));
@@ -659,14 +655,8 @@ function buildStrokeFields() {
 });
 hanjaFullInput.addEventListener("paste", () => setTimeout(syncHanjaFull, 20));
 
-toggleStroke.addEventListener("click", () => {
-  showStrokes = !showStrokes;
-  strokeArea.classList.toggle("hidden", !showStrokes);
-  toggleStroke.textContent = showStrokes ? "－ 한자 획수 입력 닫기" : "＋ 한자 획수(원획) 같이 넣고 81수리 4격 보기";
-  if (showStrokes) buildStrokeFields();
-});
 nameInput.addEventListener("input", () => {
-  if (showStrokes) buildStrokeFields();
+  buildStrokeFields();
 });
 
 function loadHistory() {
@@ -697,12 +687,9 @@ function renderHistory() {
     btn.addEventListener("click", () => {
       nameInput.value = item.name;
       if (item.strokes && item.strokes.length) {
-        showStrokes = true;
-        strokeArea.classList.remove("hidden");
-        toggleStroke.textContent = "－ 한자 획수 입력 닫기";
         buildStrokeFields();
         const ins = strokeInputs.querySelectorAll("input");
-        item.strokes.forEach((v, i) => { if (ins[i]) ins[i].value = v || ""; });
+        item.strokes.forEach((v, i) => { if (ins[i]) { ins[i].value = v || ""; ins[i].dispatchEvent(new Event("input")); } });
       }
       runAnalysis(false);
     });
@@ -871,6 +858,7 @@ function runAnalysis(doSave = true) {
 
 document.getElementById("analyzeBtn").addEventListener("click", () => runAnalysis(true));
 nameInput.addEventListener("keydown", e => { if (e.key === "Enter") runAnalysis(true); });
+buildStrokeFields();
 renderHistory();
 </script>
 </body>
