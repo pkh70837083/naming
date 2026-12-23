@@ -429,8 +429,12 @@ input:focus {
     <button id="toggleStroke" class="toggle-btn" type="button">＋ 한자 획수(원획) 같이 넣고 81수리 4격 보기</button>
 
     <div id="strokeArea" class="hidden">
+      <div class="field" style="margin-bottom: 8px;">
+        <label for="hanjaFullInput">한자 이름 통째로 붙여넣기 (선택)</label>
+        <input id="hanjaFullInput" type="text" maxlength="4" placeholder="예: 朴兌峻 (자동으로 아래 칸에 원획이 채워져요)" autocomplete="off">
+      </div>
       <div id="strokeInputs" class="stroke-grid"></div>
-      <p class="hint">※ 족보·옥편의 <strong>원획(원래 획수)</strong> 기준 숫자를 입력하세요. 예: 삼수변(氵)=4획, 초두머리(艹)=6획. 모르면 비워 두고 발음오행만 보셔도 됩니다.</p>
+      <p class="hint">※ 각 칸에 <strong>한자(예: 朴·兌·峻)</strong>나 <strong>원획 숫자</strong> 중 편한 쪽을 넣으세요. 내장 원획표에 없는 희귀 한자만 숫자로 직접 입력하시면 됩니다.</p>
     </div>
 
     <button id="analyzeBtn" class="btn-primary" type="button">성명 풀이 보기</button>
@@ -546,7 +550,62 @@ function getSuriGrade(raw) {
   return { num: n, key: "w", label: "주의(흉)", desc: "변동·에너지 소모가 잦기 쉬운 수로 분류" };
 }
 
+// 주요 성씨·인명용 한자 원획(강희자전 214부수 기준) 내장 사전
+const HANJA_WONHOEK = {
+  // 주요 성씨
+  "金":8,"李":7,"朴":6,"崔":11,"鄭":19,"姜":9,"趙":14,"尹":4,"張":11,"林":8,
+  "韓":17,"吳":7,"申":5,"徐":10,"權":22,"黃":12,"安":6,"宋":7,"柳":9,"洪":10,
+  "全":6,"高":10,"文":4,"楊":13,"孫":10,"裵":14,"曺":10,"白":5,"許":11,"劉":15,
+  "南":9,"沈":8,"盧":16,"丁":2,"郭":15,"成":7,"車":7,"朱":6,"禹":9,"具":8,
+  "田":5,"閔":12,"嚴":20,"蔡":17,"元":4,"千":3,"方":4,"孔":4,"康":11,"玄":5,
+  "咸":9,"卞":4,"廉":13,"邊":22,"秋":9,"都":16,"蘇":22,"宣":9,"羅":20,"陳":16,
+  "奇":8,"琴":13,"奉":8,"史":5,"吉":6,"延":11,"魏":18,"表":8,"明":8,"潘":16,
+  // 사용자·자주 쓰이는 인명용 한자 (원획)
+  "兌":7,"峻":10,"俊":9,"泰":9,"太":4,"京":8,"浩":11,"鎬":18,"景":12,"慶":15,
+  "敬":13,"敬":13,"光":6,"廣":15,"圭":6,"奎":9,"根":10,"基":11,"達":16,"大":3,
+  "德":15,"東":8,"茂":11,"美":9,"民":5,"敏":11,"珉":10,"瑞":14,"恩":10,"智":12,
+  "志":7,"宇":6,"賢":15,"炫":9,"昊":8,"溫":14,"彩":11,"英":11,"永":5,"秀":7,
+  "道":16,"河":9,"洙":10,"潤":16,"海":11,"泳":9,"洋":10,"淵":12,"演":15,"源":14,
+  "漢":15,"澤":17,"濟":18,"江":7,"清":12,"淑":12,"淳":12,"準":14,"濬":18,"浚":11,
+  "花":10,"芳":10,"芬":10,"榮":14,"華":14,"蓮":17,"蘭":23,"芝":10,"菊":14,"荷":13,
+  "福":14,"祿":13,"祥":11,"祐":10,"禮":18,"祖":10,"神":10,"宗":8,"定":8,"正":5,
+  "政":9,"貞":9,"禎":14,"靜":16,"晶":12,"廷":7,"庭":10,"珍":10,"眞":10,"振":11,
+  "鎮":18,"進":15,"昌":8,"哲":10,"澈":16,"春":9,"忠":8,"平":5,"亨":7,"憲":16,
+  "惠":12,"慧":15,"好":6,"弘":5,"煥":13,"輝":15,"熙":13,"喜":12,"興":16,"曦":20,
+  "錫":16,"善":12,"世":5,"昭":9,"壽":14,"順":12,"承":8,"時":10,"信":9,"新":13,
+  "愛":13,"雅":12,"玉":5,"完":7,"龍":16,"容":10,"祐":10,"月":4,"裕":13,"銀":14,
+  "義":13,"益":10,"仁":4,"日":4,"在":6,"宰":10,"載":13,"周":8,"珠":11,"夏":10,
+  "希":7,"建":9,"健":11,"國":11,"貴":12,"均":7,"男":7,"年":6,"度":9,"亮":9,
+  "烈":10,"模":15,"範":15,"柄":9,"炳":9,"寶":20,"상":11,"相":9,"祥":11,"碩":14,
+  "城":10,"盛":12,"聖":13,"星":9,"松":8,"修":10,"勝":12,"植":12,"實":14,"心":4,
+  "嚴":20,"妍":7," 연":11,"藝":21,"伍":6,"鈺":13,"王":5,"友":4,"雄":12,"원":4,
+  "有":6,"潤":16,"允":4,"融":16,"殷":10,"音":9,"儀":15,"二":2,"一":1,"자":3,
+  "子":3,"材":7,"才":4,"財":10,"典":8,"傳":13,"點":17,"精":14,"濟":18,"朝":12,
+  "鐘":20,"鍾":17,"主":5,"竹":6,"中":4,"重":9,"知":8,"地":6,"鎭":18,"贊":19,
+  "燦":17,"澈":16,"清":12,"初":7,"台":5,"澤":17,"天":4,"必":5,"學":16,"韓":17,
+  "恒":10,"香":9,"現":12,"協":8,"炯":9,"衡":16," 호":8,"洪":10,"和":8,"孝":7,
+  "勳":16,"曉":16,"厚":9,"薰":20,"炫":9,"皓":12,"晃":10,"暉":13,"訓":10,"昕":8
+};
+// 정리: 공백/한글 키 제거
+Object.keys(HANJA_WONHOEK).forEach(k => { if (!/^[\u4e00-\u9fff]$/.test(k)) delete HANJA_WONHOEK[k]; });
+
+function parseStrokeInput(raw) {
+  const s = (raw || "").trim();
+  if (!s) return { val: null, hanja: null, missing: false };
+  if (/^\d+$/.test(s)) {
+    const v = parseInt(s, 10);
+    return (v > 0 && v <= 40) ? { val: v, hanja: null, missing: false } : { val: null, hanja: null, missing: false };
+  }
+  const ch = [...s][0];
+  if (/^[\u4e00-\u9fff]$/.test(ch)) {
+    if (HANJA_WONHOEK[ch]) return { val: HANJA_WONHOEK[ch], hanja: ch, missing: false };
+    return { val: null, hanja: ch, missing: true };
+  }
+  return { val: null, hanja: null, missing: false };
+}
+
 const nameInput = document.getElementById("nameInput");
+const hanjaFullInput = document.getElementById("hanjaFullInput");
 const toggleStroke = document.getElementById("toggleStroke");
 const strokeArea = document.getElementById("strokeArea");
 const strokeInputs = document.getElementById("strokeInputs");
@@ -562,10 +621,30 @@ function buildStrokeFields() {
   chars.forEach((ch, idx) => {
     const wrap = document.createElement("div");
     wrap.className = "stroke-item";
-    wrap.innerHTML = `<span class="stroke-char">${ch}${idx===0 ? " (성)" : ""}</span><input type="number" min="1" max="35" inputmode="numeric" data-sidx="${idx}" placeholder="획수">`;
+    wrap.innerHTML = `<span class="stroke-char">${ch}${idx===0 ? " (성)" : ""}</span><input type="text" maxlength="2" data-sidx="${idx}" placeholder="한자/숫자" autocomplete="off"><span class="hint" data-hmsg="${idx}" style="margin:0; font-size:11px;"></span>`;
+    const inp = wrap.querySelector("input");
+    const msg = wrap.querySelector(`[data-hmsg="${idx}"]`);
+    inp.addEventListener("input", () => {
+      const p = parseStrokeInput(inp.value);
+      if (p.hanja && p.val) { msg.textContent = `${p.hanja} → ${p.val}획`; msg.style.color = "var(--good)"; }
+      else if (p.missing) { msg.textContent = `${p.hanja} 미수록·숫자입력`; msg.style.color = "var(--warn)"; }
+      else if (p.val) { msg.textContent = `${p.val}획`; msg.style.color = "var(--quiet)"; }
+      else { msg.textContent = ""; }
+    });
     strokeInputs.appendChild(wrap);
   });
 }
+
+hanjaFullInput.addEventListener("input", () => {
+  const hs = [...hanjaFullInput.value.trim()].filter(c => /^[\u4e00-\u9fff]$/.test(c));
+  const ins = strokeInputs.querySelectorAll("input");
+  hs.forEach((ch, i) => {
+    if (ins[i]) {
+      ins[i].value = ch;
+      ins[i].dispatchEvent(new Event("input"));
+    }
+  });
+});
 
 toggleStroke.addEventListener("click", () => {
   showStrokes = !showStrokes;
@@ -678,8 +757,8 @@ function runAnalysis(doSave = true) {
   const strokeVals = [];
   if (showStrokes) {
     strokeInputs.querySelectorAll("input").forEach(inp => {
-      const v = parseInt(inp.value, 10);
-      strokeVals.push(Number.isFinite(v) && v > 0 ? v : null);
+      const p = parseStrokeInput(inp.value);
+      strokeVals.push(p.val);
     });
     if (strokeVals.length === chars.length && strokeVals.every(v => v !== null)) {
       hasSuri = true;
@@ -740,12 +819,12 @@ function runAnalysis(doSave = true) {
       : `발음오행과 81수리 4격(4격 전부 길) 모두 안정적으로 받쳐 줍니다. 지금 이름에 자부심을 갖고 실행과 습관에 집중하셔도 좋습니다.`;
   } else if ((hasSuri && suriWeak >= 2) || (!hasSuri && sanggukCount >= 2) || (hasSuri && suriWeak >= 1 && sanggukCount >= 2)) {
     level = "warn";
-    badge = "주의 · 개명 검토";
+    badge = "주의 · 신중 검토";
     summary = hasSuri
-      ? `솔직하게 말씀드리면 발음 상극 ${sanggukCount}곳, 81수리 주의(흉) ${suriWeak}격이 겹쳤습니다. 지금 크게 불편함이 없다면 참고만 하셔도 되지만, 100세 시대 남은 인생을 생각하면 개명을 진지하게 검토해 볼 만한 신호입니다.`
-      : `솔직하게 말씀드리면 발음오행에 상극이 ${sanggukCount}곳 겹쳐 기운 충돌이 큰 편입니다. 정확한 판단을 위해 한자 원획 81수리도 꼭 함께 확인하시고, 반복되는 답답함이 있다면 개명을 검토해 보세요.`;
+      ? `솔직하게 말씀드리면 발음 상극 ${sanggukCount}곳, 81수리 주의(흉) ${suriWeak}격이 겹쳤습니다. 개명을 검토해 보실 때는 한자의 획수(원획)를 꼭 확인하여 신중히 판단하시길 권합니다.`
+      : `발음오행에 상극이 ${sanggukCount}곳 겹쳐 기운 충돌이 큰 편입니다. 개명을 검토해 보실 때는 한자의 획수(원획)를 꼭 확인하여 신중히 판단하시길 권합니다.`;
     showRename = true;
-    renameMsg = "몸이 아프면 병원에 가 검진하고 치료하듯이, 100세 시대에는 성명도 보완하여 보호해 가면서 설계하세요. 고정관념을 내려놓고 점검하는 것 자체가 남은 인생을 잘 준비하는 일입니다. 아래는 실제 대한민국 가정법원 개명 절차 요약입니다.";
+    renameMsg = "몸이 아프면 병원에 가 검진하고 치료하듯이, 100세 시대에는 성명도 보완하여 보호해 가면서 설계하세요. 다만 개명을 검토해 보실 때는 한자의 획수(원획)를 꼭 확인하여 신중히 판단하시길 권합니다. 아래는 실제 대한민국 가정법원 개명 절차 요약입니다.";
   } else if (sanggukCount >= 1 || (hasSuri && suriWeak === 1) || (!hasSuri && bihwaCount > 0 && sangsaengCount === 0)) {
     level = "mid";
     badge = "보통 · 보완 참고";
