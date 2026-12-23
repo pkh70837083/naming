@@ -573,6 +573,7 @@ const HANJA_WONHOEK = {
   "鎮":18,"進":15,"昌":8,"哲":10,"澈":16,"春":9,"忠":8,"平":5,"亨":7,"憲":16,
   "惠":12,"慧":15,"好":6,"弘":5,"煥":13,"輝":15,"熙":13,"喜":12,"興":16,"曦":20,
   "錫":16,"善":12,"世":5,"昭":9,"壽":14,"順":12,"承":8,"時":10,"信":9,"新":13,
+  "先":6,"仙":5,"宣":9,"鮮":17,"旋":11,"選":19,"善":12,"碩":14,"石":5,"雪":11,
   "愛":13,"雅":12,"玉":5,"完":7,"龍":16,"容":10,"祐":10,"月":4,"裕":13,"銀":14,
   "義":13,"益":10,"仁":4,"日":4,"在":6,"宰":10,"載":13,"周":8,"珠":11,"夏":10,
   "希":7,"建":9,"健":11,"國":11,"貴":12,"均":7,"男":7,"年":6,"度":9,"亮":9,
@@ -612,9 +613,22 @@ const strokeInputs = document.getElementById("strokeInputs");
 const errMsg = document.getElementById("errMsg");
 let showStrokes = false;
 
+function syncHanjaFull() {
+  const hs = [...hanjaFullInput.value.trim()].filter(c => /^[\u4e00-\u9fff]$/.test(c));
+  if (!hs.length) return;
+  const ins = strokeInputs.querySelectorAll("input");
+  hs.forEach((ch, i) => {
+    if (ins[i]) {
+      ins[i].value = ch;
+      ins[i].dispatchEvent(new Event("input"));
+    }
+  });
+}
+
 function buildStrokeFields() {
   const name = nameInput.value.trim().replace(/\s+/g, "");
   const chars = [...name].slice(0, 4);
+  const prevVals = [...strokeInputs.querySelectorAll("input")].map(x => x.value);
   strokeInputs.innerHTML = "";
   strokeInputs.className = chars.length === 4 ? "stroke-grid four" : "stroke-grid";
   if (chars.length < 2) return;
@@ -631,20 +645,19 @@ function buildStrokeFields() {
       else if (p.val) { msg.textContent = `${p.val}획`; msg.style.color = "var(--quiet)"; }
       else { msg.textContent = ""; }
     });
+    if (prevVals[idx]) {
+      inp.value = prevVals[idx];
+      inp.dispatchEvent(new Event("input"));
+    }
     strokeInputs.appendChild(wrap);
   });
+  syncHanjaFull();
 }
 
-hanjaFullInput.addEventListener("input", () => {
-  const hs = [...hanjaFullInput.value.trim()].filter(c => /^[\u4e00-\u9fff]$/.test(c));
-  const ins = strokeInputs.querySelectorAll("input");
-  hs.forEach((ch, i) => {
-    if (ins[i]) {
-      ins[i].value = ch;
-      ins[i].dispatchEvent(new Event("input"));
-    }
-  });
+["input", "change", "compositionend", "keyup"].forEach(ev => {
+  hanjaFullInput.addEventListener(ev, syncHanjaFull);
 });
+hanjaFullInput.addEventListener("paste", () => setTimeout(syncHanjaFull, 20));
 
 toggleStroke.addEventListener("click", () => {
   showStrokes = !showStrokes;
@@ -756,6 +769,7 @@ function runAnalysis(doSave = true) {
   let hasSuri = false;
   const strokeVals = [];
   if (showStrokes) {
+    syncHanjaFull();
     strokeInputs.querySelectorAll("input").forEach(inp => {
       const p = parseStrokeInput(inp.value);
       strokeVals.push(p.val);
