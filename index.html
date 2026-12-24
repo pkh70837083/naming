@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>태준선생 성명학</title>
-<meta name="description" content="한글 이름만 넣으면 발음오행 상생·상극을 무료로 확인하고, 한자 원획을 넣으면 전통 81수리 4격까지 진단합니다. 로그인·앱 설치 없이 바로 확인하세요.">
+<meta name="description" content="한글 이름만 넣으면 발음오행 상생·상극을 무료로 확인하고, 한자 원획을 넣으면 전통 81수리 4격과 음양까지 진단합니다. A4 감명서(鑑名書) PDF 저장·이메일·카톡 공유까지 로그인·앱 설치 없이 무료로.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="태준선생 성명학 — 무료 이름 풀이">
-<meta property="og:description" content="내 이름, 지금 괜찮을까? 10초 만에 발음오행·81수리 4격을 무료로 확인하세요.">
+<meta property="og:description" content="내 이름, 지금 괜찮을까? 10초 만에 발음오행·81수리 4격·음양을 무료로 확인하고 A4 감명서로 저장하세요.">
 <meta property="og:url" content="https://pkh70837083.github.io/naming/">
 <style>
 :root {
@@ -22,6 +22,8 @@
   --on-key: #FFFFFF;
   --gold: #B8872F;
   --gold-bg: rgb(184 135 47 / .12);
+  --seal: #B83227;
+  --seal-bg: rgb(184 50 39 / .07);
   --good: #15803D;
   --good-bg: rgb(21 128 61 / .10);
   --mid: #B45309;
@@ -311,13 +313,14 @@ input:focus {
   align-items: center;
   gap: 6px;
 }
-.suri-label { font-size: 13px; font-weight: 700; color: var(--quiet); }
+.suri-label { font-size: 13px; font-weight: 700; color: var(--quiet); min-width: 0; }
 .suri-num { font-size: 18px; font-weight: 800; }
 .suri-grade {
   font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap; flex: none;
 }
 .suri-grade.g { background: var(--good-bg); color: var(--good); }
 .suri-grade.m { background: var(--mid-bg); color: var(--mid); }
@@ -450,17 +453,194 @@ input:focus {
   .audiobook-cta .ab-title { font-size: 0.98rem; }
   .audiobook-cta .ab-play { width: 36px; height: 36px; font-size: 0.8rem; }
 }
+
+/* ---------- 상단 무료 웹앱 상호 링크 ---------- */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 2px 4px; font-size: 12px; color: var(--quiet); }
+.topbar .tb-label { font-weight: 700; color: var(--gold); letter-spacing: .04em; }
+.topbar a { color: var(--quiet); text-decoration: none; padding: 6px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); min-height: 32px; display: inline-flex; align-items: center; }
+.topbar a:hover { color: var(--text); border-color: var(--gold); }
+
+/* ---------- 머리 인장 ---------- */
+.brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.header-seal { flex: none; display: inline-flex; }
+.header-seal svg { width: 44px; height: 44px; display: block; filter: drop-shadow(0 2px 3px rgba(184, 50, 39, .18)); }
+
+/* ---------- 저장 안내 · 기록 지우기 ---------- */
+.privacy-note {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px;
+  margin: 0; padding: 9px 12px; font-size: 12.5px; line-height: 1.5; color: var(--quiet);
+  background: var(--card); border: 1px dashed var(--line); border-radius: 12px; text-align: center;
+}
+.btn-mini { border: 1px solid var(--line); background: var(--fill); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: var(--warn); cursor: pointer; min-height: 34px; }
+.btn-mini:active { transform: scale(.97); }
+
+/* ---------- 감명서 버튼 · 공유 버튼 ---------- */
+.actions { display: grid; gap: 8px; margin-top: 16px; }
+.actions .btn-primary { margin-top: 0; }
+.btn-outline {
+  width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--fill); color: var(--text); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+}
+.btn-outline:active { transform: scale(.985); }
+
+/* ---------- 음양 ---------- */
+.yy-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px;
+  padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 13px;
+}
+.yy-label { font-weight: 700; color: var(--quiet); }
+.yy-detail { color: var(--quiet); }
+.yy-chip { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-left: auto; }
+.yy-chip.good { background: var(--good-bg); color: var(--good); }
+.yy-chip.mid { background: var(--mid-bg); color: var(--mid); }
+.yy-chip.warn { background: var(--warn-bg); color: var(--warn); }
+
+/* ---------- 함께 보면 좋은 무료 웹앱 ---------- */
+.link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 480px) { .link-grid { grid-template-columns: 1fr; } }
+.link-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--fill); text-decoration: none; color: inherit; min-height: 52px; }
+.link-card:hover { border-color: var(--gold); }
+.link-card .ic { font-size: 20px; }
+.link-card b { display: block; font-size: 13.5px; color: var(--text); }
+.link-card span { font-size: 11.5px; color: var(--quiet); }
+
+/* ---------- 유튜브 구독 안내 ---------- */
+.yt-sub {
+  display: grid; gap: 11px; justify-items: center; text-align: center;
+  padding: 18px 16px 17px; border-radius: 20px; border: 1px solid #E3D8BE;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F6EEDB 100%);
+  box-shadow: 0 6px 18px rgba(70, 55, 20, .05);
+}
+@media (prefers-color-scheme: dark) {
+  .yt-sub { background: var(--card); border-color: var(--line); }
+}
+.yt-sub .yt-lead { margin: 0; font-size: 14px; line-height: 1.7; color: var(--quiet); max-width: 32em; }
+.yt-sub .yt-lead b { color: var(--text); font-weight: 800; }
+.yt-sub .yt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 18px; border-radius: 14px;
+  background: #162436; color: #F1DC9F; border: 1.5px solid #C9A24A;
+  font-size: 14.5px; font-weight: 800; text-decoration: none;
+  box-shadow: 0 6px 16px rgba(27, 43, 69, .18); letter-spacing: -.01em;
+}
+.yt-sub .yt-btn span { color: #E8C06A; font-size: 12px; }
+.yt-sub .yt-btn:hover { color: #fff; }
+.yt-sub .yt-btn:active { transform: scale(.985); }
+.yt-sub .yt-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- 하단 서명 · 직인 ---------- */
+.foot-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 14px 16px; border-top: 2px solid var(--key); border-bottom: 1px solid var(--line); }
+.foot-brand .fb-left { display: grid; gap: 2px; }
+.foot-brand .fb-issue { font-size: 11.5px; color: var(--quiet); }
+.foot-brand .fb-name { font-family: Hahmlet, Pretendard, serif; font-size: 21px; font-weight: 800; letter-spacing: .16em; color: var(--text); }
+.foot-brand .fb-url { font-size: 11px; color: var(--faint); }
+.foot-brand .fb-seal svg { width: 54px; height: 54px; display: block; }
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px); background: var(--key); color: var(--on-key);
+  font-size: 13.5px; font-weight: 700; padding: 11px 16px; border-radius: 999px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.2); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease; z-index: 50;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* =========================================================
+   A4 감명서(鑑名書) (인쇄 전용)
+   ========================================================= */
+#printSheet { display: none; }
+.ps { color: #16181D; font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", Pretendard, system-ui, sans-serif; font-size: 11.5pt; line-height: 1.6; }
+.ps-head { position: relative; text-align: center; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 3px solid #162436; }
+.ps-label { font-size: 9pt; font-weight: 700; letter-spacing: .36em; color: #B8872F; }
+.ps-head h1 { margin: 5px 0 0; font-family: Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", "바탕", serif; font-size: 30pt; font-weight: 800; letter-spacing: .06em; color: #162436; }
+.ps-head h2 { margin: 2px 0 10px; font-family: Hahmlet, "Noto Serif KR", "Nanum Myeongjo", "Batang", "바탕", serif; font-size: 15pt; font-weight: 600; letter-spacing: .16em; color: #162436; }
+.ps-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding-top: 8px; border-top: 1px solid #E4E2DA; font-size: 10pt; color: #5C626D; }
+.ps-meta b { color: #162436; }
+.ps-nameblock { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 14px; border: 1px solid #E4E2DA; border-radius: 10px; background: #FAF9F5; }
+.ps-names { font-family: Hahmlet, "Noto Serif KR", "Nanum Myeongjo", "Batang", "바탕", serif; font-size: 26pt; font-weight: 800; letter-spacing: .14em; color: #162436; }
+.ps-hanja { font-size: 15pt; font-weight: 600; letter-spacing: .18em; color: #5C626D; margin-left: 12px; }
+.ps-strokes { font-size: 10pt; color: #5C626D; }
+.ps-strokes b { color: #162436; }
+.ps-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px; }
+.ps-block h3 { margin: 0 0 8px; padding-bottom: 5px; font-size: 12pt; font-weight: 800; color: #162436; border-bottom: 1.5px solid #E4E2DA; }
+.ps-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #F5F4F0; font-size: 11pt; }
+.ps-el { font-weight: 800; }
+.ps-el small { font-size: 9.5pt; font-weight: 700; margin-left: 4px; }
+.ps-arrow { font-size: 9.5pt; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #fff; border: 1px solid #E4E2DA; }
+.ps-arrow.ss { color: #15803D; }
+.ps-arrow.sg { color: #B91C1C; }
+.ps-arrow.bh { color: #B45309; }
+.ps-line { margin: 6px 0 0; font-size: 10pt; line-height: 1.6; color: #45413A; }
+.ps-line b { color: #162436; margin-right: 2px; }
+.ps-suri-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ps-suri { border: 1px solid #E4E2DA; border-radius: 7px; padding: 8px 6px 7px; text-align: center; background: #fff; }
+.ps-suri .lbl { display: block; font-size: 8.8pt; font-weight: 700; color: #5C626D; }
+.ps-suri .num { font-size: 17pt; font-weight: 800; }
+.ps-suri .gr { font-size: 8.8pt; font-weight: 800; margin-left: 3px; }
+.ps-suri .desc { display: block; font-size: 8.2pt; color: #5C626D; line-height: 1.4; margin-top: 3px; }
+.ps-suri.g .num, .ps-suri.g .gr { color: #15803D; }
+.ps-suri.m .num, .ps-suri.m .gr { color: #B45309; }
+.ps-suri.w .num, .ps-suri.w .gr { color: #B91C1C; }
+.ps-yy { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #F5F4F0; font-size: 10.5pt; color: #45413A; }
+.ps-yy b { color: #162436; margin-right: 4px; }
+.ps-verdict { padding: 12px 14px; border: 2px solid #162436; border-radius: 10px; }
+.ps-verdict h3 { border: 0; margin-bottom: 5px; padding: 0; font-size: 12pt; }
+.ps-badge { font-size: 10pt; font-weight: 800; margin-left: 6px; }
+.ps-badge.good { color: #15803D; }
+.ps-badge.mid { color: #B45309; }
+.ps-badge.warn { color: #B91C1C; }
+.ps-summary { margin: 0; font-size: 11pt; line-height: 1.65; color: #16181D; }
+.ps-rename { margin: 6px 0 0; font-size: 9.5pt; line-height: 1.55; color: #B91C1C; }
+.ps-disclaimer { margin-top: 12px; padding-top: 8px; border-top: 1px dotted #D2C29C; font-size: 8.4pt; line-height: 1.55; color: #5C626D; }
+.ps-sign { break-inside: avoid; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 3px solid #162436; }
+.ps-sign-left { display: grid; gap: 3px; }
+.ps-issued { font-size: 9.5pt; color: #5C626D; letter-spacing: .02em; }
+.ps-signature { font-family: Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", "바탕", serif; font-size: 30pt; font-weight: 800; letter-spacing: .2em; color: #162436; line-height: 1.2; }
+.ps-url { font-size: 9pt; color: #8C929C; }
+.ps-yt { font-size: 9pt; color: #45413A; }
+.ps-yt b { color: #162436; }
+.ps-seal { flex: none; }
+.ps-seal svg { display: block; width: 32mm; height: 32mm; }
+
+@media print {
+  @page { size: A4; margin: 12mm 11mm 10mm; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .wrap, .toast { display: none !important; }
+  #printSheet { display: block !important; }
+  .ps-block, .ps-sign, .ps-nameblock { break-inside: avoid; page-break-inside: avoid; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="topbar" aria-label="함께 보면 좋은 무료 웹앱">
+    <span class="tb-label">무료 웹앱</span>
+    <a href="https://pkh70837083.github.io/baby-naming/" target="_blank" rel="noopener">👶 태준선생 작명 재능기부</a>
+    <a href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener">🔮 2027 신년운세</a>
+    <a href="https://pkh70837083.github.io/gift/" target="_blank" rel="noopener">🎁 연말연시 선물함</a>
+    <a href="https://pkh70837083.github.io/fuel/" target="_blank" rel="noopener">⛽ 4km 최저가 주유·충전</a>
+    <a href="https://pkh70837083.github.io/food/" target="_blank" rel="noopener">🍽️ 주변 맛집</a>
+  </nav>
+
   <header class="header">
     <div class="brand-row">
-      <h1>태준선생 성명학</h1>
+      <div class="brand-left">
+        <span class="header-seal js-seal" aria-hidden="true"></span>
+        <h1>태준선생 성명학</h1>
+      </div>
       <span class="tagline">심플 · 직설 · 현실 진단</span>
     </div>
-    <p class="subtitle">한글 이름만 넣으면 발음오행 흐름을 바로 진단합니다. 한자 원획을 함께 넣으면 전통 81수리 4격(원·형·이·정)까지 짚어, 좋으면 유지하고 아쉬우면 개명 검토 여부까지 솔직하게 알려 드립니다.</p>
+    <p class="subtitle">한글 이름만 넣으면 발음오행 흐름을 바로 진단합니다. 한자 원획을 함께 넣으면 전통 81수리 4격(원·형·이·정)과 음양까지 짚어, 좋으면 유지하고 아쉬우면 개명 검토 여부까지 솔직하게 알려 드립니다.</p>
   </header>
+
+  <p class="privacy-note">
+    <span>🔒 입력하신 이름은 브라우저에만 저장되며 외부로 전송되지 않습니다.</span>
+    <button type="button" id="clearBtn" class="btn-mini">기록 지우기</button>
+  </p>
 
   <section class="card">
     <div class="field">
@@ -497,6 +677,7 @@ input:focus {
     <div id="suriSection" class="hidden" style="margin-top: 18px;">
       <h2>2. 전통 81수리 4격 (한자 원획 기준)</h2>
       <div id="suriGrid" class="grid-4"></div>
+      <div id="yyRow" class="yy-row hidden"></div>
     </div>
 
     <div id="renameAdvice" class="rename-box hidden" style="margin-top: 16px;">
@@ -509,6 +690,13 @@ input:focus {
         <li>허가 결정등본 수령 후 <strong>1개월 이내</strong> 구청·주민센터 개명신고</li>
       </ol>
     </div>
+
+    <div class="actions" id="resultActions">
+      <button type="button" id="printBtn" class="btn-primary">🖨 감명서(鑑名書) A4 PDF 저장·인쇄</button>
+      <button type="button" id="mailBtn" class="btn-outline">✉ 이메일로 보내기 (메일 앱 열기)</button>
+      <button type="button" id="copyBtn" class="btn-outline">📋 카톡 공유 문구 복사</button>
+    </div>
+    <p class="hint">PDF 저장: 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르세요. 감명서 맨 아래에 <b>태준선생</b> 서명과 주홍 사각 직인이 찍힙니다. 어떤 내용도 서버로 전송하지 않습니다.</p>
   </section>
 
   <section id="histCard" class="card hidden">
@@ -524,20 +712,84 @@ input:focus {
     <span class="ab-play" aria-hidden="true">▶</span>
   </a>
 
-  <section class="card">
-    <h2>함께 보면 좋은 곳</h2>
-    <div class="link-row">
-      <a class="link-btn" href="https://kmong.com/@태준선생" target="_blank" rel="noopener">크몽 전자책</a>
-      <a class="link-btn" href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener">2027 신년운세 보기</a>
+  <section class="card links-card">
+    <h2>함께 보면 좋은 무료 웹앱</h2>
+    <div class="link-grid">
+      <a class="link-card" href="https://pkh70837083.github.io/baby-naming/" target="_blank" rel="noopener"><span class="ic">👶</span><span><b>태준선생 작명 재능기부</b><span>무료 아기 작명 · 위인 이름 추천 · A4 작명서</span></span></a>
+      <a class="link-card" href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener"><span class="ic">🔮</span><span><b>태준선생 2027 신년운세</b><span>토정비결·타로·기문·별자리</span></span></a>
+      <a class="link-card" href="https://pkh70837083.github.io/gift/" target="_blank" rel="noopener"><span class="ic">🎁</span><span><b>태준선생 연말연시 선물함</b><span>무료 앱 4종과 연말 체크리스트</span></span></a>
+      <a class="link-card" href="https://pkh70837083.github.io/fuel/" target="_blank" rel="noopener"><span class="ic">⛽</span><span><b>4km 최저가 주유·충전</b><span>내 위치 반경 4km 최저가</span></span></a>
+      <a class="link-card" href="https://pkh70837083.github.io/food/" target="_blank" rel="noopener"><span class="ic">🍽️</span><span><b>태준선생 주변 맛집</b><span>국내·해외 인기 맛집</span></span></a>
+      <a class="link-card" href="https://kmong.com/@태준선생" target="_blank" rel="noopener"><span class="ic">📚</span><span><b>크몽 전자책</b><span>태준선생의 실무·인생 시리즈</span></span></a>
     </div>
   </section>
+
+  <section class="yt-sub" aria-label="유튜브 태준 선생 구독 안내">
+    <p class="yt-lead">다음엔 또 어떤 무료 앱이 나올까 궁금하시다면 — 유튜브 <b>‘태준 선생’</b>을 구독해 주세요.<br>새로운 무료 도구와 생활에 보탬 되는 지혜를 가장 먼저 만나 보실 수 있게 가까이서 챙겨 드리겠습니다.</p>
+    <a class="yt-btn" href="https://www.youtube.com/@taejun7499" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 유튜브 ‘태준 선생’ 구독하러 가기 →</a>
+  </section>
+
+  <footer class="foot-brand">
+    <div class="fb-left">
+      <span class="fb-issue">태준선생 성명학 · 무료 이름 풀이</span>
+      <span class="fb-name">태준선생</span>
+      <span class="fb-url">https://pkh70837083.github.io/naming/</span>
+    </div>
+    <div class="fb-seal js-seal" aria-hidden="true"></div>
+  </footer>
 
   <p class="disclaimer">
     안내: 발음오행·81수리 4격은 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택이며, 법적 절차나 비용은 접수 시점의 대한민국 법원 전자민원센터 안내를 다시 확인하시기 바랍니다.
   </p>
 </div>
 
+<div id="printSheet" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
+// ---------- 2×2 사각 주홍 직인 (baby-naming과 동일) ----------
+const SEAL_SVG =
+  '<svg viewBox="0 0 100 100" role="img" aria-label="태준선생 직인" xmlns="http://www.w3.org/2000/svg">' +
+  '<rect x="2.5" y="2.5" width="95" height="95" rx="8" fill="#fff" stroke="#B83227" stroke-width="5"/>' +
+  '<rect x="9" y="9" width="82" height="82" rx="2" fill="none" stroke="#B83227" stroke-width="1.4"/>' +
+  '<line x1="50" y1="9" x2="50" y2="91" stroke="#B83227" stroke-width="1" opacity=".55"/>' +
+  '<line x1="9" y1="50" x2="91" y2="50" stroke="#B83227" stroke-width="1" opacity=".55"/>' +
+  '<g font-family="\'Hahmlet\',\'Noto Serif KR\',\'Nanum Myeongjo\',\'Batang\',\'바탕\',serif" font-weight="800" font-size="31" fill="#B83227" text-anchor="middle">' +
+  '<text x="29.5" y="42">태</text><text x="70.5" y="42">준</text>' +
+  '<text x="29.5" y="83">선</text><text x="70.5" y="83">생</text>' +
+  "</g></svg>";
+const EL_HEX = { "목": "#2D7A4D", "화": "#C2410C", "토": "#A16207", "금": "#475569", "수": "#1D4ED8" };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function formatDate(d) {
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+}
+function yyEval(vals) {
+  const par = vals.map(v => (v % 2 ? "陽" : "陰"));
+  const yang = par.filter(x => x === "陽").length;
+  let key, short, text;
+  if (yang === 0 || yang === par.length) {
+    key = "warn"; short = "치우침";
+    text = (yang === par.length ? "전양(全陽)" : "전음(全陰)") + " — 한쪽으로 치우침";
+  } else if (par.every((p, i) => i === 0 || p !== par[i - 1])) {
+    key = "good"; short = "조화"; text = "음양 조화 — 음·양이 번갈아";
+  } else {
+    key = "mid"; short = "배합"; text = "음양 배합 — 무난";
+  }
+  return { par, key, short, text };
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
 const CHOSUNG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const EL_INFO = {
   "목": { label: "목(木)", cls: "el-wood", trait: "성장·추진·시작의 기운" },
@@ -735,6 +987,7 @@ function renderHistory() {
     btn.innerHTML = `<span class="hist-left">${item.name}</span><span class="hist-right" style="color:${cls}">${item.badge}</span>`;
     btn.addEventListener("click", () => {
       nameInput.value = item.name;
+      hanjaFullInput.value = item.hanjaFull || "";
       if (item.strokes && item.strokes.length) {
         buildStrokeFields();
         const ins = strokeInputs.querySelectorAll("input");
@@ -746,6 +999,7 @@ function renderHistory() {
   });
 }
 
+let lastResult = null;
 function runAnalysis(doSave = true) {
   errMsg.textContent = "";
   const name = nameInput.value.trim().replace(/\s+/g, "");
@@ -781,9 +1035,14 @@ function runAnalysis(doSave = true) {
     }
   });
 
+  const rels = [];
+  for (let i = 0; i < chars.length - 1; i++) rels.push(relType(els[i], els[i + 1]));
+
   const phoneticNotes = document.getElementById("phoneticNotes");
   phoneticNotes.innerHTML = "";
+  const notes = [];
   const pushNote = txt => {
+    notes.push(txt);
     const li = document.createElement("li");
     li.textContent = txt;
     phoneticNotes.appendChild(li);
@@ -799,19 +1058,28 @@ function runAnalysis(doSave = true) {
   }
   pushNote(`기운 구성: ${chars.map((c,i) => `${c}(${els[i]}: ${EL_INFO[els[i]].trait.split("·")[0]})`).join(" · ")}`);
 
-  // 2) 선택: 한자 원획 81수리 4격
+  // 2) 선택: 한자 원획 81수리 4격 · 음양
   let suriWeak = 0;
   let suriGood = 0;
   let hasSuri = false;
+  let fourData = [];
+  let yy = null;
   const strokeVals = [];
+  const strokeHanja = [];
+  const parsedStroke = [];
+  const suriSection = document.getElementById("suriSection");
+  const yyRow = document.getElementById("yyRow");
   if (showStrokes) {
     syncHanjaFull();
     strokeInputs.querySelectorAll("input").forEach(inp => {
       const p = parseStrokeInput(inp.value);
       strokeVals.push(p.val);
+      parsedStroke.push(p);
     });
     if (strokeVals.length === chars.length && strokeVals.every(v => v !== null)) {
       hasSuri = true;
+      const hanjaFullChars = [...hanjaFullInput.value.trim()].filter(c => /^[\u4e00-\u9fff]$/.test(c));
+      chars.forEach((c, i) => { strokeHanja[i] = (parsedStroke[i] && parsedStroke[i].hanja) || hanjaFullChars[i] || null; });
       const S = strokeVals[0];
       const A = strokeVals[1];
       const B = chars.length >= 3 ? strokeVals[2] : null;
@@ -828,10 +1096,12 @@ function runAnalysis(doSave = true) {
             { label: "이격 (중년)", val: S + B },
             { label: "정격 (말년·총운)", val: S + A + B + (strokeVals[3] || 0) }
           ];
+      fourData = four.map(g => ({ label: g.label, val: g.val, res: getSuriGrade(g.val) }));
+      yy = yyEval(strokeVals);
       const suriGrid = document.getElementById("suriGrid");
       suriGrid.innerHTML = "";
-      four.forEach(g => {
-        const res = getSuriGrade(g.val);
+      fourData.forEach(g => {
+        const res = g.res;
         if (res.key === "g") suriGood++;
         if (res.key === "w") suriWeak++;
         const card = document.createElement("div");
@@ -846,12 +1116,18 @@ function runAnalysis(doSave = true) {
         `;
         suriGrid.appendChild(card);
       });
-      document.getElementById("suriSection").classList.remove("hidden");
+      if (yyRow) {
+        yyRow.classList.remove("hidden");
+        yyRow.innerHTML = `<span class="yy-label">음양</span><span class="yy-detail">${chars.map((c, i) => `${esc(c)}(${strokeVals[i]}획) ${yy.par[i]}`).join(" · ")}</span><span class="yy-chip ${yy.key}">${esc(yy.text)}</span>`;
+      }
+      suriSection.classList.remove("hidden");
     } else {
-      document.getElementById("suriSection").classList.add("hidden");
+      if (yyRow) { yyRow.classList.add("hidden"); yyRow.innerHTML = ""; }
+      suriSection.classList.add("hidden");
     }
   } else {
-    document.getElementById("suriSection").classList.add("hidden");
+    if (yyRow) { yyRow.classList.add("hidden"); yyRow.innerHTML = ""; }
+    suriSection.classList.add("hidden");
   }
 
   // 3) 종합 직설 판정
@@ -902,13 +1178,205 @@ function runAnalysis(doSave = true) {
   if (showRename) document.getElementById("renameText").textContent = renameMsg;
 
   document.getElementById("resultSection").classList.remove("hidden");
-  if (doSave) saveHistory({ name, level, badge, strokes: hasSuri ? strokeVals : [] });
+
+  lastResult = {
+    name, chars, els, rels, notes, hasSuri,
+    hanja: hasSuri ? chars.map((c, i) => strokeHanja[i] || null) : chars.map(() => null),
+    hanjaText: hasSuri ? chars.map((c, i) => strokeHanja[i] || "").join("") : "",
+    strokeVals: hasSuri ? strokeVals.slice() : [],
+    four: hasSuri ? fourData.slice() : [],
+    suriGood, suriWeak, yy, level, badge, summary, showRename, renameMsg,
+    issued: formatDate(new Date())
+  };
+  renderPrint();
+  if (doSave) saveHistory({ name, level, badge, strokes: hasSuri ? strokeVals : [], hanjaFull: hasSuri ? hanjaFullInput.value.trim() : "" });
 }
+
+// ---------- 흐름 한 줄 요약 ----------
+function flowOneLine(r) {
+  let s = "";
+  r.chars.forEach((c, i) => {
+    const elName = EL_INFO[r.els[i]].label.split("(")[0];
+    s += `${c}(${elName})`;
+    if (i < r.rels.length) s += ` ${r.rels[i].text} → `;
+  });
+  return s;
+}
+
+// ---------- A4 감명서(鑑名書) (인쇄용) ----------
+function renderPrint() {
+  const el = document.getElementById("printSheet");
+  const r = lastResult;
+  if (!r) { el.innerHTML = ""; return; }
+  const today = formatDate(new Date());
+  const hanjaDisp = r.hasSuri && r.hanja.some(Boolean) ? r.hanja.map(h => h || "·").join(" ") : "한자 미입력";
+  const strokesDisp = r.hasSuri ? r.strokeVals.map((v, i) => `${r.chars[i]} ${v}획`).join(" · ") : "획수 미입력";
+  const flowHtml = r.chars.map((c, i) => {
+    const info = EL_INFO[r.els[i]];
+    let h = `<span class="ps-el" style="color:${EL_HEX[r.els[i]]}">${esc(c)}<small> ${esc(info.label)}</small></span>`;
+    if (i < r.rels.length) {
+      const rel = r.rels[i];
+      const cls = rel.key === "sangsaeng" ? "ss" : rel.key === "sangguk" ? "sg" : "bh";
+      h += `<span class="ps-arrow ${cls}">${esc(rel.text)}</span>`;
+    }
+    return h;
+  }).join("");
+  const suriHtml = r.hasSuri ? `
+      <section class="ps-block">
+        <h3>2. 전통 81수리 4격 (한자 원획 기준) · 음양</h3>
+        <div class="ps-suri-grid">
+          ${r.four.map(g => `<div class="ps-suri ${g.res.key}"><span class="lbl">${esc(g.label)}</span><b class="num">${g.res.num}수</b><span class="gr">${esc(g.res.label)}</span><span class="desc">${esc(g.res.desc)}</span></div>`).join("")}
+        </div>
+        <div class="ps-yy"><b>음양</b>${r.yy ? r.yy.par.map((p, i) => `${esc(r.chars[i])}(${r.strokeVals[i]}) ${p}`).join(" · ") + " — " + esc(r.yy.text) : "-"}</div>
+      </section>` : `
+      <section class="ps-block">
+        <h3>2. 전통 81수리 4격 · 음양</h3>
+        <p class="ps-line">한자 이름과 원획(획수)을 넣으면 81수리 4격과 음양을 함께 진단합니다.</p>
+      </section>`;
+  el.innerHTML = `<div class="ps">
+      <header class="ps-head">
+        <div class="ps-label">전통 성명학 · 이름 풀이</div>
+        <h1>태준선생 성명학</h1>
+        <h2>감명서(鑑名書)</h2>
+        <div class="ps-meta">
+          <span><b>이름</b> ${esc(r.name)}${r.hanjaText ? ` (${esc(r.hanjaText)})` : ""}</span>
+          <span><b>발행일</b> ${esc(today)}</span>
+        </div>
+      </header>
+      <div class="ps-nameblock">
+        <div class="ps-names">${r.chars.map(esc).join(" ")}<span class="ps-hanja"> ${esc(hanjaDisp)}</span></div>
+        <div class="ps-strokes"><b>원획</b> ${esc(strokesDisp)}</div>
+      </div>
+      <section class="ps-block">
+        <h3>1. 발음오행 (음령오행) 흐름</h3>
+        <div class="ps-flow">${flowHtml}</div>
+        <p class="ps-line">${r.notes.map(esc).join(" ")}</p>
+      </section>
+      ${suriHtml}
+      <section class="ps-block ps-verdict">
+        <h3>3. 종합 총평 <span class="ps-badge ${r.level}">${esc(r.badge)}</span></h3>
+        <p class="ps-summary">${esc(r.summary)}</p>
+        ${r.showRename ? `<p class="ps-rename">개명 검토 안내 — ${esc(r.renameMsg)}</p>` : ""}
+      </section>
+      <div class="ps-disclaimer">안내: 발음오행·81수리 4격·음양은 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택입니다.</div>
+      <footer class="ps-sign">
+        <div class="ps-sign-left">
+          <span class="ps-issued">태준선생 성명학 · 발행일 ${esc(today)}</span>
+          <span class="ps-signature">태준선생</span>
+          <span class="ps-url">https://pkh70837083.github.io/naming/</span>
+          <span class="ps-yt">다음 무료 앱 소식 — 유튜브 <b>‘태준 선생’</b> 구독 · youtube.com/@taejun7499</span>
+        </div>
+        <div class="ps-seal">${SEAL_SVG}</div>
+      </footer>
+    </div>`;
+}
+
+// ---------- 이메일 · 카톡 공유 ----------
+function buildMailText(r) {
+  const lines = ["안녕하세요. ‘태준선생 성명학’으로 풀어본 성명 감명서입니다.", ""];
+  lines.push(`■ 이름: ${r.name}${r.hanjaText ? ` (${r.hanjaText})` : ""}`);
+  if (r.hasSuri) lines.push(`■ 원획: ${r.strokeVals.join(" · ")}획`);
+  lines.push(`■ 종합: ${r.badge}`);
+  lines.push(`■ 총평: ${r.summary}`);
+  lines.push("");
+  lines.push("[발음오행]");
+  lines.push(flowOneLine(r));
+  r.notes.forEach(n => lines.push(`· ${n}`));
+  lines.push("");
+  if (r.hasSuri) {
+    lines.push("[81수리 4격]");
+    r.four.forEach(g => lines.push(`· ${g.label}: ${g.res.num}수 ${g.res.label} — ${g.res.desc}`));
+    lines.push(`[음양] ${r.yy.par.join(" · ")} — ${r.yy.text}`);
+    lines.push("");
+  }
+  if (r.showRename) { lines.push("[개명 검토 안내]"); lines.push(r.renameMsg); lines.push(""); }
+  lines.push("※ 발음오행·81수리 4격은 전통 성명학 관례를 바탕으로 한 참고 자료입니다.");
+  lines.push("▶ 무료 성명학 앱: https://pkh70837083.github.io/naming/");
+  return lines.join("\n");
+}
+function buildShortText(r) {
+  const lines = ["✍️ 태준선생 성명학 — 성명 감명서", ""];
+  lines.push(`이름: ${r.name}${r.hanjaText ? ` (${r.hanjaText})` : ""}${r.hasSuri ? ` · 원획 ${r.strokeVals.join("·")}획` : ""}`);
+  lines.push(`종합: ${r.badge}`);
+  lines.push("");
+  lines.push(`발음오행: ${flowOneLine(r)}`);
+  if (r.hasSuri) {
+    lines.push(`4격: ${r.four.map(g => `${g.label.split(" ")[0]} ${g.res.num}${g.res.key === "g" ? "吉" : g.res.key === "m" ? "平" : "凶"}`).join(" · ")}`);
+    lines.push(`음양: ${r.yy.par.join("·")} (${r.yy.short})`);
+  }
+  lines.push("");
+  lines.push(`총평: ${r.summary}`);
+  lines.push("");
+  lines.push("무료 성명학 앱 👉 https://pkh70837083.github.io/naming/");
+  lines.push("(전통 성명학 참고용 · 로그인 없음 · 개인정보 전송 없음)");
+  return lines.join("\n");
+}
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+    return ok;
+  } catch (e3) { return false; }
+}
+
+document.getElementById("printBtn").addEventListener("click", () => {
+  if (!lastResult) { toast("먼저 성명 풀이를 실행해 주세요."); return; }
+  renderPrint();
+  setTimeout(() => window.print(), 40);
+});
+document.getElementById("mailBtn").addEventListener("click", () => {
+  if (!lastResult) { toast("먼저 성명 풀이를 실행해 주세요."); return; }
+  const subject = `[태준선생 성명학] ${lastResult.name} 감명서(鑑名書)`;
+  let body = buildMailText(lastResult);
+  if (body.length > 1750) {
+    const r = lastResult;
+    body = ["안녕하세요. ‘태준선생 성명학’으로 풀어본 성명 감명서입니다.", "",
+      `■ 이름: ${r.name}${r.hanjaText ? ` (${r.hanjaText})` : ""}`,
+      `■ 종합: ${r.badge}`,
+      `■ 총평: ${r.summary}`,
+      `■ 발음오행: ${flowOneLine(r)}`,
+      r.hasSuri ? `■ 4격: ${r.four.map(g => `${g.label} ${g.res.num}수 ${g.res.label}`).join(" / ")}` : "",
+      r.hasSuri ? `■ 음양: ${r.yy.par.join(" · ")} — ${r.yy.text}` : "",
+      "", "▶ 무료 성명학 앱: https://pkh70837083.github.io/naming/"].filter(Boolean).join("\n");
+  }
+  window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  if (!lastResult) { toast("먼저 성명 풀이를 실행해 주세요."); return; }
+  const ok = await copyText(buildShortText(lastResult));
+  toast(ok ? "카톡 공유 문구를 복사했습니다. 카톡 대화창에 붙여넣으세요." : "복사에 실패했습니다. 화면의 내용을 길게 눌러 복사해 주세요.");
+});
+
+// ---------- 기록 지우기 ----------
+document.getElementById("clearBtn").addEventListener("click", () => {
+  try { localStorage.removeItem("tj_naming_history"); } catch (e) {}
+  nameInput.value = "";
+  hanjaFullInput.value = "";
+  buildStrokeFields();
+  errMsg.textContent = "";
+  document.getElementById("resultSection").classList.add("hidden");
+  lastResult = null;
+  renderHistory();
+  renderPrint();
+  toast("브라우저에 저장된 기록을 모두 지웠습니다.");
+});
 
 document.getElementById("analyzeBtn").addEventListener("click", () => runAnalysis(true));
 nameInput.addEventListener("keydown", e => { if (e.key === "Enter") runAnalysis(true); });
+document.querySelectorAll(".js-seal").forEach(el => { el.innerHTML = SEAL_SVG; });
 buildStrokeFields();
 renderHistory();
+window.addEventListener("beforeprint", renderPrint);
 </script>
 </body>
 </html>
