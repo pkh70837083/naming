@@ -625,8 +625,146 @@ input:focus {
 .ps-seal { flex: none; }
 .ps-seal svg { display: block; width: 15mm; height: 15mm; }
 
+/* ---------- 사주(四柱) 선택 입력 ---------- */
+.saju-panel { margin-top: 14px; padding: 12px 14px 10px; border: 1px dashed var(--line); border-radius: 14px; background: var(--fill); }
+.saju-switch { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14.5px; font-weight: 800; color: var(--text); cursor: pointer; margin: 0; }
+.saju-switch input { width: 20px; height: 20px; accent-color: var(--gold); flex: none; margin: 0; }
+.saju-opt { font-size: 12px; font-weight: 700; color: var(--gold); }
+.saju-fields { margin-top: 4px; display: grid; gap: 8px; }
+.saju-grid { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr 1fr; gap: 8px; align-items: end; }
+.saju-grid .field { gap: 4px; min-width: 0; }
+.saju-grid label { font-size: 12px; }
+.saju-select { display: block; width: 100%; min-height: 44px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 15px; }
+.saju-select:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+.saju-leap { display: flex; align-items: center; gap: 8px; min-height: 34px; font-size: 13px; font-weight: 600; color: var(--quiet); cursor: pointer; }
+.saju-leap input { width: 18px; height: 18px; accent-color: var(--gold); margin: 0; }
+.saju-safe { color: var(--quiet); }
+.saju-err { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--warn); }
+.saju-err:empty { display: none; }
+@media (max-width: 480px) {
+  .saju-panel { padding: 10px 10px 8px; }
+  .saju-grid { gap: 6px; }
+  .saju-select { font-size: 14px; padding: 8px 4px; }
+}
+
+/* ---------- 한자별 글자 풀이 ---------- */
+.hanja-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hanja-item { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 13.5px; line-height: 1.55; }
+.hj-stroke { font-size: 12.5px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+.hj-char { font-family: Hahmlet, Pretendard, serif; font-size: 21px; font-weight: 800; line-height: 1; }
+.hj-body { min-width: 0; color: var(--quiet); }
+.hj-body b { color: var(--text); font-weight: 700; }
+.hj-el { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--card); font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.hanja-item.no-hanja .hj-char { font-family: inherit; font-size: 13px; font-weight: 700; color: var(--quiet); }
+
+/* ---------- 4격 정의 · 81수리 상세 풀이 ---------- */
+.geok-def { margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: var(--fill); display: grid; gap: 5px; }
+.geok-def p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+.geok-def p b { color: var(--text); font-weight: 700; margin-right: 4px; }
+.subhead { margin: 16px 0 8px; font-size: 14px; font-weight: 800; color: var(--text); }
+.suri-detail { display: grid; gap: 10px; }
+.sd-item { padding: 12px 13px; border-radius: 12px; background: var(--fill); display: grid; gap: 5px; }
+.sd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.sd-num { font-size: 16px; font-weight: 800; }
+.sd-geok { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.sd-text { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--text); }
+
+/* ---------- 사주 4주 · 오행 분포 ---------- */
+.saju-meta { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.5; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.pillar { border-radius: 14px; background: var(--fill); padding: 10px 6px 9px; text-align: center; display: grid; gap: 2px; align-content: start; }
+.p-name { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.p-gan, .p-zhi { font-family: Hahmlet, "Noto Serif KR", serif; font-size: 27px; font-weight: 800; line-height: 1.08; }
+.p-el { font-size: 11px; font-weight: 700; color: var(--faint); }
+.pillar.is-unknown { display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--faint); font-size: 12.5px; font-weight: 700; }
+.el-dist { display: grid; gap: 6px; margin-top: 12px; }
+.el-row { display: grid; grid-template-columns: 26px 1fr 22px 52px; align-items: center; gap: 8px; font-size: 12.5px; }
+.el-row .el-name { font-weight: 800; font-size: 14px; text-align: center; }
+.el-bar { height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; border: 1px solid var(--line); }
+.el-bar i { display: block; height: 100%; border-radius: 999px; background: currentColor; opacity: .82; }
+.el-count { font-weight: 800; text-align: right; }
+.el-tag { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.el-row.is-strong .el-tag { color: var(--warn); }
+.el-row.is-weak .el-tag { color: var(--gold); }
+
+/* ---------- 인쇄용: 한자 풀이 · 4격 정의 · 상세 풀이 · 사주 ---------- */
+.ps-hanja-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 9.4pt; line-height: 1.5; color: #45413A; }
+.ps-hanja-list b { color: #162436; }
+.ps-hanja-list .ps-el-tag { color: #B8872F; font-size: 8.2pt; font-weight: 700; }
+.ps-geok-def { margin-top: 6px; padding: 5px 9px; border-radius: 6px; background: #FAF9F5; border: 1px solid #E4E2DA; font-size: 8.5pt; line-height: 1.5; color: #45413A; display: grid; gap: 1px; }
+.ps-geok-def b { color: #162436; }
+.ps-suri-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; margin-top: 6px; }
+.ps-sd { break-inside: avoid; page-break-inside: avoid; font-size: 8.5pt; line-height: 1.5; color: #45413A; }
+.ps-sd .sd-h { display: block; font-size: 9pt; font-weight: 800; color: #162436; }
+.ps-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ps-pillar { border: 1px solid #E4E2DA; border-radius: 6px; background: #FAF9F5; text-align: center; padding: 4px 2px 3px; }
+.ps-pillar .pn { display: block; font-size: 7.8pt; font-weight: 700; color: #5C626D; }
+.ps-pillar .pchar { font-family: Hahmlet, "Noto Serif KR", serif; font-size: 17pt; font-weight: 800; line-height: 1.08; display: inline-block; }
+.ps-pillar .pel { display: block; font-size: 7.4pt; color: #5C626D; }
+.ps-el-dist { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 6px; }
+.ps-el-cell { border: 1px solid #E4E2DA; border-radius: 6px; padding: 3px 3px; text-align: center; font-size: 7.8pt; color: #45413A; }
+.ps-el-cell b { display: block; font-size: 10pt; }
+.ps-saju-note { margin: 4px 0 0; font-size: 8.5pt; line-height: 1.5; color: #45413A; }
+.ps-saju-note b { color: #162436; }
+
+/* ---------- A4 감명서 여백·글자 정교화 (1쪽에 깔끔히 담기도록) ---------- */
+.ps { font-size: 10.3pt; line-height: 1.52; }
+.ps-head { padding-bottom: 8px; margin-bottom: 9px; }
+.ps-head .ps-label { font-size: 8pt; }
+.ps-head h1 { margin-top: 3px; font-size: 25pt; }
+.ps-head h2 { margin: 1px 0 6px; font-size: 13pt; }
+.ps-meta { padding-top: 5px; font-size: 9pt; }
+.ps-nameblock { padding: 8px 14px; margin-bottom: 9px; }
+.ps-names { font-size: 22pt; }
+.ps-hanja { font-size: 13pt; }
+.ps-strokes { font-size: 9pt; }
+.ps-block { margin-bottom: 8px; }
+.ps-block h3 { margin-bottom: 5px; padding-bottom: 3px; font-size: 10.8pt; }
+.ps-flow { padding: 6px 10px; font-size: 10pt; }
+.ps-line { margin-top: 4px; font-size: 9pt; line-height: 1.45; }
+.ps-suri-grid { gap: 5px; }
+.ps-suri { padding: 5px 5px 4px; }
+.ps-suri .lbl { font-size: 8.2pt; }
+.ps-suri .num { font-size: 14pt; }
+.ps-suri .gr { font-size: 8.2pt; }
+.ps-suri .desc { font-size: 7.6pt; line-height: 1.35; margin-top: 2px; }
+.ps-yy { margin-top: 5px; padding: 5px 10px; font-size: 9pt; }
+.ps-hanja-list { font-size: 8.9pt; line-height: 1.42; }
+.ps-geok-def { grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 4px 9px; font-size: 8pt; line-height: 1.42; margin-top: 5px; }
+.ps-suri-detail { gap: 3px 12px; margin-top: 5px; }
+.ps-sd { font-size: 8pt; line-height: 1.45; }
+.ps-sd .sd-h { font-size: 8.5pt; }
+.ps-verdict { padding: 8px 12px; }
+.ps-verdict h3 { margin-bottom: 3px; font-size: 11pt; }
+.ps-summary { font-size: 9.8pt; line-height: 1.5; }
+.ps-rename { font-size: 8.8pt; line-height: 1.45; margin-top: 4px; }
+.ps-disclaimer { margin-top: 7px; padding-top: 5px; font-size: 7.8pt; line-height: 1.45; }
+.ps-sign { margin-top: 8px; padding-top: 8px; }
+.ps-signature { font-size: 24pt; }
+.ps-issued { font-size: 9pt; }
+.ps-url, .ps-yt { font-size: 8.4pt; }
+.ps-pillars { gap: 5px; }
+.ps-pillar { padding: 3px 2px 2px; }
+.ps-pillar .pchar { font-size: 15pt; }
+.ps-el-dist { gap: 4px; margin-top: 4px; }
+.ps-el-cell { padding: 2px 3px; font-size: 7.6pt; }
+.ps-el-cell b { font-size: 9pt; }
+.ps-saju-note { margin-top: 3px; font-size: 8pt; line-height: 1.42; }
+.ps-block { margin-bottom: 5px; }
+.ps-head h1 { font-size: 23pt; }
+.ps-head h2 { font-size: 12pt; margin-bottom: 4px; }
+.ps-nameblock { padding: 6px 14px; margin-bottom: 6px; }
+.ps-sd { font-size: 7.8pt; line-height: 1.4; }
+.ps-sd .sd-h { font-size: 8.3pt; }
+.ps-sign { margin-top: 4px; padding-top: 5px; }
+.ps-disclaimer { margin-top: 5px; }
+.ps-geok-def { font-size: 7.8pt; }
+.ps-verdict { padding: 6px 12px; }
+/* .hidden 은 새 display 규칙보다 항상 우선 */
+.hidden { display: none !important; }
+
 @media print {
-  @page { size: A4; margin: 12mm 11mm 10mm; }
+  @page { size: A4; margin: 10mm 11mm 8mm; }
   html, body { background: #fff !important; background-image: none !important; }
   body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -683,6 +821,58 @@ input:focus {
       <p class="hint">※ 위 콤보에서 한자를 고르면 바로 채워집니다. 사전에 없는 한자나 획수는 <b>직접 입력</b>을 골라 쓰거나 각 칸에 넣으셔도 됩니다. 모르면 비워 두고 발음오행만 보셔도 됩니다.</p>
     </div>
 
+    <div class="saju-panel" id="sajuPanel">
+      <label class="saju-switch" for="sajuOn">
+        <input type="checkbox" id="sajuOn">
+        <span class="saju-switch-title">🧭 사주 간지·오행 보완 함께 보기 <span class="saju-opt">(선택)</span></span>
+      </label>
+      <p class="hint" style="margin-top:2px;">생년월일시를 넣으면 사주 4주 8자와 오행(木·火·土·金·水) 분포를 살펴, 이름의 발음오행·자원오행이 부족한 오행을 보완하는지 함께 짚어 드립니다.</p>
+      <div id="sajuFields" class="saju-fields hidden">
+        <div class="saju-grid">
+          <div class="field">
+            <label for="calType">달력</label>
+            <select id="calType" class="saju-select"><option value="solar">양력</option><option value="lunar">음력</option></select>
+          </div>
+          <div class="field">
+            <label for="sajuYear">년</label>
+            <select id="sajuYear" class="saju-select"></select>
+          </div>
+          <div class="field">
+            <label for="sajuMonth">월</label>
+            <select id="sajuMonth" class="saju-select"></select>
+          </div>
+          <div class="field">
+            <label for="sajuDay">일</label>
+            <select id="sajuDay" class="saju-select"></select>
+          </div>
+        </div>
+        <label class="saju-leap hidden" id="sajuLeapWrap" for="sajuLeap"><input type="checkbox" id="sajuLeap"> 윤달(閏月) 생일입니다</label>
+        <div class="field">
+          <label for="sajuHour">출생시간 (12지지 시진)</label>
+          <select id="sajuHour" class="saju-select">
+            <option value="">모름 — 연·월·일 3주 6자만 보기</option>
+            <option value="0">자시(子時) 23:30~01:29</option>
+            <option value="1">축시(丑時) 01:30~03:29</option>
+            <option value="2">인시(寅時) 03:30~05:29</option>
+            <option value="3">묘시(卯時) 05:30~07:29</option>
+            <option value="4">진시(辰時) 07:30~09:29</option>
+            <option value="5">사시(巳時) 09:30~11:29</option>
+            <option value="6">오시(午時) 11:30~13:29</option>
+            <option value="7">미시(未時) 13:30~15:29</option>
+            <option value="8">신시(申時) 15:30~17:29</option>
+            <option value="9">유시(酉時) 17:30~19:29</option>
+            <option value="10">술시(戌時) 19:30~21:29</option>
+            <option value="11">해시(亥時) 21:30~23:29</option>
+          </select>
+        </div>
+        <p id="sajuErr" class="saju-err"></p>
+        <p class="hint saju-safe">🔒 <b>개인정보 안심 안내</b> — 생년월일시는 이 기기 브라우저 안에서만 계산되며 외부 서버로 전송·저장되지 않습니다.</p>
+        <p class="hint">· 지원 범위: 양력·음력 <b>1900~2050년</b>. 음력은 한국천문연구원(KASI) 음양력 데이터로 양력으로 바꿔 계산하고, 없는 날짜(예: 29일까지인 달의 30일)나 범위 밖은 계산하지 않고 안내합니다.</p>
+        <p class="hint">· 연주·월주는 <b>절기(입춘·경칩·청명…)</b> 기준이고, 시진 구간은 서울(약 127.5°E) 진태양시 차이 <b>30분</b>을 반영했습니다. 1954.3.21~1961.8.9 출생은 당시 표준시가 UTC+8:30이었으니 경계에 걸리면 실제 시각을 함께 확인해 주세요.</p>
+        <p class="hint">· 자시(子時)는 00:00~01:29를 같은 날 일주로 계산합니다. 밤 23:30~23:59에 태어나셨다면 생일을 <b>다음 날</b>로 골라 주세요(조자시설).</p>
+      </div>
+    </div>
+
     <button id="analyzeBtn" class="btn-primary" type="button">성명 풀이 보기</button>
     <p id="errMsg" class="hint" style="color: var(--warn);"></p>
   </section>
@@ -700,11 +890,35 @@ input:focus {
     <div id="flowWrap" class="flow"></div>
     <ul id="phoneticNotes" class="points"></ul>
 
+    <div id="hanjaSection" class="hidden" style="margin-top: 18px;">
+      <h2>2. 한자별 글자 풀이 (원획 기준)</h2>
+      <ul id="hanjaList" class="hanja-list"></ul>
+    </div>
+
     <div id="suriSection" class="hidden" style="margin-top: 18px;">
-      <h2>2. 전통 81수리 4격 (한자 원획 기준)</h2>
+      <h2>3. 전통 81수리 4격 (한자 원획 기준) · 음양</h2>
       <div id="suriGrid" class="grid-4"></div>
       <div id="yyRow" class="yy-row hidden"></div>
+      <div class="geok-def" aria-label="4격이 주관하는 시기">
+        <p><b>원격(元格) · 초년운</b> 어린 시절~청년 초반의 기질·재능·출발운을 봅니다.</p>
+        <p><b>형격(亨格) · 청·장년운</b> 사회 활동기의 성장·대인관계·성과운을 봅니다.</p>
+        <p><b>이격(利格) · 중·말년운</b> 중년 이후의 안정·명예·재물·인덕운을 봅니다.</p>
+        <p><b>정격(貞格) · 총운</b> 인생 전반의 큰 흐름과 총체적인 결실운을 봅니다.</p>
+      </div>
+      <h3 class="subhead">81수리 상세 풀이</h3>
+      <div id="suriDetail" class="suri-detail"></div>
     </div>
+
+    <div id="sajuSection" class="hidden" style="margin-top: 18px;">
+      <h2>4. 사주 간지(四柱干支) · 오행 분포와 보완</h2>
+      <p id="sajuMeta" class="saju-meta"></p>
+      <p id="sajuTerm" class="hint"></p>
+      <div id="sajuPillars" class="pillars"></div>
+      <div id="sajuEls" class="el-dist" aria-label="사주 오행 분포"></div>
+      <ul id="sajuNotes" class="points" style="margin-top: 12px;"></ul>
+    </div>
+    <p id="sajuEmptyHint" class="hint hidden" style="margin-top: 14px;">💡 위에서 <b>사주 간지·오행 보완 함께 보기</b>를 켜고 생년월일시를 넣으면 사주 간지와 오행 분포 보완 풀이를 함께 볼 수 있습니다.</p>
+
 
     <div id="renameAdvice" class="rename-box hidden" style="margin-top: 16px;">
       <h3>현실 직시 — 개명을 검토해 볼 신호입니다</h3>
@@ -920,6 +1134,102 @@ Object.keys(HANJA_WONHOEK).forEach(k => { if (!/^[\u4e00-\u9fff]$/.test(k)) dele
 const HANJA_READING = {"金":"김","李":"이","朴":"박","崔":"최","鄭":"정","姜":"강","趙":"조","尹":"윤","張":"장","林":"임","韓":"한","吳":"오","申":"신","徐":"서","權":"권","黃":"황","安":"안","宋":"송","柳":"유","洪":"홍","全":"전","高":"고","文":"문","楊":"양","孫":"손","裵":"배","曺":"조","白":"백","許":"허","劉":"유","南":"남","沈":"심","盧":"노","丁":"정","郭":"곽","成":"성","車":"차","朱":"주","禹":"우","具":"구","田":"전","閔":"민","嚴":"엄","蔡":"채","元":"원","千":"천","方":"방","孔":"공","康":"강","玄":"현","咸":"함","卞":"변","廉":"염","邊":"변","秋":"추","都":"도","蘇":"소","宣":"선","羅":"라","陳":"진","奇":"기","琴":"금","奉":"봉","史":"사","吉":"길","延":"연","魏":"위","表":"표","明":"명","潘":"반","兌":"태","峻":"준","俊":"준","泰":"태","太":"태","京":"경","浩":"호","鎬":"호","景":"경","慶":"경","敬":"경","光":"광","廣":"광","圭":"규","奎":"규","根":"근","基":"기","達":"달","大":"대","德":"덕","東":"동","茂":"무","美":"미","民":"민","敏":"민","珉":"민","瑞":"서","恩":"은","智":"지","志":"지","宇":"우","賢":"현","炫":"현","昊":"호","溫":"온","彩":"채","英":"영","永":"영","秀":"수","道":"도","河":"하","洙":"수","潤":"윤","海":"해","泳":"영","洋":"양","淵":"연","演":"연","源":"원","漢":"한","澤":"택","濟":"제","江":"강","清":"청","淑":"숙","淳":"순","準":"준","濬":"준","浚":"준","花":"화","芳":"방","芬":"분","榮":"영","華":"화","蓮":"연","蘭":"난","芝":"지","菊":"국","荷":"하","福":"복","祿":"록","祥":"상","祐":"우","禮":"례","祖":"조","神":"신","宗":"종","定":"정","正":"정","政":"정","貞":"정","禎":"정","靜":"정","晶":"정","廷":"정","庭":"정","珍":"진","眞":"진","振":"진","鎮":"진","進":"진","昌":"창","哲":"철","澈":"철","春":"춘","忠":"충","平":"평","亨":"형","憲":"헌","惠":"혜","慧":"혜","好":"호","弘":"홍","煥":"환","輝":"휘","熙":"희","喜":"희","興":"흥","曦":"희","錫":"석","善":"선","世":"세","昭":"소","壽":"수","順":"순","承":"승","時":"시","信":"신","新":"신","先":"선","仙":"선","鮮":"선","旋":"선","選":"선","碩":"석","石":"석","雪":"설","愛":"애","雅":"아","玉":"옥","完":"완","龍":"용","容":"용","月":"월","裕":"유","銀":"은","義":"의","益":"익","仁":"인","日":"일","在":"재","宰":"재","載":"재","周":"주","珠":"주","夏":"하","希":"희","建":"건","健":"건","國":"국","貴":"귀","均":"균","男":"남","年":"년","度":"도","亮":"양","烈":"열","模":"모","範":"범","柄":"병","炳":"병","寶":"보","相":"상","城":"성","盛":"성","聖":"성","星":"성","松":"송","修":"수","勝":"승","植":"식","實":"실","心":"심","妍":"연","藝":"예","伍":"오","鈺":"옥","王":"왕","友":"우","雄":"웅","有":"유","允":"윤","融":"융","殷":"은","音":"음","儀":"의","二":"이","一":"일","子":"자","材":"재","才":"재","財":"재","典":"전","傳":"전","點":"점","精":"정","朝":"조","鐘":"종","鍾":"종","主":"주","竹":"죽","中":"중","重":"중","知":"지","地":"지","鎭":"진","贊":"찬","燦":"찬","初":"초","台":"태","天":"천","必":"필","學":"학","恒":"항","香":"향","現":"현","協":"협","炯":"형","衡":"형","和":"화","孝":"효","勳":"훈","曉":"효","厚":"후","薰":"훈","皓":"호","晃":"황","暉":"휘","訓":"훈","昕":"흔","博":"박","彬":"빈"};
 // 콤보 안에서 자주 쓰는 인명용 한자를 앞쪽에 보여 주기 위한 선호 순서
 const HANJA_PREF = "朴博泰兌太台俊峻準濬浚敏珉民閔彬惠慧善先宣仙鮮秀修洙壽珍眞振鎭進陳賢炫現玄浩昊鎬皓好英永榮泳成星聖盛城正貞定政靜晶廷庭禎精景慶京敬恩銀殷智志知芝宇祐友禹妍延淵蓮演允潤宰在載才材財錫碩石熙喜曦希輝暉煥憲哲澈昌河夏荷龍容相祥雅義儀花華和基奇東美朱周珠主大信新時順淳承勝世瑞仁日光月";
+
+// ---------- 사주 만세력 데이터 (1900~2050) ----------
+// 절기 시각(KST) — 연도별 12절, 1월 1일 00:00부터의 초를 base36 5자리로 압축
+const SAJU_TERMS_B36 = "09hul1s3xv3b8og4v7zt6g64081xwv9o5swbabcacvwrqegm9xg0d28hjbl209y0z1sk2g3bou54vo9x6gmk082egr9omcmbarsucwd53eh2msg0thhhjs3p0aelx1t0nm3c5ck4w4me6h2oo82ucz9p217bb7d4cwspdehibag19dmhk88d0auwv1th053clm44wkr56hiqa83afv9pi90bbnqecx96lehytkg1pubhkomv0bb9q1txc73d1y34x13f6hz2y83qtm9pyotbc47rcxpnaeif7ag264ahl4u809wt61siyd3bno04vmw46gkvg82ch99ok5bbapixcwawaeh0gog0reyhjq5z0acuf1sz2i3c3w64w3846h1a582sxi9p0lgbb5xycwrb0ehgwtg17y6hk6rp0atf11tfi13ck554wjbb6hh9b838uw9pgimbblvycx7beehx0ig1o4hhkmz20b9lv1tvmp3d06m4wzaa6hx7w83ovr9pwo0bc24icxnj4eid4rg244phl2wp09uvd1sgy73bllb4vkt16give82an89oih9banxgcw99negyrwg0pprhjoi10ab791sxdm3c2264w1676gz0882qhw9oy32bb3f8cwosyehef5g15gzhk4c50ar2s1td943chwq4wgzk6hesi836b49pe07bbji1cx524ehuswg1luchkkkm0b74h1tt573cxqz4wwwf6huuf83mht9puaibbztycxldfeib36g224ehl0u509soi1sen23bj6y4vibr6gg9r827uc9ofgsbakubcw6aoegw0sg0n5ihjm0d0a8nf1suos3bz904vyce6gw9f82nvw9ovlcbb10ncwmi2ehc9zg13idhk2ht0ap741tb6e3cfkg4weff6hc4k833mv9pbcxbbgvhcx2ghehsasg1jk2hkijt0b5ab1trba3cvq94wukd6hs6x83jmr9prd9bbwy7cxikbei8d3g1zifhkye909qfr1scjw3bh5c4vg766ge06825im9od7pbaiq7cw4axegu3kg0l9ihjk5n0a6vb1st0h3bxmv4vwnc6gubn82lm99ot1jbaycccwjv2eh9r5g113ghk05h0amxs1t91n3cdl54wcjw6ha8o831mc9p966bbekpcx061ehq3kg1hf6hkgez0b33z1tp423ctl24wsku6hqet83hzy9ppr0bbv92cxgs8ei6kkg1xs6hkwqg09os41sato3bfb94veah6gc35823l19ob6ybagkdcw203egrpog0ivuhjhv10a4o71squo3bvgd4vugo6gs8282jqf9orfpbawxwcwiijeh8bpg0zjchjyhq0al7c1t78h3cboq4wakb6h87q82znu9p7ebbbd0tcwyr9ehopmg1fz8hkevl0b1h91tnek3crsc4wqn76hoar83fqj9pnh0bbt4ecxevuei4uxg1w4nhkv0b09mwq1s8t93bd7q4vc5f6g9xr821hy9o99ibaevtcw0mpegqmyg0hzphjgz50a3mh1spjs3btvh4vsmh6gq5w82hhd9op1cbauhocwg6feh69fg0xsuhjx0f0ajud1t5u23ca3s4w8q66h64g82xd99p4z7bbakbcwwd1ehmh5g1dyuhkd3u0azvz1tlva3cq624wouv6hmch83dol9pldrbbr1ucxcuxei2wfg1uaihktcs09lgp1s7ij3bbx94vapd6g87881zdz9o6sqbac6hcvxtyegnueg0f9rhjee00a1881snd73brvl4vqqa6go8z82fgq9omwsbasaycwdzaeh42gg0vlohjusd0ahkn1t3jq3c7vi4w6m26h43z82vdl9p2xabb8escwu4rehk8rg1bsfhkaz30axr31tjow3cny74wmmj6hk3w83be79piz3bboh0cxa4sei042g1rishkqmm09iqw1s4rg3b94c4v7w56g5hl81wwv9o4ltbaa6icvvvqegluhg0d7mhjcah09z3f1sl613bpjw4vo8r6gln882cu99okcpbapu2cwbk8eh1mzg0t4hhjsa70af3v1t1553c5gy4w43x6h1g282slb9p058bb5rocwro4ehhvgg19d7hk8eq0av1p1tgws3cl5u4wjv86hhe6838r49pgh6bbm7ycx86behye1g1pwehkoyd09gww1s2ql3b6y04v5ma6g34b81ue09o1wjba7e8cvt6zegje6g0b03hja7s09wzw1siwy3bn4a4vlp36gj2l82ab19ohw9banh5cw9c8egzmcg0rcjhjqom0adif1szde3c3fn4w1uc6gz3282qa29oxykbb3prcwpq1ehg2cg17sihk74c0atzg1tfwk3cjzy4widm6hfj4836le9pe5dbbjttcx5sqehw2ng1nomhkmwf09f2i1s12w3b5cs4v3xj6g18e81sdc9nzx4ba5kgcvrjoeghvog09k3hj8ta09vnu1shoy3blzk4vkjq6ghre828q79og2abaliicw7e7egxs6g0pmjhjp1z0abze1sxys3c25i4w0mm6gxsx82orl9ow4qbb1mucwnjwehdxhg15pvhk52q0arxf1tdu73chze4wghy6hdu7835259pco2bbibfcx48kehuijg1m73hkli209dpe1rzoa3b3vb4v2ea6fzoz81qt09ny8mba3ofcvpfjegflvg078zhj6kr09tj71sfmh3bjx24vig86gfnt826p69oe60bajpzcw5lpegvvzg0nl9hjmwb0a9qk1svnx3bzt84vy9k6gvgx82mk09ou50bazw3cwlz3ehce5g144mhk3dn0aq4d1tby03cg0h4wefk6hbn1832pv9pa8gbbfvtcx1wbehs9sg1jywhkj6p09b8k1rx213b15g4uzmk6fwwy81o3d9nvonba1cwcvne9egdueg05nmhj4zo09rsj1sdmm3bhn24vfy36gd15824109obi5bah3zcw343egtm3g0lkvhjl440a82m1stye3bxwg4vw2e6gszf82ju89or9rbawyecwj2aeh9kng11gchk0vu0ans91t9o63cdo64wbx26h8y182zxu9p7iebbdblcwziuehq21g1hvyhkh8l099fe1rvch3azg24uxt06fuv681lqs9nt26b9ykbcvkjvegb1dg02xlhj2dn09pbh1sbb53bfgw4vdum6gavm821pd9o8zybaeigcw0j3egr3ig0j4ahjinh0a5js1srdc3bvbl4vtkk6gqly82hkd9op1sbaurecwgwyeh7iwg0zj9hjz1y0alyh1t7rv3cbor4w9vx6h6wm82xvn9p5cnbbaz0cwwzkehnftg1fb6hkeri0971d1rsz13ax0v4uvbd6fsda81jd79nqw9b9wlfcviobeg95yg011dhj0h809nf81s9dz3bdg44vbol6g8ly81zgb9o6vpbackmcvyq1egpbwg0hbthjgun0a3t61spqa3btqb4vrx26gosi82fk39omx4basmscwevueh5kcg0xjfhjwy40ajqr1t5il3c9g64w7ol6h4pl82voy9p393bb93kcwvfmehm6fg1e7dhkdmw095r01rrhe3avdr4utm76fqng81hko9noyzb9ukjcvgooeg7cwfzzgzhiz3609m281s7ww3bbt54v9x26g6rs81xk39o4x5baak4cvwpkegnf5g0fm6hjfbr0a2c21so4w3brwl4vpv36gmml82dg29okypbaquccwd7qeh40eg0w5vhjvt00ait81t4o73c8in4w6ik6h39182tzj9p1djbb72xcwtb2ehjzug1c16hkbkf093v91rpsu3att24urz76fot881fji9nmvmb9sjocverqeg5ijfzxmwhix7w09k6k1s6303ba1l4v8656g4yq81vmp9o2vnba8hkcvupdeglijg0ds3hjdix0a0kj1smfd3bq9t4voah6gl1282boi9oiwvbaoi3cwapieh1gng0tmbhjt940ag7m1t20b3c5tl4w3ut6h0oz82rjt9oz1dbb4tbcwr30ehhtbg19wthk9hr091s01rnm43arhm4upkr6fmez81d759nkkjb9q7icvccdeg2zsfzv2whiupi09hqr1s3o63b7lf4v5mw6g2cb81sz19o09jba5y6cvs75egiykg0b47hjaq709xn61sjed3bn5w4vl406ghtk828k39og17balz0cw8icegzhmg0rqdhjrbi0ae5q1sztp3c3is4w1g26gy5y82own9owbhbb23hcwoh6ehfdlg17lnhk77608ze71rl303aot04umr56fjhb81a7e9nhllb9ndccv9r0eg0pffzt22histb09ft71s1k53b57u4v30c6fzkg81q639nxiiba3bacvpr4eggsfg099yhj97p09wd61si6o3bltn4vjii6gfxb826e19odn0bajetcw5vhegwvgg0p8chjp0x0ac3m1sxxs3c1o64vzhf6gw0082mk19otwqbazrxcwmb0ehdcrg15pmhk5g808xt31rjnp3anhl4ulg86fi2o818ld9nfrsb9leecv7q5efyp8fzr4dhiqzd09e401s00x3b3vn4v1tk6fye881ouh9nvxlba1hgcvns0egerig078phj75d09u8l1sg0i3bjoq4vhhx6ge2m824on9oc11bahu5cw4blegve2g0nunhjnpo0aas51swjs3c07h4vy0i6gum482la89osnwbaye6cwkp3ehbk2g13udhk3m308w121rhwb3aloj4ujke6fg5z816rr9ne3sb9jv9cv681efx3wfzpe5hip5f09c8b1ry3s3b1uy4uznt6fw5b81mnt9ntyzb9ztlcvmcvegdflg05uuhj5o509spu1sei63bi6o4vfxz6gce3822uu9oa41bafxdcw2hfegtl4g0lz0hjlo40a8k31su783bxt34vvl86gs4x82iqd9oq4ibaw1tcwioeeh9uzg12bwhk22r08uah1rfvn3ajf94uh6n6fdqw814bw9nbmzb9hf4cv3wdefv0xfznl5hinj909amq1rwcu3azw84uxi76ftv081k9z9nrh9b9x80cvjppegav9g03hdhj3hk09qlo1sca43bfpd4vd5k6g9db81zrm9o74fbad4pcvzw7egr7gg0jtghjjr00a6tu1ssjd3bw1k4vtl46gpuv82g8t9oniubatdrcwfz7eh766g0zpjhjzlg08s0j1rdt93ahgw4uf5u6fbhv811sp9n8wdb9emgcv15tefsdjfzkzwhikyx0983e1rtvc3axg64uv1k6frb281hl69noosb9ufwcvh2geg8f1g0176hj1bm09oiv1saa03bdsf4vbbu6g7kt81xvt9o50bbaaq3cvx9legohvg0h52hjh5c0a4a71sq0h3btiw4vr386gneg82dt79ol33baqxocwdikeh4ptg0xb2hjx9o08pq71rbhx3af2w4ucpz6f92v80zhd9n6peb9chycuz0zefq6qfzirxhiisd096071rrvk3aviu4ut506fpe581fo49nmsab9sjacvf3veg6chfzyzchiyy509m0t1s7pf3bb6s4v8pi6g4y381vas9o2loba8m8cvvgyegmxcg0fnbhjfl30a2kf1so563brk34vp3d6glfe82bvz9oj80bap5dcwbupeh376g0vw9hjvvc08o8s1r9v93adav4uats6f74e80xi79n4qbb9akicux81efokmfzhcehihg4094m91rqas3atnf4uqyx6fn1a81daa9nkipb9qh2cvdajeg4sxfzxpzhixyn09l8l1s6z33bac64v7md6g3lo81tr79o0xnba6vicvtonegl4lg0dwfhjdz30a1561smvc3bqb44vnpa6gjrm829xm9oh38ban0zcw9umeh1bpg0u44hju5q08mm41r8c13abu44u9cm6f5iq80vpb9n2r6b98j9cuv8zefmppfzflghifs50930i1ros53as9x4upqh6flu681bym9nixnb9olicvb7qeg2nifzvkdhivrq09iy71s4kw3b7w44v57h6g19h81rgv9nynfba4kicvrdqegiwxg0btzhjc0l09z6x1sktp3bo4q4vlg76ghk4827uy9of44bal0ocw7pjegz26g0rtlhjrxl08kgz1r67q3a9na4u7156f34280tb49n0fmb969lcusygefkbifzd2qhid6h090e91rm5g3apjs4umtv6fir3818tn9nfxrb9lvzcv8t1eg0fnfzte3hitkp09gqy1s2ec3b5pz4v2zr6fyy081p149nw5kba243cvp15eggn5g09k1hj9nh09wpe1si8o3bli04visg6getq824zk9oc4pbai2ycw4zkegwmeg0plmhjpru08i7k1r3r03a6z74u48b6f08q80qeg9mxihb93dxcuq81efhusfzaxshibb208ymn1rkbr3anla4ukqu6fgle816mc9ndnzb9jhvcv6ahefxw5fzqyuhirbz09en11s0aw3b3hz4v0jz6fwap81m9k9nte0b9zfqcvmh2ege7ug07a8hj7kc09ut71sghc3bjr34vgxd6gcst822v69o9zvbafyxcw2wdegujjg0nj9hjnrk08gc21r22d3a5gr4u2s36eyqa80oqv9mvpob91hycuob4effxifz8z5hi9a808wkb1ri9g3aljs4uips6fej2814h29nbgmb9hc4cv4adefw36fzpb4hipqt09d281rypf3b1ws4uz176fuvo81kwy9ns0fb9xyccvkvaegcjdg05lphj5wx09t5z1sesr3bi0l4vf5v6gb1t8214u9o89lbae8dcw155egsrng0lrhhjm0j08ekx1r08s3a3ij4u0ov6ewjq80ml09mtoib8zmpcumkeefe8xfz7b1hi7mf08ux91rgni3ajyz4uh5b6fcya812wl9n9xtb9fv4cv2tiefukjfznoxhinz709b4y1rwnx3azsa4uwts6fsko81iiq9npm9b9vptcviw6egatgg040ohj4au09re61sctj3bfus4vcvl6g8pn81yte9o604bac2bcvz5eegr04g0k77hjkju08d321qym03a1pi4tyqj6euin80kiu9mrl5b8xhycukg8efc93fz5hzhi5z608tbg1rewn3ahwx4uepq6fa7980zz19n6zdb9d0kcv05uefs5gfzljuhim54099k31rv6x3ay8e4uv1s6fqja81gal9nnb5b9te5cvgkjeg8hyg01rbhj26v09pia1sb573be9x4vb7t6g6st81wki9o3hfba9fgcvwiwegofxg0hpghji4f08aqn1qwdg39zk64twl06es7d80hy89mosbb8ulzcuhmlef9kpfz2yshi3jp08qym1rcnk3afuc4ucuo6f8h880y8l9n52xb9av7cuxssefpotfzj2thijnk0970m1rsl63avlx4ush76fo2081dv09nktrb9qsmcvdvgeg5sifzz4bhizmt09mz31s8k13bblb4v8h66g44c81u2o9o16iba77bcvu8yegm27g0f9ghjfp5088dv1qu2n39x9d4tu9c6epwy80fsm9mmtbb8srkcufruef7kwfz0ryhi17008oiy1ra643ad9i4ua4d6f5l680va69n28hb98awcuvk2efnnhfzh2khihkp094ul1rqd73atd34uq7c6flqo81bji9nilfb9orkcvc3neg47nfzxlghiy0t09l6v1s6ln3b9j34v6dc6g1z481run9nyw6ba4ykcvs77egkapg0dqhhje8w086tj1qs9c39v5y4trxl6enez80d6f9mk5lb8q6acuddyef5j9fyz4hhhzuw08nbj1r8wm3abu04u8if6f3va80tj59n0hfb96j7cutrbeflvvfzfg4hig5d093kv1rp4n3as034uols6fjvl819gq9ngdzb9milcv9w6eg246fzvnshiwak09jok1s5993b87r4v4x56g0ac81pyd9nwvyba2xlcvq7oegidog0bwhhjcir0858t1qqvf39tyd4tqtg6emah80by49mirxb8onrcubrzef3v3fyxeuhhy4708lkp1r76c3aa4i4u6t56f24180rmr9mye9b94bkcurjuefjs0fzdgthiea0091rt1rnc83aq7s4umuc6fi6b817tv9nernb9ku7cv844eg08ufztrjhiuf609hu31s3ek3b6c44v3196fyfn81o5g9nv44ba14tcvobkeggdag09swhjae50834a1qopz39rps4tofq6ejqx809b09mg5jb8m57cu9dcef1icfyv1whhvqe08j6m1r4th3a7tq4u4jt6ezvh80pfr9mwaub92cqcupnvefhvpfzbgthic3g08zeb1rku03anno4uk9u6ffkv8156b9nc2hb9i6ocv5mdefxy9fzrl4his7o09fgy1s0tx3b3kr4v0596fvh881l6s9ns6nb9yagcvlnnegdyag07m3hj8bg0810b1qmgm39p9u4tlvm6eh7b806v59mdtkb8jvjcu757eezd7fyt1vhhtve08hdg1r2vx3a5ls4u1z36ewzy80mdv9mt79b8zbocumsbeff6ufz8zrhi9vm08xer1riy53aloy4ui2m6fd3p812ix9n9eyb9fn9cv37refvmyfzpcdhiq2i09dh51ryzw3b1ue4uyec6ftl081j2o9npwub9vzmcvjf0egbsqg05iwhj69j07yzc1qkh339nbp4tjw56ef18804ee9mb2vb8h0pcu4deeewsjfyqo6hhrlw08f5c1r0p63a3iq4u01l6ev7i80knl9mrfcb8xfpcuktbefd8hfz74bhi81u";
+// KASI 음양력 데이터 (1900~2050년, 연도별 1개)
+const SAJU_LUNAR_DATA = [0x830084bd,0x82c404ae,0x82c60a57,0x82fe554d,0xc2c40d26,0x82c60d95,0x83014655,0x82c4056a,0xc2c609ad,0x8300255d,0x82c404ae,0x83006a5b,0xc2c40a4d,0x82c40d25,0x83005da9,0x82c60b55,0xc2c4056a,0x83002ada,0x82c6095d,0x830074bb,0xc2c4049b,0x82c40a4b,0x83005b4b,0x82c406a9,0xc2c40ad4,0x83024bb5,0x82c402b6,0x82c6095b,0xc3002537,0x82c40497,0x82fe6656,0x82c40e4a,0xc2c60ea5,0x830156a9,0x82c605b5,0x82c402b6,0xc30138ae,0x82c4092e,0x83017c8d,0x82c40c95,0xc2c40d4a,0x83016d8a,0x82c60b69,0x82c6056d,0xc301425b,0x82c4025d,0x82c4092d,0x83002d2b,0xc2c40a95,0x83007d55,0x82c40b4a,0x82c60b55,0xc3015555,0x82c604db,0x82c4025b,0x83013857,0xc2c4052b,0x83008a9b,0x82c40695,0x82c406aa,0xc3006aea,0x82c60ab5,0x82c404b6,0x83004aae,0xc2c60a57,0x82c40527,0x82fe3726,0x82c60d95,0xc30076b5,0x82c4056a,0x82c609ad,0x830054dd,0xc2c404ae,0x82c40a4e,0x83004d4d,0x82c40d25,0xc3008d59,0x82c40b54,0x82c60d6a,0x8301695a,0xc2c6095b,0x82c4049b,0x83004a9b,0x82c40a4b,0xc300ab27,0x82c406a5,0x82c406d4,0x83026b75,0xc2c402b6,0x82c6095b,0x830054b7,0x82c40497,0xc2c4064b,0x82fe374a,0x82c60ea5,0x830086d9,0xc2c605ad,0x82c402b6,0x8300596e,0x82c4092e,0xc2c40c96,0x83004e95,0x82c40d4a,0x82c60da5,0xc3002755,0x82c4056c,0x83027abb,0x82c4025d,0xc2c4092d,0x83005cab,0x82c40a95,0x82c40b4a,0xc3013b4a,0x82c60b55,0x8300955d,0x82c404ba,0xc2c60a5b,0x83005557,0x82c4052b,0x82c40a95,0xc3004b95,0x82c406aa,0x82c60ad5,0x830026b5,0xc2c404b6,0x83006a6e,0x82c60a57,0x82c40527,0xc2fe56a6,0x82c60d93,0x82c405aa,0x83003b6a,0xc2c6096d,0x8300b4af,0x82c404ae,0x82c40a4d,0xc3016d0d,0x82c40d25,0x82c40d52,0x83005dd4,0xc2c60b6a,0x82c6096d,0x8300255b,0x82c4049b,0xc3007a57,0x82c40a4b,0x82c40b25,0x83015b25,0xc2c406d4,0x82c60ada,0x830138b6];
+// 81수리 1~81 상세 해설
+const SURI_DETAIL = {
+  1: "태초(太初)의 수로 만물이 처음 열리는 기운입니다. 독립심과 개척 정신이 강해 스스로 길을 여는 힘이 있고, 새로운 일을 시작할 때 특히 빛을 봅니다. 다만 첫걸음의 패기가 독선으로 흐르지 않도록 주변의 의견을 함께 들으면 기반이 오래갑니다.",
+  2: "혼돈과 분리의 기운이 좌우를 흔드는 수입니다. 뜻을 세워도 힘이 흩어지기 쉬워 한곳에 집중하는 훈련이 무엇보다 중요합니다. 기대를 크게 걸기보다 작은 성취를 차곡차곡 쌓고, 계약이나 동업은 서두르지 않을 때 안정을 찾습니다.",
+  3: "명당(明堂)에 빛이 드는 수로 총명함과 발전의 기운이 따릅니다. 생각이 밝고 기회를 알아보는 눈이 있어, 새 일을 열거나 사람을 이끌 때 성과가 따르기 쉽습니다. 기개가 앞서니 겸손을 곁들이면 복록이 더 오래갑니다.",
+  4: "만사가 흔들리기 쉬운 수로, 의지가 약해지고 일이 자주 어긋날 수 있습니다. 다만 이는 어려움이 잦다는 뜻이지 이를 수 없다는 뜻은 아닙니다. 중요한 결정은 서두르지 말고 한 번 더 확인하며, 건강과 재물 관리에 안전장치를 둘 때 흐름이 바뀝니다.",
+  5: "대나무를 심어 숲이 되는 수로 복록과 균형의 기운이 있습니다. 신뢰를 쌓고 사람을 두루 어울리게 하며, 한 번에 크게 뜨기보다 꾸준히 키워 가는 방식이 잘 맞습니다. 가정과 일의 균형을 지키고 주변과 나눌수록 덕이 오래갑니다.",
+  6: "두터운 덕으로 만물을 싣는 수로 안정과 신망이 따릅니다. 성품이 너그럽고 책임감이 있어 주위의 신뢰를 얻고, 집안을 일으키는 기반이 든든합니다. 다만 남의 짐을 지나치게 떠안지 않도록 적절히 나누어 주는 지혜도 함께 필요합니다.",
+  7: "결단과 추진력이 뚜렷한 수로, 뜻을 굳게 세우면 기세가 강해집니다. 한번 마음먹은 일을 밀고 나가는 힘이 있어 어려운 고비도 돌파하기 쉽습니다. 다만 과감함이 급함으로 바뀌지 않도록 한 박자 쉬어 가는 여유를 가지면 좋습니다.",
+  8: "굳은 의지와 인내가 돋보이는 수입니다. 꾸준함과 성실함으로 뒷심을 발휘해, 시간이 갈수록 기반이 단단해집니다. 중반에 한 번 멈추거나 꺾이더라도 다시 일어서는 힘이 있으니, 장기적인 목표를 세워 묵묵히 걸어가면 결실이 따릅니다.",
+  9: "큰 뜻은 있으나 힘과 때가 아직 무르익지 않은 수로, 고난과 시련이 잦을 수 있습니다. 다만 이 어려움은 사람을 단련하는 과정으로도 읽히며, 한곳에 집중하기보다 여러 길을 나누면 부담이 줄어듭니다. 재물과 건강을 서두르지 말고 안전한 선택을 택하는 것이 좋습니다.",
+  10: "만사가 한 바퀴를 돌아 쉬어 가는 수로, 일이 마무리되거나 에너지가 소진되기 쉬운 흐름입니다. 새로운 것을 크게 벌이기보다 마무리를 다지고 쉼을 통해 재정비하는 때로 보면 좋습니다. 건강과 마음을 돌보는 데 정성을 쏟으면 다음 도약의 밑거름이 됩니다.",
+  11: "메마른 싹에 비가 내리는 수로, 어려움 뒤에 성장과 부활의 기운이 찾아옵니다. 초기에는 우여곡절이 있어도 사람과 때를 만나면 다시 일어서는 힘이 있습니다. 기대가 어긋난 경험도 자양분이 되니, 겸허하게 배우며 기회를 기다리면 좋습니다.",
+  12: "굴 속 거미가 그물을 기다리는 수로, 의지가 약해지고 고독이나 박약함이 따르기 쉽습니다. 다만 이는 도움이 아직 오지 않았다는 뜻이므로, 혼자 고민하기보다 사람과 체계에 기대는 법을 익히면 상황이 달라집니다. 작은 목표를 정해 하나씩 완수하는 경험이 자신감을 되살립니다.",
+  13: "지혜와 재능이 무리 중에 뛰어난 수로, 빛나는 인기와 명성이 따릅니다. 머리 회전이 빠르고 사람의 마음을 읽는 힘이 있어, 기회를 포착해 성공의 발판으로 삼기 쉽습니다. 다만 재주를 뽐내기보다 실천을 함께 보여 줄 때 신뢰가 오래갑니다.",
+  14: "풍운이 예측하기 어려운 수로, 뜻하지 않은 변화와 어려움이 찾아올 수 있습니다. 한순간에 일이 뒤집히기 쉬운 흐름이니, 계약과 투자, 인간관계에서 안전 장치를 미리 마련하는 것이 좋습니다. 남을 의심하기보다 사실을 확인하는 습관이 화를 줄입니다.",
+  15: "복과 장수가 함께하는 수로 덕망과 조화의 기운이 넉넉합니다. 주변의 도움이 잘 따르고, 가정을 비롯한 삶의 기반이 안정적입니다. 누리는 데 그치지 않고 베풀수록 복이 커지며, 온화한 성품이 좋은 인연을 불러들입니다.",
+  16: "덕망이 높고 이름이 드높아지는 수입니다. 신망과 인덕이 있어 귀인의 도움을 받기 쉽고, 사회 활동에서 성취를 이루게 되며 재물운도 함께 좋아집니다. 다만 그 그릇이 커지는 만큼 겸손과 절제를 지켜야 복이 오래갑니다.",
+  17: "강건하고 바른 중심이 있는 수로, 굳은 의지와 주관이 뚜렷합니다. 목표를 향해 매진하는 추진력이 넘치고, 큰일을 이뤄 많은 사람의 존경을 받게 됩니다. 다만 끌고 가려는 힘이 강한 만큼, 다른 사람의 속도를 배려하면 판이 더 커집니다.",
+  18: "뜻을 세우면 끝내 이루는 수로 실행력과 발전의 기운이 있습니다. 손익을 계산하고 사람을 아우르는 능력이 있어, 가업을 일으키거나 새 사업에서 성과를 냅니다. 형제와 동료의 마음이 맞으면 그 힘이 배가 되니, 이간질을 경계하고 화합을 지키면 좋습니다.",
+  19: "모든 일이 순조롭기 어렵고 고난이 겹치기 쉬운 수로 봅니다. 그러나 그 어려움만큼 사람을 단단하게 하는 힘도 크며, 한 번에 많은 것을 바라지 않고 안전하게 나아가면 무난합니다. 특히 건강과 사고 예방에 주의하고, 중요한 계약은 전문가의 도움을 받는 것이 좋습니다.",
+  20: "기운이 허무하게 흩어지기 쉬운 수로, 큰일을 서두르다 실패하기 쉽습니다. 다만 쇠함은 멈춤과 비움을 뜻하기도 하니, 욕심을 내려놓고 기반을 다시 다지는 데 집중하면 안정을 찾습니다. 건강과 신용을 지키는 데 특히 정성을 기울이세요.",
+  21: "달이 하늘 높이 빛나는 수로, 통솔력과 자립심이 강합니다. 스스로 서서 사람을 이끄는 능력이 있어 리더의 자리에 어울리고, 중년 이후 복이 따르는 기운입니다. 다만 혼자 짊어지려 하지 말고 믿을 사람을 곁에 두면 더욱 빛납니다.",
+  22: "가을풀이 서리를 만난 듯 좌절과 시련이 따르기 쉬운 수입니다. 뜻밖의 장애가 앞길을 막을 수 있지만, 이는 방향을 돌아보게 하는 신호로도 읽힙니다. 무리한 확장을 줄이고 지키는 데 집중하며, 주변의 도움을 기다리면 다시 길이 열립니다.",
+  23: "아침 해가 떠오르는 수로 기세가 뻗어 나가는 기운이 있습니다. 존재감이 뚜렷하고 추진력이 강해, 사회의 중심에 서거나 큰 성취를 이루기 쉽습니다. 다만 해가 높이 뜰수록 그늘이 짙어지듯, 겸손과 절제를 잊지 않아야 오래갑니다.",
+  24: "땅을 파 금을 얻는 수로 재물과 풍요가 따릅니다. 하나에서 열을 만들어 내는 알뜰함과 내실이 있어, 차근차근 재산을 모으고 집안을 일으킵니다. 사람을 아끼는 마음이 바탕에 있으면 금전운이 더해지고 명예도 함께 높아집니다.",
+  25: "영특하고 재주가 뛰어난 수로 지혜와 기획력이 빼어납니다. 겉으로는 온화해 보여도 안에 뚜렷한 주관과 내실이 있어, 특유의 재능으로 성공을 거두기 쉽습니다. 다만 재주에 취해 고집이 세지지 않도록 유연함을 곁들이면 좋습니다.",
+  26: "변화가 많고 기이한 기운이 감도는 수로, 영웅의 기상이 있으나 파란이 따르기 쉽습니다. 큰 뜻을 품고도 중도에 꺾이거나 방향을 바꾸게 되니, 한길을 꾸준히 가는 끈기가 관건입니다. 강한 개성만큼 언행에 신중을 기하면 위기를 기회로 바꿀 수 있습니다.",
+  27: "뜻은 높으나 자칫 중도에 꺾이기 쉬운 수로, 욕심이 앞서 실속을 잃지 않도록 조심해야 합니다. 강한 자존심이 마찰을 낳기 쉽고, 남과의 경쟁에서 피로를 느끼기 쉽습니다. 힘을 비축하고 신뢰할 동료와 함께 가면 중반 이후 안정을 찾습니다.",
+  28: "기상은 높으나 한순간 방황과 풍파가 따르기 쉬운 수입니다. 크게 벌인 일이 중도에 흔들리거나 주변과의 마찰이 생길 수 있으니, 욕심을 줄이고 신용을 지키는 데 집중해야 합니다. 다만 부모와 형제의 도움이 함께할 수 있어, 주변을 소중히 여기면 위기를 넘깁니다.",
+  29: "지혜와 지략이 함께 갖추어진 수로 추진력과 성공의 기운이 큽니다. 큰 판을 짜고 사람을 아우르는 능력이 있어, 사업이나 조직에서 성취를 이루기 쉽습니다. 다만 과감함이 지나쳐 무리한 확장으로 이어지지 않도록 절제를 함께하면 복이 오래갑니다.",
+  30: "길흉이 부침하며 흔들리기 쉬운 수로, 기복이 큰 흐름을 보입니다. 다만 반길반흉이므로 겸허하게 지키면 중길로도 갈 수 있고, 지나친 욕심이 화를 부릅니다. 안정된 계획과 저축, 그리고 신용을 지키는 태도가 부침을 줄여 줍니다.",
+  31: "봄이 따뜻해 꽃이 피는 수로 조화와 신뢰가 가득합니다. 성품이 원만하고 지혜와 용기가 겸비되어 주위의 신망을 얻으며, 사업이나 가정이 흥성하고 어려운 사람에게도 온정을 베풉니다. 겸손과 포용을 잃지 않으면 오랫동안 복이 이어집니다.",
+  32: "때를 만나 행운이 따르는 수로, 계획 밖의 조력과 기회가 찾아옵니다. 다만 요행이라는 이름처럼 운에 기대기보다 준비된 사람에게 기회가 머문다는 점을 잊지 말아야 합니다. 겸손하게 실력을 다지고 주변의 도움에 감사하면 행운이 오래갑니다.",
+  33: "해가 하늘 높이 오르는 수로 열정과 영향력이 뛰어납니다. 큰 성취를 이루고 사회적으로 인정받기 쉬우며, 사람을 끄는 힘도 강합니다. 다만 기세가 너무 강하면 실수도 커지므로, 한 박자 쉬어 가며 주변의 말을 듣는 겸손이 필요합니다.",
+  34: "집안이나 기반이 흔들리기 쉬운 수로, 무모한 도전이나 투자에 각별한 주의가 필요합니다. 급격한 확장보다 현재 가진 것을 지키는 데 집중하고, 중요한 결정에는 가족과 전문가의 의견을 구하세요. 건강과 안전을 살피고 절제하면 큰 화를 피할 수 있습니다.",
+  35: "온화하고 평안한 수로, 갈등 없이 무난하게 흘러가는 기운이 있습니다. 학문과 기술을 닦기 좋고, 온순한 성품이 주변의 사랑을 받습니다. 다만 지나친 양보로 기회를 놓치지 않도록, 필요한 순간에는 분명하게 의견을 내는 용기도 함께 가지면 좋습니다.",
+  36: "파도가 거듭치는 수로 의협심과 파란이 함께하는 기운입니다. 정의감이 강하고 사람을 위해 나서다 고초를 겪기도 하며, 일이 여러 번 흔들리기 쉽습니다. 다만 부드러운 태도로 완급을 조절하고 가정을 소중히 하면 중년 이후 안정을 찾습니다.",
+  37: "범에 날개가 돋은 수로 강한 성실과 결단이 빛을 봅니다. 자신의 일에 책임감이 투철하고 추진력이 뛰어나, 명예와 인정을 얻기 쉽습니다. 고집이 강해 보일 수 있으니 많은 사람을 넓게 받아들이고 겸허하면 복이 더해집니다.",
+  38: "거친 쇠를 갈아 바늘을 만드는 수로 기술과 전문성이 빛을 봅니다. 꾸준한 노력과 세밀함으로 한 분야의 달인이 되기 쉽고, 학문이나 예술에서도 성취를 이룹니다. 다만 혼자 파고들다 고립되지 않도록 사람과의 소통도 함께 챙기면 좋습니다.",
+  39: "권위와 확대의 기운이 강한 수로 큰 성취와 부귀를 누립니다. 결단력과 지도력이 있어 많은 사람을 이끌고 명예를 떨치며, 안정된 기반 위에서 장기적인 성장을 이룹니다. 다만 교만을 경계하고 베푸는 마음을 잃지 않아야 복이 오래갑니다.",
+  40: "한 번 성하고 한 번 쇠하는 수로 변화가 많고 기복이 따릅니다. 지혜와 용기가 있어도 판단이 흔들리면 기회를 놓치기 쉬우니, 한 가지 목표를 굳게 잡고 흔들리지 않는 것이 중요합니다. 겸허하게 자기관리를 이어 가면 헛된 풍파를 줄일 수 있습니다.",
+  41: "덕이 높고 신망이 두터운 수로, 실력과 덕망을 함께 갖춥니다. 겸손하고 원만한 성품으로 사람을 아우르며, 사회적으로 존경을 받고 안정된 성취를 이룹니다. 가정도 화목하여 복이 오래가니, 그 덕을 나누는 데 더 정성을 쏟으면 좋습니다.",
+  42: "가을 매미가 나무에 앉은 듯 재주는 있으나 때를 만나지 못하기 쉬운 수입니다. 학문과 지혜가 뛰어나도 실천에서 막혀 고행이 따를 수 있으니, 한 분야에 집중해 실력을 쌓고 기회를 기다려야 합니다. 겸허하게 사람을 가까이하면 때가 왔을 때 빛을 봅니다.",
+  43: "겉은 화려해 보이나 안으로는 실속이 흩어지기 쉬운 수로, 재물 관리에 특히 주의가 필요합니다. 지혜와 모략이 있어도 의지가 흔들리면 큰일을 이루기 어려우니, 작은 일부터 차근차근 다져 가야 합니다. 지출과 투자를 절제하고 신용을 지키는 데 집중하면 흐름을 바꿀 수 있습니다.",
+  44: "마음이 번거롭고 수고만 많아지기 쉬운 수로, 사소한 일에 얽매여 에너지를 소모하기 쉽습니다. 다만 이는 노력이 아직 열매를 맺지 못했다는 뜻이므로, 우선순위를 정리하고 한 가지에 집중하면 수고가 성과로 바뀝니다. 건강과 마음의 여유를 챙기는 것도 잊지 마세요.",
+  45: "순풍을 만나 돛을 올린 수로, 기회와 발전이 활짝 열립니다. 계획이 순조롭게 진행되고 뜻밖의 도움도 따르며, 자신감과 실행력이 빛을 봅니다. 다만 순풍에 취해 속도를 과신하지 말고, 키를 단단히 잡고 나아가면 성과가 오래갑니다.",
+  46: "때를 만나지 못해 어려움이 겹치기 쉬운 수로, 노력에 비해 결실이 적게 느껴질 수 있습니다. 다만 이 수는 때가 아직 오지 않았다는 뜻이므로, 조급해하지 말고 실력을 쌓으며 기회를 기다리는 지혜가 필요합니다. 신용과 건강을 지키면 후반에 길이 열립니다.",
+  47: "꽃이 피고 열매를 맺는 수로, 개화와 결실이 함께하는 기운입니다. 사람을 돕고 베푸는 마음이 넉넉하여 덕망이 따르고, 사업이나 직장에서도 좋은 기회를 잡습니다. 다만 큰 성공 뒤에도 겸손을 잃지 않아야 복이 오래갑니다.",
+  48: "마른 나무에 꽃이 피는 수로 지혜와 참모의 기운이 빼어납니다. 남다른 선견지명과 문제 해결 능력이 있어, 사람들의 귀감이 되고 실속 있는 성취를 이룹니다. 어려운 시기를 지나면 크게 피어나는 흐름이니, 꾸준함과 신뢰를 잃지 않으면 좋습니다.",
+  49: "변화가 많아 길흉이 엇갈리기 쉬운 수로, 일의 성패가 급변할 수 있습니다. 다만 길을 만나면 길하고 어려움을 만나면 어려워진다는 뜻이므로, 환경과 인연을 가려 좋은 사람 곁에 있는 것이 중요합니다. 큰 결정은 조급하게 내리지 말고 때를 보는 지혜가 필요합니다.",
+  50: "길과 흉이 반반씩 섞인 수로, 성패가 교차하는 흐름입니다. 기회가 와도 오래가지 않고 어려움도 오래가지 않으니, 편안할 때 다음을 준비하고 겸허하게 지키는 태도가 중요합니다. 신용과 가정을 지키면 중년 이후 안정을 누릴 수 있습니다.",
+  51: "성함과 쇠함이 번갈아 오는 수로, 길흉이 교차하는 기운입니다. 때를 만나면 크게 일어나지만 자만하면 곧 내려오기 쉬우니, 한 번의 성공에 기대지 말고 꾸준히 실력을 다져야 합니다. 겸손과 신용을 지키면 좋은 때가 더 오래 머뭅니다.",
+  52: "초목이 봄을 만난 수로, 기회와 발전의 기운이 활짝 열립니다. 선견지명과 재능이 뛰어나 앞일을 내다보고 때를 타는 능력이 좋습니다. 다만 큰 뜻을 세웠으면 작은 일부터 차근차근, 믿을 만한 동료와 함께 실천해야 성취가 오래갑니다.",
+  53: "겉은 화려하나 안으로 근심이 따르기 쉬운 수로, 허세와 과시를 경계해야 합니다. 실력에 비해 기대가 앞서면 부담이 커지니, 현실적인 목표와 계획을 세워 하나씩 실천하는 것이 중요합니다. 겸허하게 내실을 다지고 주변을 살피면 후반의 어려움을 줄일 수 있습니다.",
+  54: "여러 어려움이 겹치기 쉬운 수로, 힘든 시기를 지나는 흐름입니다. 다만 이는 영원한 어려움이 아니라 크게 넘어야 할 고비로 읽히니, 무리한 투자나 확장을 피하고 지키는 데 집중하세요. 건강과 가족을 돌보고 신뢰할 사람의 도움을 받으면 위기를 넘깁니다.",
+  55: "고생 끝에 단맛이 오는 수로, 어려움이 지나면 좋은 날이 찾아옵니다. 외화내빈의 기운이 있어 겉보다 안을 다지는 노력이 필요하지만, 참을성과 부드러운 태도로 꾸준히 나아가면 성취를 맛보게 됩니다. 큰 욕심을 부리지 않으면 후반이 편안합니다.",
+  56: "파도 위에 배를 띄운 듯 어려움이 겹치기 쉬운 수로, 일이 뜻대로 진행되지 않을 수 있습니다. 다만 무모한 도전을 멈추고 안전한 길을 택하면 어려움을 피할 수 있으니, 한곳에 집중하고 신용을 지키세요. 건강과 안전에 각별히 유의하면 무난합니다.",
+  57: "달빛이 봄 소나무를 비추는 수로, 고비를 지나 크게 펴는 기운이 있습니다. 초년의 어려움을 견디고 때를 만나면 강성해지며, 지혜와 용기가 함께 빛을 봅니다. 다만 다가온 기회를 놓치지 않도록 준비를 게을리하지 말고 겸손을 지키면 좋습니다.",
+  58: "길과 흉이 번갈아 오는 수로, 늦게 복이 오는 흐름입니다. 초년에는 어려움이 있어도 차근차근 기반을 다지면 중년 이후 안정과 후복을 누리게 됩니다. 다만 단기적인 성과에 조급해하지 말고, 꾸준함과 실력을 쌓는 데 집중해야 합니다.",
+  59: "기운이 위축되고 어려움이 겹치기 쉬운 수로, 의욕이 떨어지고 일이 막히기 쉽습니다. 다만 감정에 휩쓸리지 말고 작은 성취감을 쌓는 일부터 시작하면 흐름이 바뀝니다. 건강과 재정을 점검하고, 무리한 결정을 피하며 신뢰할 사람의 조언을 구하는 것이 좋습니다.",
+  60: "흔들림이 많고 마음이 놓이지 않는 수로, 계획이 자주 바뀌기 쉽습니다. 다만 변화 그 자체를 두려워하기보다, 한 가지 목표를 정해 중심을 잡는 것이 관건입니다. 신용과 저축, 건강 관리 같은 기본을 지키면 흔들림을 줄이고 안정을 찾을 수 있습니다.",
+  61: "이름이 온 세상에 드높아지는 수로 명예와 풍요가 따릅니다. 지혜와 덕망을 갖추어 사람들의 존경을 받고, 사회적으로 큰 성취를 이루며 재물도 넉넉합니다. 다만 명성이 높아질수록 겸손과 베풂을 잃지 않아야 복이 오래갑니다.",
+  62: "기운이 점차 기울기 쉬운 수로, 건강이나 재물에 느슨함이 생기지 않도록 주의해야 합니다. 다만 미리 살피고 대비하면 큰 어려움을 막을 수 있으니, 무리한 확장을 줄이고 기본을 다지는 데 힘쓰세요. 가족과의 유대, 그리고 신용을 지키는 것이 든든한 버팀목이 됩니다.",
+  63: "귀인의 도움을 얻는 수로 신망과 확장의 기운이 좋습니다. 성품이 원만하고 사람을 배려해 주위의 도움이 잘 따르며, 발전과 성취가 이어집니다. 다만 기회를 받는 데서 그치지 않고 베푸는 사람이 될 때 복이 더욱 커집니다.",
+  64: "가까운 사람과의 인연이 흔들리거나 일이 흩어지기 쉬운 수로, 고독을 느낄 수 있습니다. 다만 이는 사람을 가까이하고 소통을 늘리면 보완되는 흐름이니, 가족과 동료와의 대화를 소홀히 하지 마세요. 한곳에 마음을 모으고 무리한 욕심을 내려놓으면 안정을 찾습니다.",
+  65: "부귀와 장수를 함께 누리는 수로, 원만하고 안정된 기운이 가득합니다. 성품이 너그럽고 온화하여 주변의 신망을 얻고, 집안이 화목하며 재물도 넉넉합니다. 다만 교만하지 않고 베풀며 건강을 돌보면 복이 더욱 오래갑니다.",
+  66: "나아가기도 물러서기도 어려운 수로, 답답한 상황이 겹치기 쉽습니다. 다만 결정을 미루기보다 작은 것부터 정리하고 주변의 조언을 구하면 길이 보입니다. 내실을 다지고 무리한 확장을 피하며, 건강과 마음을 돌보면 다시 길이 열립니다.",
+  67: "길이 활짝 열려 소통하고 도약하는 수로 결실이 좋습니다. 사람과의 관계가 원만하고 기회를 잡는 감각이 뛰어나, 사업이나 직장에서 발전을 이루며 주위의 신뢰도 두터워집니다. 다만 좋은 흐름일수록 겸손과 신용을 지켜야 오래갑니다.",
+  68: "이름과 실속이 함께하는 수로 치밀함과 집중력이 빼어납니다. 계획을 세우고 실천하는 능력이 뛰어나 전문 분야에서 성취를 이루며, 신뢰도 함께 얻습니다. 다만 완벽을 고집하다 사람을 멀리하지 않도록 유연함도 곁들이면 좋습니다.",
+  69: "움직임과 고요함이 모두 편치 않아 마음이 놓이지 않는 수로, 일이 막히고 불안이 따르기 쉽습니다. 다만 조급해하지 말고 작은 일부터 정리하며 중심을 잡으면 흐름이 나아집니다. 건강과 신용을 지키고, 중요한 결정은 서둘지 않는 것이 좋습니다.",
+  70: "기운이 가라앉고 고단함이 따르기 쉬운 수로, 마음이 무거워지기 쉽습니다. 다만 어려움은 오래가지 않으니, 욕심을 내려놓고 건강과 마음을 돌보며 작은 기쁨을 챙기세요. 신뢰할 사람과 대화를 나누고 기본을 지키면 다시 일어설 수 있습니다.",
+  71: "돌 위에 꽃을 심은 듯 노력에 비해 결실이 더디 오는 수입니다. 다만 이는 기반이 아직 없다는 뜻이므로, 한 가지 분야에 꾸준히 뿌리를 내리면 꽃이 피어나게 됩니다. 겸허하게 배우고 사람을 가까이하면 시련이 자양분이 됩니다.",
+  72: "길과 흉이 함께 오는 수로, 전반은 순조롭지만 후반에 흔들림이 생기기 쉽습니다. 다만 성공했다고 방심하지 말고 건강과 재산을 차분히 관리하면 위기를 줄일 수 있습니다. 겸손하게 지키고 가까운 사람을 소중히 하면 오래 안정됩니다.",
+  73: "뜻은 높으나 힘이 아직 부족한 수로, 이상과 현실의 간격이 느껴질 수 있습니다. 다만 조급하게 성과를 바라지 말고, 체력과 실력을 차근차근 키우며 동료의 도움을 받으면 뜻을 이룰 수 있습니다. 겸허하게 배우는 태도가 가장 좋은 보완책입니다.",
+  74: "때를 만나지 못하고 어려움이 따르기 쉬운 수로, 노력에 비해 알아주지 않는 답답함이 있을 수 있습니다. 다만 이는 어두운 시기라는 뜻이므로, 무리한 결정을 피하고 실력을 쌓으며 때를 기다리는 지혜가 필요합니다. 신용과 건강을 지키면 후에 길이 열립니다.",
+  75: "나서기보다 지키는 것이 길한 수로, 조용히 내실을 다지면 평안을 얻습니다. 겉으로 드러나지 않아도 실속 있는 성취와 안정된 삶을 누리게 되며, 가정이 화목합니다. 다만 때로는 과감하게 기회를 잡는 용기도 함께 가지면 좋습니다.",
+  76: "기반이 흔들리고 흩어지기 쉬운 수로, 돌발적인 어려움에 주의가 필요합니다. 다만 무리한 도전을 멈추고 한곳에 집중하며, 가족과 신뢰할 사람의 도움을 구하면 위기를 넘길 수 있습니다. 건강과 재정을 꼼꼼히 살피고 신용을 지키는 것이 최선입니다.",
+  77: "길과 흉이 반반씩 섞인 수로, 성패가 교차하는 흐름입니다. 기회가 와도 오래가지 않으니 겸허하게 지키는 태도가 중요하며, 편안할 때 다음을 준비해야 합니다. 가정과 신용을 지키고 건강을 돌보면 무난한 삶을 이어 갑니다.",
+  78: "앞은 좋고 뒤는 고단할 수 있는 수로, 초반의 순조로움에 방심하지 말아야 합니다. 다만 성급하지 않게 계획을 세우고 저축과 건강을 챙기면 후반의 어려움을 줄일 수 있습니다. 겸손하고 성실하게 지키는 태도가 가장 좋은 보완책입니다.",
+  79: "구름 위로 달을 바라보는 듯 뜻을 이루기 어려운 수로, 기대와 현실의 간격이 클 수 있습니다. 다만 지나친 욕심을 내려놓고 한 가지씩 실천하며 주변의 도움을 구하면 길이 보입니다. 건강과 신용을 지키고, 내실을 다지는 데 집중하세요.",
+  80: "한 바퀴가 다 돌아 숨어드는 수로, 세상의 명예보다 내면의 평안이 중요한 흐름입니다. 다만 이는 마무리와 정리의 때로 읽히니, 욕심을 비우고 건강과 가족을 돌보며 조용히 내실을 다지면 안정을 찾습니다. 새로운 시작은 차분히 준비한 뒤에 하세요.",
+  81: "모든 수가 한 바퀴 돌아 다시 시작하는 수로, 완성과 새 출발이 함께합니다. 큰 기운과 복록이 따르며, 성숙한 지혜로 사람들을 이끌고 원만한 결실을 이룹니다. 다만 겸손과 베풂을 잃지 않아야 환원의 복이 오래가니, 마무리를 소중히 여기면 좋습니다.",
+};
+// 한자 훈음(뜻 음)·상징·자원오행(통용 분류)
+const HANJA_HUN = {"金":"쇠 금","李":"오얏 리","朴":"성씨 박","崔":"높을 최","鄭":"나라 정","姜":"성 강","趙":"나라 조","尹":"다스릴 윤","張":"베풀 장","林":"수풀 림","韓":"나라 한","吳":"오나라 오","申":"펼 신","徐":"천천할 서","權":"권세 권","黃":"누를 황","安":"편안 안","宋":"나라 송","柳":"버들 류","洪":"넓을 홍","全":"온전할 전","高":"높을 고","文":"글월 문","楊":"버들 양","孫":"손자 손","裵":"성씨 배","曺":"나라 조","白":"흰 백","許":"허락할 허","劉":"이길 유","南":"남녘 남","沈":"가라앉을 침","盧":"성씨 로","丁":"고무래 정","郭":"성 바깥 곽","成":"이룰 성","車":"수레 차","朱":"붉을 주","禹":"성씨 우","具":"갖출 구","田":"밭 전","閔":"성씨 민","嚴":"엄할 엄","蔡":"성씨 채","元":"으뜸 원","千":"일천 천","方":"모 방","孔":"구멍 공","康":"편안 강","玄":"검을 현","咸":"모두 함","卞":"성씨 변","廉":"청렴할 렴","邊":"가 변","秋":"가을 추","都":"도읍 도","蘇":"성씨 소","宣":"베풀 선","羅":"벌일 라","陳":"베풀 진","奇":"기이할 기","琴":"거문고 금","奉":"받들 봉","史":"역사 사","吉":"길할 길","延":"늘일 연","魏":"나라 위","表":"겉 표","明":"밝을 명","潘":"성씨 반","兌":"기쁠 태","峻":"높을 준","俊":"준걸 준","泰":"클 태","太":"클 태","京":"서울 경","浩":"넓을 호","鎬":"호경 호","景":"볕 경","慶":"경사 경","敬":"공경 경","光":"빛 광","廣":"넓을 광","圭":"홀 규","奎":"별 규","根":"뿌리 근","基":"터 기","達":"통달할 달","大":"큰 대","德":"큰 덕","東":"동녘 동","茂":"무성할 무","美":"아름다울 미","民":"백성 민","敏":"민첩할 민","珉":"옥돌 민","瑞":"상서 서","恩":"은혜 은","智":"슬기 지","志":"뜻 지","宇":"집 우","賢":"어질 현","炫":"빛날 현","昊":"하늘 호","溫":"따뜻할 온","彩":"채색 채","英":"꽃부리 영","永":"길 영","秀":"빼어날 수","道":"길 도","河":"물 하","洙":"물가 수","潤":"젖을 윤","海":"바다 해","泳":"헤엄칠 영","洋":"큰바다 양","淵":"못 연","演":"펼 연","源":"근원 원","漢":"한수 한","澤":"못 택","濟":"건널 제","江":"강 강","清":"맑을 청","淑":"맑을 숙","淳":"순박할 순","準":"준할 준","濬":"깊을 준","浚":"깊을 준","花":"꽃 화","芳":"향기 방","芬":"향기 분","榮":"영화 영","華":"빛날 화","蓮":"연꽃 련","蘭":"난초 란","芝":"지초 지","菊":"국화 국","荷":"연꽃 하","福":"복 복","祿":"복 록","祥":"상서 상","祐":"복 우","禮":"예도 례","祖":"조상 조","神":"귀신 신","宗":"마루 종","定":"정할 정","正":"바를 정","政":"정사 정","貞":"곧을 정","禎":"상서 정","靜":"고요할 정","晶":"맑을 정","廷":"조정 정","庭":"뜰 정","珍":"보배 진","眞":"참 진","振":"떨칠 진","鎮":"진압할 진","進":"나아갈 진","昌":"창성할 창","哲":"밝을 철","澈":"맑을 철","春":"봄 춘","忠":"충성 충","平":"평평할 평","亨":"형통할 형","憲":"법 헌","惠":"은혜 혜","慧":"슬기 혜","好":"좋을 호","弘":"클 홍","煥":"빛날 환","輝":"빛날 휘","熙":"빛날 희","喜":"기쁠 희","興":"흥할 흥","曦":"아침해 희","錫":"주석 석","善":"착할 선","世":"세상 세","昭":"밝을 소","壽":"목숨 수","順":"순할 순","承":"받들 승","時":"때 시","信":"믿을 신","新":"새 신","先":"먼저 선","仙":"신선 선","鮮":"고울 선","旋":"돌 선","選":"가릴 선","碩":"클 석","石":"돌 석","雪":"눈 설","愛":"사랑 애","雅":"우아할 아","玉":"구슬 옥","完":"완전할 완","龍":"용 룡","容":"얼굴 용","月":"달 월","裕":"넉넉할 유","銀":"은 은","義":"옳을 의","益":"더할 익","仁":"어질 인","日":"날 일","在":"있을 재","宰":"재상 재","載":"실을 재","周":"두루 주","珠":"구슬 주","夏":"여름 하","希":"바랄 희","建":"세울 건","健":"굳셀 건","國":"나라 국","貴":"귀할 귀","均":"고를 균","男":"사내 남","年":"해 년","度":"법도 도","亮":"밝을 량","烈":"세찰 렬","模":"법 모","範":"법 범","柄":"자루 병","炳":"빛날 병","寶":"보배 보","相":"서로 상","城":"성 성","盛":"성할 성","聖":"성인 성","星":"별 성","松":"소나무 송","修":"닦을 수","勝":"이길 승","植":"심을 식","實":"열매 실","心":"마음 심","妍":"고울 연","藝":"재주 예","伍":"다섯 오","鈺":"보배 옥","王":"임금 왕","友":"벗 우","雄":"수컷 웅","有":"있을 유","允":"맏 윤","融":"화할 융","殷":"성할 은","音":"소리 음","儀":"거동 의","二":"둘 이","一":"하나 일","子":"아들 자","材":"재목 재","才":"재주 재","財":"재물 재","典":"법 전","傳":"전할 전","點":"점 점","精":"정할 정","朝":"아침 조","鐘":"종 종","鍾":"모을 종","主":"주인 주","竹":"대 죽","中":"가운데 중","重":"무거울 중","知":"알 지","地":"땅 지","鎭":"진압할 진","贊":"도울 찬","燦":"빛날 찬","初":"처음 초","台":"별 태","天":"하늘 천","必":"반드시 필","學":"배울 학","恒":"항상 항","香":"향기 향","現":"나타날 현","協":"화할 협","炯":"빛날 형","衡":"저울 형","和":"화할 화","孝":"효도 효","勳":"공 훈","曉":"새벽 효","厚":"두터울 후","薰":"향풀 훈","皓":"밝을 호","晃":"밝을 황","暉":"빛날 휘","訓":"가르칠 훈","昕":"새벽 흔","博":"넓을 박","彬":"빛날 빈"};
+const HANJA_SYM = {"金":"단단한 가치와 결단, 귀중함을 상징","李":"오얏나무처럼 결실 있는 풍요를 상징","朴":"소박함과 넉넉한 뿌리를 상징","崔":"높이 솟는 기상과 으뜸을 상징","鄭":"바르게 다스리는 중심을 상징","姜":"굳세고 향기로운 뿌리를 상징","趙":"빛나는 나라와 번영을 상징","尹":"바르게 다스리는 지혜를 상징","張":"활짝 펼쳐지는 기상을 상징","林":"수풀처럼 울창한 번성함을 상징","韓":"너른 나라, 큰 기상을 상징","吳":"넓고 밝은 기상을 상징","申":"뻗어 나가는 기개를 상징","徐":"천천히 그러나 굳세게 가는 힘을 상징","權":"권위와 책임, 중심을 상징","黃":"빛나는 누런 빛, 풍요를 상징","安":"편안함과 안정을 상징","宋":"한결같은 뿌리와 번성을 상징","柳":"버들처럼 유연한 생명력을 상징","洪":"넓게 퍼지는 큰 기운을 상징","全":"온전함과 완성을 상징","高":"높은 뜻과 기상을 상징","文":"글과 학문, 교양을 상징","楊":"버들처럼 부드러운 강인함을 상징","孫":"이어지는 번영과 복을 상징","裵":"넉넉한 뿌리와 풍요를 상징","曺":"한결같은 뿌리와 신뢰를 상징","白":"깨끗하고 맑은 마음을 상징","許":"넓게 허락하는 포용을 상징","劉":"이겨 내는 힘과 번성을 상징","南":"따뜻한 남녘과 생명력을 상징","沈":"깊이 가라앉은 지혜를 상징","盧":"빼어난 뿌리와 기상을 상징","丁":"반듯하고 단단한 기반을 상징","郭":"든든한 성곽과 기반을 상징","成":"뜻을 이루는 성취를 상징","車":"앞으로 나아가는 수레바퀴를 상징","朱":"붉게 빛나는 정열을 상징","禹":"큰 인물의 그릇과 덕을 상징","具":"갖출 것은 다 갖춘 완전함을 상징","田":"기름진 밭처럼 결실을 상징","閔":"근심을 살피는 인정과 신뢰를 상징","嚴":"엄정함과 신뢰를 상징","蔡":"넉넉한 뿌리와 복을 상징","元":"으뜸이자 시작, 근원을 상징","千":"천처럼 큰 기상과 무한함을 상징","方":"바른 방향과 모퉁이를 상징","孔":"큰 스승의 지혜와 통찰을 상징","康":"건강과 편안함을 상징","玄":"깊고 신비로운 지혜를 상징","咸":"모두를 아우르는 조화를 상징","卞":"단단하고 바른 기상을 상징","廉":"청렴하고 바른 품성을 상징","邊":"가장자리까지 미치는 포용을 상징","秋":"가을처럼 결실 있고 맑은 기상을 상징","都":"도읍처럼 중심이 되는 기상을 상징","蘇":"되살아나는 생명력과 번성을 상징","宣":"널리 베푸는 포용과 소통을 상징","羅":"넓게 펼쳐진 그물, 포용을 상징","陳":"베풀고 펼치는 넓은 뜻을 상징","奇":"남다른 기개와 기이한 재능을 상징","琴":"거문고처럼 고운 품격과 조화를 상징","奉":"받들어 섬기는 정성을 상징","史":"역사를 기록하는 지혜를 상징","吉":"길하고 상서로운 기운을 상징","延":"길게 이어지는 복과 인연을 상징","魏":"큰 나라의 기상과 번성을 상징","表":"겉으로 드러나는 빼어난 모습을 상징","明":"밝은 지혜와 명예를 상징","潘":"넉넉한 뿌리와 샘솟는 기운을 상징","兌":"기쁨과 밝은 소통, 조화를 상징","峻":"높은 뜻과 굳센 기상을 상징","俊":"빼어난 재능과 준수함을 상징","泰":"크고 편안한 태평함을 상징","太":"크고 넓은 기상, 으뜸을 상징","京":"서울처럼 중심이 되는 높은 뜻을 상징","浩":"넓고 큰 기상과 포용을 상징","鎬":"으뜸가는 번영과 빛남을 상징","景":"밝은 볕과 희망찬 전경을 상징","慶":"경사와 기쁨, 축복을 상징","敬":"공경하고 존중하는 마음을 상징","光":"빛과 희망을 상징","廣":"넓게 펼쳐지는 도량을 상징","圭":"깨끗하고 반듯한 품격을 상징","奎":"별처럼 빛나는 학식과 지혜를 상징","根":"흔들리지 않는 뿌리와 기반을 상징","基":"든든한 터전과 기반을 상징","達":"통달하는 지혜와 성취를 상징","大":"크고 넓은 기상과 도량을 상징","德":"두터운 덕과 신망을 상징","東":"동녘처럼 밝게 솟는 기운을 상징","茂":"무성하게 자라는 생명력을 상징","美":"아름다운 품성과 조화를 상징","民":"백성을 아끼는 너른 마음을 상징","敏":"민첩한 재치와 성실함을 상징","珉":"옥돌처럼 단단하고 맑은 품성을 상징","瑞":"상서로운 복과 좋은 징조를 상징","恩":"은혜와 감사, 따뜻한 마음을 상징","智":"슬기롭고 밝은 지혜를 상징","志":"굳은 뜻과 목표를 상징","宇":"하늘처럼 넓은 품과 집을 상징","賢":"어짊과 지혜를 겸비한 품성을 상징","炫":"빛나게 드러나는 재능을 상징","昊":"하늘처럼 넓고 밝은 기상을 상징","溫":"따뜻하고 온화한 품성을 상징","彩":"다채롭게 빛나는 재능을 상징","英":"꽃처럼 빼어난 재능과 명성을 상징","永":"길고 오래 이어지는 영원함을 상징","秀":"빼어난 재능과 맑은 기품을 상징","道":"바른 길과 도리를 상징","河":"큰 물처럼 넓고 흐르는 포용을 상징","洙":"물가처럼 맑은 흐름과 지혜를 상징","潤":"부드럽게 젖어드는 윤기와 풍요를 상징","海":"바다처럼 넓은 포용과 기상을 상징","泳":"물결처럼 유연한 흐름과 활력을 상징","洋":"큰바다처럼 넓은 세계와 포부를 상징","淵":"깊고 그윽한 지혜와 학문을 상징","演":"넓게 펼쳐지는 재능과 표현을 상징","源":"샘솟는 근원과 꾸준한 흐름을 상징","漢":"큰 강처럼 굳센 기상과 포부를 상징","澤":"못처럼 베풀고 모으는 덕을 상징","濟":"어려움을 건너 이루는 성취를 상징","江":"강처럼 흐르는 생명력과 포용을 상징","清":"맑고 깨끗한 마음을 상징","淑":"맑고 단정한 품성을 상징","淳":"순박하고 깨끗한 품성을 상징","準":"반듯하고 바른 기준, 지혜를 상징","濬":"깊은 지혜와 맑은 흐름을 상징","浚":"깊이 파고드는 슬기와 맑은 물길을 상징","花":"활짝 피는 아름다움과 생기를 상징","芳":"은은하게 퍼지는 향기와 품격을 상징","芬":"향기롭게 퍼지는 아름다움을 상징","榮":"융성하고 번영하는 기운을 상징","華":"빛나고 화려한 꽃다움을 상징","蓮":"연꽃처럼 맑고 곧은 품성을 상징","蘭":"난초처럼 고결한 향기와 품격을 상징","芝":"향기로운 지초, 고결한 기품을 상징","菊":"국화처럼 절개와 고고함을 상징","荷":"연꽃처럼 맑고 청아한 품성을 상징","福":"복과 행복을 상징","祿":"녹봉처럼 넉넉한 복과 풍요를 상징","祥":"상서롭고 좋은 기운을 상징","祐":"복과 도움, 하늘의 보살핌을 상징","禮":"예의와 품격을 상징","祖":"이어 온 뿌리와 조상을 상징","神":"신령스러운 기품과 총명을 상징","宗":"으뜸이 되는 중심과 뿌리를 상징","定":"흔들리지 않는 안정과 중심을 상징","正":"반듯하고 바른 중심을 상징","政":"바르게 다스리는 질서와 책임을 상징","貞":"곧고 굳은 절개와 신뢰를 상징","禎":"상서로운 기운과 복을 상징","靜":"고요하고 깊은 평정심을 상징","晶":"맑게 빛나는 순수함과 총명을 상징","廷":"사람이 모이는 중심과 품격을 상징","庭":"가정과 품격 있는 뜰을 상징","珍":"보배처럼 귀하고 진실한 마음을 상징","眞":"참되고 진실한 마음을 상징","振":"힘차게 떨치는 기상을 상징","鎭":"든든히 지키는 안정과 신뢰를 상징","鎮":"든든히 지키는 안정과 신뢰를 상징","進":"앞으로 나아가는 진취를 상징","昌":"번창하고 창성하는 기운을 상징","哲":"밝고 깊은 철학적 지혜를 상징","澈":"맑고 투명한 마음을 상징","春":"봄처럼 새로움과 생명력을 상징","忠":"충성과 신의를 상징","平":"평안하고 고른 기운을 상징","亨":"형통하고 트이는 운을 상징","憲":"법과 원칙, 바른 기강을 상징","惠":"은혜와 따뜻한 배려를 상징","慧":"밝은 슬기와 지혜를 상징","好":"좋은 인연과 기쁨을 상징","弘":"크게 펼쳐지는 도량을 상징","煥":"환하게 빛나는 성취를 상징","輝":"빛나게 빛나는 명예를 상징","熙":"밝게 빛나는 기쁨과 번성을 상징","喜":"기쁨과 즐거움을 상징","興":"일어나 흥하는 기운을 상징","曦":"아침 햇살처럼 희망찬 시작을 상징","錫":"주석처럼 단단한 복과 은총을 상징","善":"착하고 바른 마음을 상징","世":"세상에 널리 미치는 뜻을 상징","昭":"밝게 빛나는 지혜와 명예를 상징","壽":"오래 누리는 건강과 복을 상징","順":"순조롭고 유순한 흐름을 상징","承":"받들어 이어 가는 책임과 계승을 상징","時":"때를 아는 지혜와 적기를 상징","信":"믿음과 신의를 상징","新":"새로움과 신선한 시작을 상징","先":"앞서가는 선견과 솔선을 상징","仙":"고결하고 맑은 기품을 상징","鮮":"곱고 신선한 생기를 상징","旋":"돌고 도는 유연한 흐름을 상징","選":"가려 뽑힌 뛰어남을 상징","碩":"큰 학식과 두터운 덕을 상징","石":"단단하고 굳센 기반을 상징","雪":"눈처럼 깨끗한 마음을 상징","愛":"사랑과 따뜻한 마음을 상징","雅":"우아하고 단아한 품격을 상징","玉":"구슬처럼 귀하고 맑은 가치를 상징","完":"온전함과 완성을 상징","龍":"하늘로 오르는 용의 기상을 상징","容":"너그럽게 품는 포용력을 상징","月":"달처럼 은은하고 맑은 빛을 상징","裕":"넉넉하고 여유로운 풍요를 상징","銀":"은처럼 맑고 귀한 가치를 상징","義":"옳고 바른 의로움을 상징","益":"더하고 보태는 이로움을 상징","仁":"어질고 너그러운 마음을 상징","日":"해처럼 밝고 따뜻한 생명력을 상징","在":"존재의 가치와 든든한 자리를 상징","宰":"다스리는 능력과 책임을 상징","載":"실어 나르는 포용과 번성을 상징","周":"두루 미치는 넓은 포용을 상징","珠":"구슬처럼 귀하고 맑은 빛을 상징","夏":"여름처럼 뜨거운 열정과 성장을 상징","希":"희망과 바람을 상징","建":"세우고 이룩하는 기상을 상징","健":"굳세고 건강한 기운을 상징","國":"나라처럼 큰 그릇과 책임을 상징","貴":"귀하고 소중한 가치를 상징","均":"고르고 공평한 조화를 상징","男":"씩씩한 기상과 책임을 상징","年":"해처럼 풍요로운 결실을 상징","度":"너그러운 도량과 법도를 상징","亮":"밝고 맑은 지혜를 상징","烈":"세차고 굳센 기개를 상징","模":"본보기가 되는 바른 틀을 상징","範":"모범이 되는 품격을 상징","柄":"권세와 손잡이 같은 중심을 상징","炳":"밝게 빛나는 재능을 상징","寶":"보배처럼 귀한 가치를 상징","相":"서로 돕는 조화와 균형을 상징","城":"든든하게 지키는 기반과 성곽을 상징","盛":"가득 차 넘치는 번성을 상징","聖":"성스럽고 지혜로운 품성을 상징","星":"별처럼 밝고 빛나는 존재를 상징","松":"소나무처럼 곧고 굳센 절개를 상징","修":"스스로 닦는 성실과 학문을 상징","勝":"이겨 내는 힘과 성취를 상징","植":"뿌리내려 자라나는 생명력을 상징","實":"열매처럼 알찬 결실을 상징","心":"바르고 넓은 마음을 상징","妍":"곱고 고운 아름다움을 상징","藝":"재주와 예술적 재능을 상징","伍":"여럿이 어울리는 조화를 상징","鈺":"보배로운 옥처럼 귀한 가치를 상징","王":"임금처럼 큰 그릇과 리더십을 상징","友":"벗처럼 돕는 우정과 신뢰를 상징","雄":"힘차고 큰 기상과 포부를 상징","有":"가짐의 풍요와 가능성을 상징","允":"진실하고 믿음직한 마음을 상징","融":"어우러지고 융화하는 포용을 상징","殷":"성대함과 융성함을 상징","音":"소리처럼 맑고 조화로운 기품을 상징","儀":"단정하고 품격 있는 예의를 상징","二":"둘이 어우러지는 조화를 상징","一":"하나로 모으는 시작과 통일을 상징","子":"아들처럼 자라나는 희망을 상징","材":"쓸모 있는 재목, 기반을 상징","才":"재주와 재능을 상징","財":"재물과 풍요를 상징","典":"근본이 되는 법과 본받을 품격을 상징","傳":"이어 전하는 가치와 이야기를 상징","點":"반짝이는 총명과 디테일을 상징","精":"정갈하고 정밀한 마음을 상징","朝":"아침처럼 새롭게 여는 기상을 상징","鐘":"종소리처럼 울려 퍼지는 명성을 상징","鍾":"모으고 품는 그릇과 신뢰를 상징","主":"중심을 잡는 주체성과 리더십을 상징","竹":"대나무처럼 곧고 푸른 절개를 상징","中":"가운데를 지키는 중용과 균형을 상징","重":"무거운 책임감과 신중함을 상징","知":"앎과 배움의 지혜를 상징","地":"대지처럼 넓고 든든한 포용을 상징","贊":"돕고 받드는 덕을 상징","燦":"찬란하게 빛나는 재능을 상징","初":"처음의 순수한 뜻과 출발을 상징","台":"별처럼 높은 자리와 존귀함을 상징","天":"하늘처럼 넓고 높은 기상을 상징","必":"반드시 이루는 의지와 결단을 상징","學":"배움과 학문의 깊이를 상징","恒":"변함없는 한결같음을 상징","香":"은은한 향기와 품격을 상징","現":"드러나 빛을 보는 성취를 상징","協":"어우러져 이루는 힘을 상징","炯":"밝게 빛나는 지혜를 상징","衡":"균형과 바른 판단을 상징","和":"화목하고 조화로운 기운을 상징","孝":"효도와 따뜻한 인정을 상징","勳":"쌓아 올린 큰 공과 명예를 상징","曉":"새벽처럼 맑고 희망찬 시작을 상징","厚":"두터운 덕과 신뢰를 상징","薰":"향기롭게 퍼지는 덕과 품격을 상징","皓":"밝고 깨끗한 품성을 상징","晃":"환하게 비추는 빛을 상징","暉":"햇살의 밝고 따뜻한 기운을 상징","訓":"가르치고 이끄는 지혜를 상징","昕":"새벽처럼 맑게 트이는 희망을 상징","博":"넓은 학식과 포용을 상징","彬":"빛나는 재능과 문채를 상징"};
+const HANJA_ELEM = {"朴":"木","林":"木","根":"木","植":"木","材":"木","松":"木","柳":"木","相":"木","模":"木","榮":"木","花":"木","華":"木","蘭":"木","芝":"木","菊":"木","荷":"木","芳":"木","芬":"木","蓮":"木","茂":"木","竹":"木","權":"木","東":"木","彬":"木","楊":"木","蔡":"木","蘇":"木","泰":"水","洙":"水","河":"水","潤":"水","海":"水","泳":"水","洋":"水","淵":"水","演":"水","源":"水","漢":"水","澤":"水","濟":"水","江":"水","清":"水","淑":"水","淳":"水","準":"水","濬":"水","浚":"水","洪":"水","永":"水","浩":"水","溫":"水","炫":"火","煥":"火","輝":"火","熙":"火","曦":"火","燦":"火","炳":"火","炯":"火","昭":"火","昊":"火","晃":"火","暉":"火","曉":"火","昕":"火","光":"火","日":"火","夏":"火","峻":"土","圭":"土","基":"土","城":"土","均":"土","奎":"土","兌":"金","金":"金","鎬":"金","錫":"金","銀":"金","鍾":"金","鐘":"金","鎭":"金","鎮":"金","鈺":"金","石":"金","玉":"金","珍":"金","珠":"金","珉":"金","瑞":"金","現":"金"};
+const GEOK_DEFS = [["원격(元格) · 초년운","어린 시절~청년 초반의 기질·재능·출발운을 봅니다."],["형격(亨格) · 청·장년운","사회 활동기의 성장·대인관계·성과운을 봅니다."],["이격(利格) · 중·말년운","중년 이후의 안정·명예·재물·인덕운을 봅니다."],["정격(貞格) · 총운","인생 전반의 큰 흐름과 총체적인 결실운을 봅니다."]];
+
 let comboEls = [];
 let syncingFromFull = false;
 
@@ -1184,9 +1494,486 @@ function renderHistory() {
       if (item.strokes && item.strokes.length) {
         item.strokes.forEach((v, i) => { if (ins[i]) { ins[i].value = v || ""; ins[i].dispatchEvent(new Event("input")); } });
       }
+      applySajuForm(item.saju || null);
       runAnalysis(false);
     });
     wrap.appendChild(btn);
+  });
+}
+
+// =========================================================
+// 🧭 사주(四柱) 만세력 엔진 — 100% 브라우저 로컬 계산 (외부 전송 0건)
+//  · 절기(節氣) 시각: 한국 표준시(KST, UTC+9) · 1900~2050년
+//  · 음양력 변환: 한국천문연구원(KASI) 음양력 데이터(1900~2050년)
+//  · 일주: 율리우스일(JDN) · 시주: 오서둔법(五鼠遁法)
+// =========================================================
+const SAJU_YEAR_MIN = 1900, SAJU_YEAR_MAX = 2050;
+const SAJU_STEMS = "甲乙丙丁戊己庚辛壬癸";
+const SAJU_BRANCHES = "子丑寅卯辰巳午未申酉戌亥";
+const SAJU_STEM_EL = ["木","木","火","火","土","土","金","金","水","水"];
+const SAJU_BRANCH_EL = ["水","土","木","木","土","火","火","土","金","金","土","水"];
+const SAJU_EL_ORDER = ["木","火","土","金","水"];
+const SAJU_EL_CLASS = { "木": "el-wood", "火": "el-fire", "土": "el-earth", "金": "el-metal", "水": "el-water" };
+const SAJU_EL_HEX = { "木": "#2D7A4D", "火": "#C2410C", "土": "#A16207", "金": "#475569", "水": "#1D4ED8" };
+const SAJU_EL_TIPS = { "木": "푸른색·동쪽·나무", "火": "붉은색·남쪽·햇볕", "土": "노란색·중앙·흙", "金": "흰색·서쪽·쇠", "水": "검은색·북쪽·물" };
+const SAJU_TERM_NAMES = ["소한","입춘","경칩","청명","입하","망종","소서","입추","백로","한로","입동","대설"];
+const SAJU_TERM_BRANCH = [1,2,3,4,5,6,7,8,9,10,11,0];
+const SAJU_HOUR_LABELS = [
+  "자시(子時) 23:30~01:29", "축시(丑時) 01:30~03:29", "인시(寅時) 03:30~05:29", "묘시(卯時) 05:30~07:29",
+  "진시(辰時) 07:30~09:29", "사시(巳時) 09:30~11:29", "오시(午時) 11:30~13:29", "미시(未時) 13:30~15:29",
+  "신시(申時) 15:30~17:29", "유시(酉時) 17:30~19:29", "술시(戌時) 19:30~21:29", "해시(亥時) 21:30~23:29"
+];
+const SAJU_LUNAR_BASE_UTC = Date.UTC(1900, 0, 31); // 음력 1900-01-01 = 양력 1900-01-31
+const SAJU_DAY_MS = 86400000;
+
+// 절기 시각(초, 그 해 1월 1일 00:00 KST 기준) — 연도별 12절: 소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설
+function sajuTermMinutes(year) {
+  const out = [];
+  const base = (year - SAJU_YEAR_MIN) * 60;
+  for (let k = 0; k < 12; k++) out.push(parseInt(SAJU_TERMS_B36.substr(base + k * 5, 5), 36));
+  return out;
+}
+function sajuFmtTerm(year, secOfYear) {
+  const dt = new Date(Date.UTC(year, 0, 1) + secOfYear * 1000);
+  const hh = String(dt.getUTCHours()).padStart(2, "0"), mm = String(dt.getUTCMinutes()).padStart(2, "0");
+  return `${dt.getUTCMonth() + 1}월 ${dt.getUTCDate()}일 ${hh}:${mm}`;
+}
+function sajuFmtClock(minOfYear) {
+  const m = ((minOfYear % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+// 그레고리력 날짜 → 율리우스일(정수)
+function sajuJdn(y, m, d) {
+  const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+
+// ---------- 음양력 변환 (KASI 음양력 데이터 1900~2050) ----------
+function sajuLunarRaw(y) { return SAJU_LUNAR_DATA[y - SAJU_YEAR_MIN] >>> 0; }
+function sajuLunarYearDays(y) { return (sajuLunarRaw(y) >>> 17) & 0x1FF; }
+function sajuLunarLeapMonth(y) { return (sajuLunarRaw(y) >>> 12) & 0xF; }
+function sajuLunarLeapDays(y) { return ((sajuLunarRaw(y) >>> 16) & 1) ? 30 : 29; }
+function sajuLunarMonthDays(y, m) { return ((sajuLunarRaw(y) >>> (12 - m)) & 1) ? 30 : 29; }
+
+function sajuLunarToSolar(y, m, d, isLeap) {
+  if (!(y >= SAJU_YEAR_MIN && y <= SAJU_YEAR_MAX)) return { error: "음력은 1900~2050년 범위만 변환할 수 있습니다." };
+  if (isLeap && sajuLunarLeapMonth(y) !== m) return { error: `${y}년 음력에는 윤${m}월이 없습니다.` };
+  const last = isLeap ? sajuLunarLeapDays(y) : sajuLunarMonthDays(y, m);
+  if (!(d >= 1 && d <= last)) return { error: `음력 ${y}년 ${isLeap ? "윤" : ""}${m}월은 ${last}일까지입니다.` };
+  let off = 0;
+  for (let yy = SAJU_YEAR_MIN; yy < y; yy++) off += sajuLunarYearDays(yy);
+  for (let mm = 1; mm < m; mm++) off += sajuLunarMonthDays(y, mm);
+  const lm = sajuLunarLeapMonth(y);
+  if (lm > 0 && lm < m) off += sajuLunarLeapDays(y);
+  if (isLeap) off += sajuLunarMonthDays(y, m);
+  off += d - 1;
+  const dt = new Date(SAJU_LUNAR_BASE_UTC + off * SAJU_DAY_MS);
+  const sy = dt.getUTCFullYear(), sm = dt.getUTCMonth() + 1, sd = dt.getUTCDate();
+  if (sy > SAJU_YEAR_MAX || (sy === SAJU_YEAR_MAX && (sm > 12 || (sm === 12 && sd > 31)))) {
+    return { error: "변환한 양력 날짜가 지원 범위(2050년 12월 31일)를 넘습니다." };
+  }
+  return { y: sy, m: sm, d: sd };
+}
+
+function sajuSolarToLunar(y, m, d) {
+  let off = Math.round((Date.UTC(y, m - 1, d) - SAJU_LUNAR_BASE_UTC) / SAJU_DAY_MS);
+  if (off < 0) return null;
+  let ly = SAJU_YEAR_MIN;
+  while (ly <= SAJU_YEAR_MAX && off >= sajuLunarYearDays(ly)) { off -= sajuLunarYearDays(ly); ly++; }
+  if (ly > SAJU_YEAR_MAX) return null;
+  const lm = sajuLunarLeapMonth(ly);
+  for (let mm = 1; mm <= 12; mm++) {
+    const dd = sajuLunarMonthDays(ly, mm);
+    if (off < dd) return { y: ly, m: mm, d: off + 1, leap: false };
+    off -= dd;
+    if (lm === mm) {
+      const ld = sajuLunarLeapDays(ly);
+      if (off < ld) return { y: ly, m: mm, d: off + 1, leap: true };
+      off -= ld;
+    }
+  }
+  return null;
+}
+
+// ---------- 사주 4주 계산 ----------
+function calcSaju(sy, sm, sd, hourIdx) {
+  const hb = (hourIdx === null || hourIdx === undefined || hourIdx === "") ? null : Number(hourIdx);
+  const dayStartMs = Date.UTC(sy, sm - 1, sd);
+  const dayOfYear = Math.round((dayStartMs - Date.UTC(sy, 0, 1)) / SAJU_DAY_MS);
+  const midMin = hb === null ? 720 : (hb === 0 ? 45 : hb * 120 + 30); // 시진 한가운데 시각(분)
+  const t = dayOfYear * 86400 + midMin * 60; // 그 해 1월 1일 00:00 KST부터 흐른 초
+  const T = sajuTermMinutes(sy);
+  let mStartIdx = -1;
+  for (let k = 11; k >= 0; k--) { if (t >= T[k]) { mStartIdx = k; break; } }
+  const mb = mStartIdx >= 0 ? SAJU_TERM_BRANCH[mStartIdx] : 0; // 소한 이전이면 자월(子月)
+
+  // 연주 (입춘 기준)
+  const yp = t >= T[1] ? sy : sy - 1;
+  const yStem = (((yp - 4) % 10) + 10) % 10;
+  const yBranch = (((yp - 4) % 12) + 12) % 12;
+  // 월주 (절기 기준 · 오호둔법 五虎遁法)
+  const mStem = ((yStem % 5) * 2 + 2 + ((mb - 2 + 12) % 12)) % 10;
+  // 일주 (JDN 기준 · 甲子日 = index 0)
+  const di = (((sajuJdn(sy, sm, sd) + 49) % 60) + 60) % 60;
+  const dStem = di % 10, dBranch = di % 12;
+
+  const pillars = [
+    { label: "연주", hanja: "年柱", stem: SAJU_STEMS[yStem], branch: SAJU_BRANCHES[yBranch], stemEl: SAJU_STEM_EL[yStem], branchEl: SAJU_BRANCH_EL[yBranch] },
+    { label: "월주", hanja: "月柱", stem: SAJU_STEMS[mStem], branch: SAJU_BRANCHES[mb], stemEl: SAJU_STEM_EL[mStem], branchEl: SAJU_BRANCH_EL[mb] },
+    { label: "일주", hanja: "日柱", stem: SAJU_STEMS[dStem], branch: SAJU_BRANCHES[dBranch], stemEl: SAJU_STEM_EL[dStem], branchEl: SAJU_BRANCH_EL[dBranch] }
+  ];
+  if (hb !== null) {
+    const hStem = ((dStem % 5) * 2 + hb) % 10; // 오서둔법 五鼠遁法
+    pillars.push({ label: "시주", hanja: "時柱", stem: SAJU_STEMS[hStem], branch: SAJU_BRANCHES[hb], stemEl: SAJU_STEM_EL[hStem], branchEl: SAJU_BRANCH_EL[hb] });
+  }
+
+  const counts = { "木": 0, "火": 0, "土": 0, "金": 0, "水": 0 };
+  pillars.forEach(p => { counts[p.stemEl]++; counts[p.branchEl]++; });
+
+  // 절기 경계 안내
+  let boundaryNote = "";
+  const dayMinStart = dayOfYear * 86400, dayMinEnd = dayMinStart + 86400;
+  const hitsToday = [];
+  for (let k = 0; k < 12; k++) if (T[k] >= dayMinStart && T[k] < dayMinEnd) hitsToday.push(k);
+  if (hb !== null) {
+    const ws = (hb === 0 ? 0 : hb * 120 - 30) * 60; // 시진 시작(자정 기준 초)
+    const we = ws + 119 * 60 + 59;
+    for (let k = 0; k < 12; k++) {
+      const tm = T[k] - dayMinStart;
+      if (tm >= ws && tm <= we) {
+        boundaryNote = `${SAJU_TERM_NAMES[k]} 절기 시각(${sy}년 ${sajuFmtTerm(sy, T[k])} KST)이 선택하신 ${SAJU_HOUR_LABELS[hb].split(" ")[0]} 구간 안에 있습니다. 출생 시각이 절기보다 앞이면 이전 달, 뒤이면 다음 달로 월주가 달라집니다.`;
+      }
+    }
+  } else if (hitsToday.length) {
+    const k = hitsToday[0];
+    boundaryNote = `태어나신 날(${sm}월 ${sd}일)은 ${SAJU_TERM_NAMES[k]} 절기일입니다. 출생 시각을 모르면 월주가 달라질 수 있어 정오(12:00) 기준으로 계산했으니, 시각을 아시면 시진을 선택해 주세요.`;
+  }
+
+  const termStart = mStartIdx >= 0 ? { k: mStartIdx, name: SAJU_TERM_NAMES[mStartIdx], txt: `${sy}년 ${sajuFmtTerm(sy, T[mStartIdx])}` } : null;
+  let termNext = null;
+  if (mStartIdx >= 0 && mStartIdx < 11) termNext = { name: SAJU_TERM_NAMES[mStartIdx + 1], txt: `${sy}년 ${sajuFmtTerm(sy, T[mStartIdx + 1])}` };
+  else if (mStartIdx === 11 && sy + 1 <= SAJU_YEAR_MAX) {
+    const Tn = sajuTermMinutes(sy + 1);
+    termNext = { name: SAJU_TERM_NAMES[0], txt: `${sy + 1}년 ${sajuFmtTerm(sy + 1, Tn[0])}` };
+  }
+
+  return { solar: { y: sy, m: sm, d: sd }, hourIdx: hb, pillars, counts, total: pillars.length * 2, boundaryNote, termStart, termNext };
+}
+
+function sajuStrengthLabel(n) { return n === 0 ? "없음" : n === 1 ? "약함" : n === 2 ? "보통" : "강함"; }
+function sajuStrengthClass(n) { return n >= 3 ? "is-strong" : n <= 1 ? "is-weak" : "is-mid"; }
+
+// ---------- 오행 보완 풀이 문장 ----------
+const SAJU_EL_KO2ZH = { "목": "木", "화": "火", "토": "土", "금": "金", "수": "水" };
+function sajuJosaEl(el, withBatchim, noBatchim) { return (el === "木" || el === "金") ? withBatchim : noBatchim; }
+function sajuJoinJosa(list, withBatchim, noBatchim) {
+  return list.join("·") + sajuJosaEl(list[list.length - 1], withBatchim, noBatchim);
+}
+function sajuComplementNotes(sj, nameInfo, hanjaInfo) {
+  const notes = [];
+  const c = sj.counts, total = sj.total;
+  const dist = SAJU_EL_ORDER.map(e => `${e} ${c[e]}`).join(" · ");
+  const strong = SAJU_EL_ORDER.filter(e => c[e] >= 3);
+  const zero = SAJU_EL_ORDER.filter(e => c[e] === 0);
+  const low = SAJU_EL_ORDER.filter(e => c[e] === 1);
+  let t = `사주 ${total}자의 오행 분포는 ${dist}입니다.`;
+  if (strong.length && zero.length) t += ` ${sajuJoinJosa(strong, "이", "가")} 강한 반면 ${sajuJoinJosa(zero, "은", "는")} 사주에 드러나지 않아 보완이 필요합니다.`;
+  else if (strong.length && low.length) t += ` ${sajuJoinJosa(strong, "이", "가")} 강하고 ${sajuJoinJosa(low, "은", "는")} 약한 편입니다.`;
+  else if (strong.length) t += ` ${sajuJoinJosa(strong, "이", "가")} 강한 편입니다.`;
+  else if (zero.length) t += ` ${sajuJoinJosa(zero, "이", "가")} 사주에 없어 보완이 필요합니다.`;
+  else t += " 다섯 오행이 비교적 고르게 갖추어져 있습니다.";
+  notes.push(t);
+
+  const clsOf = e => (c[e] >= 3 ? "strong" : c[e] <= 1 ? "weak" : "mid");
+  const elsZh = (nameInfo.els || []).map(e => SAJU_EL_KO2ZH[e] || e);
+  const chars = nameInfo.chars || [];
+  const uniq = [...new Set(elsZh.filter(Boolean))];
+  const pronTxt = chars.map((ch, i) => `${ch}(${elsZh[i]})`).join("·");
+  const pWeak = uniq.filter(e => clsOf(e) === "weak");
+  const pStrong = uniq.filter(e => clsOf(e) === "strong");
+  const pSent = [];
+  if (pWeak.length) pSent.push(`${sajuJoinJosa(pWeak, "은", "는")} 부족한 오행을 보탭니다`);
+  if (pStrong.length) pSent.push(`${sajuJoinJosa(pStrong, "은", "는")} 이미 강한 오행에 힘을 더합니다`);
+  if (!pSent.length) pSent.push("어느 한쪽으로 치우치지 않고 사주와 고르게 어울립니다");
+  notes.push(`이름의 발음오행은 ${pronTxt}입니다. ${pSent.join(". ")}.`);
+
+  const hanjaEls = hanjaInfo.filter(h => h.hanja && h.elem);
+  if (hanjaEls.length) {
+    const ht = hanjaEls.map(h => `${h.hanja}(${h.elem})`).join("·");
+    const hWeak = [...new Set(hanjaEls.map(h => h.elem).filter(e => clsOf(e) === "weak"))];
+    const hStrong = [...new Set(hanjaEls.map(h => h.elem).filter(e => clsOf(e) === "strong"))];
+    const hSent = [];
+    if (hWeak.length) hSent.push(`${sajuJoinJosa(hWeak, "은", "는")} 부족한 오행을 보완합니다`);
+    if (hStrong.length) hSent.push(`${sajuJoinJosa(hStrong, "은", "는")} 이미 강한 오행에 더해집니다`);
+    if (!hSent.length) hSent.push("사주와 무난하게 어울립니다");
+    const skipped = hanjaInfo.filter(h => h.hanja && !h.elem).length;
+    notes.push(`한자의 자원오행(통용 분류)은 ${ht}입니다. ${hSent.join(". ")}.${skipped ? ` 자원오행 사전에 없는 ${skipped}자는 발음오행으로만 살폈습니다.` : ""}`);
+  } else if (hanjaInfo.some(h => h.hanja)) {
+    notes.push("입력하신 한자는 자원오행 사전에 없어 발음오행으로만 보완 여부를 살폈습니다.");
+  }
+
+  const lackAll = SAJU_EL_ORDER.filter(e => c[e] <= 1);
+  const helped = [...new Set([...pWeak, ...hanjaEls.map(h => h.elem).filter(e => clsOf(e) === "weak")])];
+  if (lackAll.length) {
+    const lackTxt = lackAll.map(e => `${e}(${SAJU_EL_TIPS[e]})`).join(", ");
+    notes.push(`전통적으로 부족한 오행은 ${lackTxt} 같은 색·방위·생활 요소로 은은하게 채워 보기도 합니다. ${helped.length ? `이 이름은 ${sajuJoinJosa(helped, "으로", "로")} 그 부족함을 보태는 쪽에 서 있습니다. ` : ""}가볍게 참고 삼아 즐겨 보세요.`);
+  } else {
+    notes.push("사주 오행이 고르게 갖추어져 있어, 이름의 오행은 타고난 기질을 드러내는 쪽으로 작용합니다.");
+  }
+  if (sj.boundaryNote) notes.push("⚠ " + sj.boundaryNote);
+  return notes;
+}
+
+// ---------- 사주 화면 렌더 ----------
+function renderSajuSection(sj, nameInfo, hanjaInfo) {
+  sj.notes = sajuComplementNotes(sj, nameInfo, hanjaInfo);
+  const meta = document.getElementById("sajuMeta");
+  const solarTxt = `양력 ${sj.solar.y}년 ${sj.solar.m}월 ${sj.solar.d}일`;
+  const lunarTxt = sj.lunar ? `음력 ${sj.lunar.y}년 ${sj.lunar.leap ? "윤" : ""}${sj.lunar.m}월 ${sj.lunar.d}일` : "";
+  const hourTxt = sj.hourIdx === null ? "출생시간 모름 · 연·월·일 3주 6자" : SAJU_HOUR_LABELS[sj.hourIdx];
+  meta.textContent = `${solarTxt}${lunarTxt ? ` (${lunarTxt})` : ""} · ${hourTxt}`;
+  const termEl = document.getElementById("sajuTerm");
+  if (termEl) {
+    termEl.textContent = sj.termStart
+      ? `월주 기준 절기 — ${sj.termStart.name}(${sj.termStart.txt} KST) 이후${sj.termNext ? ` ~ ${sj.termNext.name}(${sj.termNext.txt}) 전` : ""} · 연주 기준 절기 — 입춘`
+      : "";
+  }
+  const pw = document.getElementById("sajuPillars");
+  pw.innerHTML = "";
+  sj.pillars.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "pillar";
+    d.innerHTML = `<div class="p-name">${esc(p.label)} ${esc(p.hanja)}</div>`
+      + `<div class="p-gan ${SAJU_EL_CLASS[p.stemEl]}">${esc(p.stem)}</div>`
+      + `<div class="p-zhi ${SAJU_EL_CLASS[p.branchEl]}">${esc(p.branch)}</div>`
+      + `<div class="p-el">${esc(p.stemEl)} · ${esc(p.branchEl)}</div>`;
+    pw.appendChild(d);
+  });
+  if (sj.pillars.length < 4) {
+    const d = document.createElement("div");
+    d.className = "pillar is-unknown";
+    d.innerHTML = `<div class="p-name">시주 時柱</div><div>모름</div>`;
+    pw.appendChild(d);
+  }
+  const ew = document.getElementById("sajuEls");
+  const maxCount = Math.max(3, ...SAJU_EL_ORDER.map(e => sj.counts[e]));
+  ew.innerHTML = SAJU_EL_ORDER.map(e => {
+    const n = sj.counts[e];
+    const pct = Math.max(n > 0 ? 8 : 0, Math.round(n / maxCount * 100));
+    const tag = n === 0 ? "없음·부족" : n === 1 ? "약함" : n === 2 ? "보통" : "강함";
+    return `<div class="el-row ${sajuStrengthClass(n)}"><span class="el-name ${SAJU_EL_CLASS[e]}">${e}</span>`
+      + `<span class="el-bar ${SAJU_EL_CLASS[e]}"><i style="width:${pct}%"></i></span>`
+      + `<span class="el-count">${n}</span><span class="el-tag">${tag}</span></div>`;
+  }).join("");
+  const ul = document.getElementById("sajuNotes");
+  ul.innerHTML = "";
+  sj.notes.forEach(n => {
+    const li = document.createElement("li");
+    li.textContent = n;
+    if (n.startsWith("⚠")) li.style.background = "var(--mid-bg)";
+    ul.appendChild(li);
+  });
+}
+
+// ---------- 사주 선택 입력 폼 ----------
+function initSajuForm() {
+  const ySel = document.getElementById("sajuYear");
+  const mSel = document.getElementById("sajuMonth");
+  const dSel = document.getElementById("sajuDay");
+  if (!ySel || !mSel || !dSel) return;
+  const oy = document.createElement("option"); oy.value = ""; oy.textContent = "년도"; ySel.appendChild(oy);
+  for (let y = SAJU_YEAR_MIN; y <= SAJU_YEAR_MAX; y++) { const o = document.createElement("option"); o.value = String(y); o.textContent = y + "년"; ySel.appendChild(o); }
+  const om = document.createElement("option"); om.value = ""; om.textContent = "월"; mSel.appendChild(om);
+  for (let m = 1; m <= 12; m++) { const o = document.createElement("option"); o.value = String(m); o.textContent = m + "월"; mSel.appendChild(o); }
+  rebuildSajuDays();
+  document.getElementById("sajuOn").addEventListener("change", () => { syncSajuForm(); onSajuChanged(); });
+  ["calType", "sajuYear", "sajuMonth", "sajuLeap"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", () => { rebuildSajuDays(); onSajuChanged(); });
+  });
+  ["sajuDay", "sajuHour"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", onSajuChanged);
+  });
+}
+
+function syncSajuForm() {
+  const on = document.getElementById("sajuOn").checked;
+  document.getElementById("sajuFields").classList.toggle("hidden", !on);
+  if (on) {
+    rebuildSajuDays();
+  } else {
+    const box = document.getElementById("sajuSection");
+    if (box) box.classList.add("hidden");
+    const empty = document.getElementById("sajuEmptyHint");
+    if (empty && lastResult) empty.classList.remove("hidden");
+    const errEl = document.getElementById("sajuErr");
+    if (errEl) errEl.textContent = "";
+  }
+}
+
+function rebuildSajuDays() {
+  const cal = document.getElementById("calType").value;
+  const y = parseInt(document.getElementById("sajuYear").value, 10);
+  const m = parseInt(document.getElementById("sajuMonth").value, 10);
+  const dSel = document.getElementById("sajuDay");
+  const leapWrap = document.getElementById("sajuLeapWrap");
+  const leapBox = document.getElementById("sajuLeap");
+  let last = 31, leapPossible = false;
+  if (y && m) {
+    if (cal === "lunar") {
+      leapPossible = sajuLunarLeapMonth(y) === m;
+      if (!leapPossible && leapBox.checked) leapBox.checked = false;
+      last = (leapBox.checked && leapPossible) ? sajuLunarLeapDays(y) : sajuLunarMonthDays(y, m);
+    } else {
+      last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    }
+  }
+  if (leapWrap) leapWrap.classList.toggle("hidden", !(cal === "lunar" && y && m && leapPossible));
+  if (!leapPossible && leapBox.checked) leapBox.checked = false;
+  const cur = parseInt(dSel.value, 10) || 0;
+  dSel.innerHTML = "";
+  const od = document.createElement("option"); od.value = ""; od.textContent = "일"; dSel.appendChild(od);
+  for (let d = 1; d <= last; d++) { const o = document.createElement("option"); o.value = String(d); o.textContent = d + "일"; dSel.appendChild(o); }
+  if (cur && cur <= last) dSel.value = String(cur);
+}
+
+function onSajuChanged() {
+  if (lastResult) runAnalysis(false);
+}
+
+function readSajuForm() {
+  const onEl = document.getElementById("sajuOn");
+  if (!onEl || !onEl.checked) return null;
+  return {
+    cal: document.getElementById("calType").value,
+    y: document.getElementById("sajuYear").value,
+    m: document.getElementById("sajuMonth").value,
+    d: document.getElementById("sajuDay").value,
+    leap: document.getElementById("sajuLeap").checked,
+    hour: document.getElementById("sajuHour").value
+  };
+}
+
+function applySajuForm(st) {
+  const onEl = document.getElementById("sajuOn");
+  if (!onEl) return;
+  onEl.checked = !!st;
+  document.getElementById("sajuFields").classList.toggle("hidden", !st);
+  if (!st) return;
+  document.getElementById("calType").value = st.cal || "solar";
+  document.getElementById("sajuYear").value = st.y || "";
+  document.getElementById("sajuMonth").value = st.m || "";
+  rebuildSajuDays();
+  document.getElementById("sajuLeap").checked = !!st.leap;
+  rebuildSajuDays();
+  document.getElementById("sajuDay").value = st.d || "";
+  document.getElementById("sajuHour").value = st.hour || "";
+}
+
+function resetSajuForm() {
+  const onEl = document.getElementById("sajuOn");
+  if (!onEl) return;
+  onEl.checked = false;
+  document.getElementById("sajuFields").classList.add("hidden");
+  document.getElementById("calType").value = "solar";
+  document.getElementById("sajuYear").value = "";
+  document.getElementById("sajuMonth").value = "";
+  rebuildSajuDays();
+  document.getElementById("sajuLeap").checked = false;
+  document.getElementById("sajuHour").value = "";
+  const errEl = document.getElementById("sajuErr");
+  if (errEl) errEl.textContent = "";
+  const box = document.getElementById("sajuSection");
+  if (box) box.classList.add("hidden");
+  const empty = document.getElementById("sajuEmptyHint");
+  if (empty) empty.classList.add("hidden");
+}
+
+function collectSaju(nameInfo, hanjaInfo) {
+  const box = document.getElementById("sajuSection");
+  const empty = document.getElementById("sajuEmptyHint");
+  const errEl = document.getElementById("sajuErr");
+  if (errEl) errEl.textContent = "";
+  if (!box || !empty) return null;
+  const on = document.getElementById("sajuOn").checked;
+  if (!on) { box.classList.add("hidden"); empty.classList.remove("hidden"); return null; }
+  const cal = document.getElementById("calType").value;
+  const y = parseInt(document.getElementById("sajuYear").value, 10);
+  const m = parseInt(document.getElementById("sajuMonth").value, 10);
+  const d = parseInt(document.getElementById("sajuDay").value, 10);
+  if (!y || !m || !d) {
+    box.classList.add("hidden"); empty.classList.remove("hidden");
+    if (errEl) errEl.textContent = "생년월일의 년·월·일을 모두 골라 주세요.";
+    return null;
+  }
+  const leap = document.getElementById("sajuLeap").checked;
+  let solar, lunar = null;
+  if (cal === "lunar") {
+    const cv = sajuLunarToSolar(y, m, d, leap);
+    if (cv.error) {
+      box.classList.add("hidden"); empty.classList.remove("hidden");
+      if (errEl) errEl.textContent = cv.error;
+      return null;
+    }
+    solar = cv;
+    lunar = { y: y, m: m, d: d, leap: leap };
+  } else {
+    if (y < SAJU_YEAR_MIN || y > SAJU_YEAR_MAX) {
+      box.classList.add("hidden"); empty.classList.remove("hidden");
+      if (errEl) errEl.textContent = "양력은 1900~2050년 범위만 계산할 수 있습니다.";
+      return null;
+    }
+    solar = { y: y, m: m, d: d };
+    lunar = sajuSolarToLunar(y, m, d);
+  }
+  const hv = document.getElementById("sajuHour").value;
+  const sj = calcSaju(solar.y, solar.m, solar.d, hv === "" ? null : parseInt(hv, 10));
+  sj.lunar = lunar;
+  sj.cal = cal;
+  renderSajuSection(sj, nameInfo, hanjaInfo);
+  box.classList.remove("hidden");
+  empty.classList.add("hidden");
+  return sj;
+}
+
+// ---------- 한자별 글자 풀이 · 81수리 상세 풀이 ----------
+function renderHanjaSection(hanjaInfo) {
+  const sec = document.getElementById("hanjaSection");
+  const ul = document.getElementById("hanjaList");
+  if (!sec || !ul) return;
+  ul.innerHTML = "";
+  if (!hanjaInfo || !hanjaInfo.length) { sec.classList.add("hidden"); return; }
+  hanjaInfo.forEach(h => {
+    const li = document.createElement("li");
+    li.className = "hanja-item" + (h.hanja ? "" : " no-hanja");
+    if (h.hanja) {
+      li.innerHTML = `<span class="hj-stroke">(${h.strokes})획</span><span class="hj-char">${esc(h.hanja)}</span>`
+        + `<span class="hj-body"><b>${esc(h.hun || "훈음 미수록")}</b>${h.sym ? ` · ${esc(h.sym)}` : ""}`
+        + (h.elem ? `<span class="hj-el">자원오행 ${esc(h.elem)}</span>` : "") + `</span>`;
+    } else {
+      li.innerHTML = `<span class="hj-stroke">(${h.strokes})획</span><span class="hj-char">${esc(h.char)}</span>`
+        + `<span class="hj-body">직접 입력 한자 (원획 ${h.strokes}획)</span>`;
+    }
+    ul.appendChild(li);
+  });
+  sec.classList.remove("hidden");
+}
+
+function renderSuriDetail(fourData) {
+  const box = document.getElementById("suriDetail");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!fourData || !fourData.length) return;
+  fourData.forEach(g => {
+    const res = g.res;
+    const item = document.createElement("div");
+    item.className = "sd-item";
+    item.innerHTML = `<div class="sd-top"><span class="sd-num">${res.num}수</span><span class="sd-geok">${esc(g.label)}</span>`
+      + `<span class="suri-grade ${res.key}">${esc(res.label)}</span></div>`
+      + `<div class="suri-desc">${esc(res.desc)}</div>`
+      + `<p class="sd-text">${esc(SURI_DETAIL[res.num] || "")}</p>`;
+    box.appendChild(item);
   });
 }
 
@@ -1321,6 +2108,25 @@ function runAnalysis(doSave = true) {
     suriSection.classList.add("hidden");
   }
 
+  // 2-2) 한자별 글자 풀이
+  const hanjaInfo = [];
+  if (hasSuri) {
+    chars.forEach((c, i) => {
+      const h = strokeHanja[i] || null;
+      hanjaInfo.push({
+        char: c, hanja: h, strokes: strokeVals[i],
+        hun: h ? (HANJA_HUN[h] || "") : "",
+        sym: h ? (HANJA_SYM[h] || (HANJA_HUN[h] ? `‘${HANJA_HUN[h]}’의 뜻을 담은 글자` : "")) : "",
+        elem: h ? (HANJA_ELEM[h] || "") : ""
+      });
+    });
+  }
+  renderHanjaSection(hanjaInfo);
+  renderSuriDetail(hasSuri ? fourData : []);
+
+  // 2-3) 사주 간지·오행 보완 (선택 입력)
+  const saju = collectSaju({ chars, els }, hanjaInfo);
+
   // 3) 종합 직설 판정
   let level = "good";
   let badge = "좋음 · 유지 권장";
@@ -1371,7 +2177,7 @@ function runAnalysis(doSave = true) {
   document.getElementById("resultSection").classList.remove("hidden");
 
   lastResult = {
-    name, chars, els, rels, notes, hasSuri,
+    name, chars, els, rels, notes, hasSuri, hanjaInfo, saju,
     hanja: hasSuri ? chars.map((c, i) => strokeHanja[i] || null) : chars.map(() => null),
     hanjaText: hasSuri ? chars.map((c, i) => strokeHanja[i] || "").join("") : "",
     strokeVals: hasSuri ? strokeVals.slice() : [],
@@ -1380,7 +2186,7 @@ function runAnalysis(doSave = true) {
     issued: formatDate(new Date())
   };
   renderPrint();
-  if (doSave) saveHistory({ name, level, badge, strokes: hasSuri ? strokeVals : [], hanjaFull: hasSuri ? hanjaFullInput.value.trim() : "" });
+  if (doSave) saveHistory({ name, level, badge, strokes: hasSuri ? strokeVals : [], hanjaFull: hasSuri ? hanjaFullInput.value.trim() : "", saju: readSajuForm() });
 }
 
 // ---------- 흐름 한 줄 요약 ----------
@@ -1412,21 +2218,64 @@ function renderPrint() {
     }
     return h;
   }).join("");
+
+  const hanjaHtml = (r.hasSuri && r.hanjaInfo && r.hanjaInfo.length) ? `
+      <section class="ps-block">
+        <h3>2. 한자별 글자 풀이 (원획 기준)</h3>
+        <ul class="ps-hanja-list">
+          ${r.hanjaInfo.map(h => h.hanja
+            ? `<li><b>(${h.strokes})획 ${esc(h.hanja)}</b> — ${esc(h.hun || "훈음 미수록")}${h.sym ? ` · ${esc(h.sym)}` : ""}${h.elem ? ` <span class="ps-el-tag">[자원오행 ${esc(h.elem)}]</span>` : ""}</li>`
+            : `<li><b>(${h.strokes})획 ${esc(h.char)}</b> — 직접 입력 한자 (원획 ${h.strokes}획)</li>`).join("")}
+        </ul>
+      </section>` : `
+      <section class="ps-block">
+        <h3>2. 한자별 글자 풀이</h3>
+        <p class="ps-line">한자 이름과 원획(획수)을 넣으면 글자별 훈음과 상징을 함께 풀어 드립니다.</p>
+      </section>`;
+
   const suriHtml = r.hasSuri ? `
       <section class="ps-block">
-        <h3>2. 전통 81수리 4격 (한자 원획 기준) · 음양</h3>
+        <h3>3. 전통 81수리 4격 (한자 원획 기준) · 음양</h3>
         <div class="ps-suri-grid">
           ${r.four.map(g => `<div class="ps-suri ${g.res.key}"><span class="lbl">${esc(g.label)}</span><b class="num">${g.res.num}수</b><span class="gr">${esc(g.res.label)}</span><span class="desc">${esc(g.res.desc)}</span></div>`).join("")}
         </div>
         <div class="ps-yy"><b>음양</b>${r.yy ? r.yy.par.map((p, i) => `${esc(r.chars[i])}(${r.strokeVals[i]}) ${p}`).join(" · ") + " — " + esc(r.yy.text) : "-"}</div>
+        <div class="ps-geok-def">
+          ${GEOK_DEFS.map(([k, v]) => `<div><b>${esc(k)}</b> ${esc(v)}</div>`).join("")}
+        </div>
+        <div class="ps-suri-detail">
+          ${r.four.map(g => `<div class="ps-sd"><span class="sd-h">${g.res.num}수 ${esc(g.label)} · ${esc(g.res.label)} — ${esc(g.res.desc)}</span>${esc(SURI_DETAIL[g.res.num] || "")}</div>`).join("")}
+        </div>
       </section>` : `
       <section class="ps-block">
-        <h3>2. 전통 81수리 4격 · 음양</h3>
+        <h3>3. 전통 81수리 4격 · 음양</h3>
         <p class="ps-line">한자 이름과 원획(획수)을 넣으면 81수리 4격과 음양을 함께 진단합니다.</p>
       </section>`;
+
+  let sajuHtml = "";
+  if (r.saju) {
+    const sj = r.saju;
+    const solarTxt = `양력 ${sj.solar.y}.${sj.solar.m}.${sj.solar.d}`;
+    const lunarTxt = sj.lunar ? ` · 음력 ${sj.lunar.y}.${sj.lunar.leap ? "윤" : ""}${sj.lunar.m}.${sj.lunar.d}` : "";
+    const hourTxt = sj.hourIdx === null ? "출생시간 모름 (연·월·일 3주 6자)" : SAJU_HOUR_LABELS[sj.hourIdx];
+    sajuHtml = `
+      <section class="ps-block">
+        <h3>4. 사주 간지(四柱干支) · 오행 분포와 보완</h3>
+        <p class="ps-line"><b>생년월일시</b> ${esc(solarTxt + lunarTxt)} · ${esc(hourTxt)}</p>
+        <div class="ps-pillars">
+          ${sj.pillars.map(p => `<div class="ps-pillar"><span class="pn">${esc(p.label)} ${esc(p.hanja)}</span><span class="pchar" style="color:${SAJU_EL_HEX[p.stemEl]}">${esc(p.stem)}</span><span class="pchar" style="color:${SAJU_EL_HEX[p.branchEl]}">${esc(p.branch)}</span><span class="pel">${esc(p.stemEl)} · ${esc(p.branchEl)}</span></div>`).join("")}
+          ${sj.pillars.length < 4 ? `<div class="ps-pillar"><span class="pn">시주 時柱</span><span class="pel" style="padding:12px 0 10px;">모름</span></div>` : ""}
+        </div>
+        <div class="ps-el-dist">
+          ${SAJU_EL_ORDER.map(e => `<div class="ps-el-cell"><b style="color:${SAJU_EL_HEX[e]}">${e}</b>${sj.counts[e]}개 · ${esc(sajuStrengthLabel(sj.counts[e]))}</div>`).join("")}
+        </div>
+        ${(sj.notes || []).map(n => `<p class="ps-saju-note">· ${esc(n)}</p>`).join("")}
+      </section>`;
+  }
+
   el.innerHTML = `<div class="ps">
       <header class="ps-head">
-        <div class="ps-label">전통 성명학 · 이름 풀이</div>
+        <div class="ps-label">전통 성명학 · 사주 간지 · 81수리 상세 풀이</div>
         <h1>태준선생 성명학</h1>
         <h2>감명서(鑑名書)</h2>
         <div class="ps-meta">
@@ -1443,13 +2292,15 @@ function renderPrint() {
         <div class="ps-flow">${flowHtml}</div>
         <p class="ps-line">${r.notes.map(esc).join(" ")}</p>
       </section>
+      ${hanjaHtml}
       ${suriHtml}
+      ${sajuHtml}
       <section class="ps-block ps-verdict">
-        <h3>3. 종합 총평 <span class="ps-badge ${r.level}">${esc(r.badge)}</span></h3>
+        <h3>5. 종합 총평 <span class="ps-badge ${r.level}">${esc(r.badge)}</span></h3>
         <p class="ps-summary">${esc(r.summary)}</p>
         ${r.showRename ? `<p class="ps-rename">개명 검토 안내 — ${esc(r.renameMsg)}</p>` : ""}
       </section>
-      <div class="ps-disclaimer">안내: 발음오행·81수리 4격·음양은 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택입니다.</div>
+      <div class="ps-disclaimer">안내: 발음오행·81수리 4격·사주 간지는 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택입니다. 생년월일시는 이 기기 브라우저 안에서만 계산되었습니다.</div>
       <footer class="ps-sign">
         <div class="ps-sign-left">
           <span class="ps-issued">태준선생 성명학 · 발행일 ${esc(today)}</span>
@@ -1469,6 +2320,7 @@ function buildMailText(r) {
   const lines = ["안녕하세요. ‘태준선생 성명학’으로 풀어본 성명 감명서입니다.", ""];
   lines.push(`■ 이름: ${r.name}${r.hanjaText ? ` (${r.hanjaText})` : ""}`);
   if (r.hasSuri) lines.push(`■ 원획: ${r.strokeVals.join(" · ")}획`);
+  if (r.saju) lines.push(`■ 사주: ${r.saju.pillars.map(p => p.stem + p.branch).join(" ")}${r.saju.pillars.length < 4 ? " (시주 모름)" : ""} · 오행 ${SAJU_EL_ORDER.map(e => `${e} ${r.saju.counts[e]}`).join(" · ")}`);
   lines.push(`■ 종합: ${r.badge}`);
   lines.push(`■ 총평: ${r.summary}`);
   lines.push("");
@@ -1476,14 +2328,32 @@ function buildMailText(r) {
   lines.push(flowOneLine(r));
   r.notes.forEach(n => lines.push(`· ${n}`));
   lines.push("");
+  if (r.hasSuri && r.hanjaInfo && r.hanjaInfo.length) {
+    lines.push("[한자별 글자 풀이]");
+    r.hanjaInfo.forEach(h => {
+      if (h.hanja) lines.push(`· (${h.strokes})획 ${h.hanja} — ${h.hun || "훈음 미수록"}${h.sym ? ` · ${h.sym}` : ""}`);
+      else lines.push(`· (${h.strokes})획 — 직접 입력 한자 (원획 ${h.strokes}획)`);
+    });
+    lines.push("");
+  }
   if (r.hasSuri) {
     lines.push("[81수리 4격]");
-    r.four.forEach(g => lines.push(`· ${g.label}: ${g.res.num}수 ${g.res.label} — ${g.res.desc}`));
+    r.four.forEach(g => {
+      lines.push(`· ${g.label}: ${g.res.num}수 ${g.res.label} — ${g.res.desc}`);
+      if (SURI_DETAIL[g.res.num]) lines.push(`  ${SURI_DETAIL[g.res.num]}`);
+    });
     lines.push(`[음양] ${r.yy.par.join(" · ")} — ${r.yy.text}`);
     lines.push("");
   }
+  if (r.saju) {
+    lines.push("[사주 간지 · 오행 보완]");
+    lines.push(`· 사주: ${r.saju.pillars.map(p => p.stem + p.branch).join(" ")}${r.saju.pillars.length < 4 ? " (시주 모름 · 3주 6자)" : ""}`);
+    lines.push(`· 오행: ${SAJU_EL_ORDER.map(e => `${e} ${r.saju.counts[e]}`).join(" · ")}`);
+    r.saju.notes.forEach(n => lines.push(`· ${n}`));
+    lines.push("");
+  }
   if (r.showRename) { lines.push("[개명 검토 안내]"); lines.push(r.renameMsg); lines.push(""); }
-  lines.push("※ 발음오행·81수리 4격은 전통 성명학 관례를 바탕으로 한 참고 자료입니다.");
+  lines.push("※ 발음오행·81수리 4격·사주 간지는 전통 성명학 관례를 바탕으로 한 참고 자료입니다.");
   lines.push("▶ 무료 성명학 앱: https://pkh70837083.github.io/naming/");
   return lines.join("\n");
 }
@@ -1497,6 +2367,9 @@ function buildShortText(r) {
     lines.push(`4격: ${r.four.map(g => `${g.label.split(" ")[0]} ${g.res.num}${g.res.key === "g" ? "吉" : g.res.key === "m" ? "平" : "凶"}`).join(" · ")}`);
     lines.push(`음양: ${r.yy.par.join("·")} (${r.yy.short})`);
   }
+  if (r.saju) {
+    lines.push(`사주: ${r.saju.pillars.map(p => p.stem + p.branch).join(" ")}${r.saju.pillars.length < 4 ? " (시주 모름)" : ""} · 오행 ${SAJU_EL_ORDER.map(e => e + r.saju.counts[e]).join(" ")}`);
+  }
   lines.push("");
   lines.push(`총평: ${r.summary}`);
   lines.push("");
@@ -1504,6 +2377,7 @@ function buildShortText(r) {
   lines.push("(전통 성명학 참고용 · 로그인 없음 · 개인정보 전송 없음)");
   return lines.join("\n");
 }
+
 async function copyText(text) {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1556,6 +2430,7 @@ document.getElementById("clearBtn").addEventListener("click", () => {
   nameInput.value = "";
   hanjaFullInput.value = "";
   buildStrokeFields();
+  resetSajuForm();
   errMsg.textContent = "";
   document.getElementById("resultSection").classList.add("hidden");
   lastResult = null;
@@ -1568,6 +2443,7 @@ document.getElementById("analyzeBtn").addEventListener("click", () => runAnalysi
 nameInput.addEventListener("keydown", e => { if (e.key === "Enter") runAnalysis(true); });
 document.querySelectorAll(".js-seal").forEach(el => { el.innerHTML = SEAL_SVG; });
 buildStrokeFields();
+initSajuForm();
 renderHistory();
 window.addEventListener("beforeprint", renderPrint);
 </script>
