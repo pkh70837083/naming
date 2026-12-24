@@ -454,11 +454,24 @@ input:focus {
   .audiobook-cta .ab-play { width: 36px; height: 36px; font-size: 0.8rem; }
 }
 
+/* ---------- 한자 콤보 (글자별 원획 사전 드롭다운) ---------- */
+.combo-wrap { margin-bottom: 12px; }
+.combo-head { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
+.combo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .combo-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.combo-item { display: grid; gap: 5px; min-width: 0; }
+.combo-label { display: flex; align-items: baseline; gap: 5px; font-size: 14px; font-weight: 800; color: var(--text); }
+.combo-label .combo-sub { font-size: 11px; font-weight: 600; color: var(--faint); }
+.combo-select { width: 100%; min-height: 46px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--fill); color: var(--text); font: inherit; font-size: 15px; }
+.combo-select:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+.combo-custom { width: 100%; min-height: 44px; text-align: center; }
+
 /* ---------- 상단 무료 웹앱 상호 링크 ---------- */
 .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 2px 4px; font-size: 12px; color: var(--quiet); }
 .topbar .tb-label { font-weight: 700; color: var(--gold); letter-spacing: .04em; }
-.topbar a { color: var(--quiet); text-decoration: none; padding: 6px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); min-height: 32px; display: inline-flex; align-items: center; }
+.topbar a { color: var(--quiet); text-decoration: none; padding: 6px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); min-height: 32px; display: inline-flex; align-items: center; max-width: 100%; }
 .topbar a:hover { color: var(--text); border-color: var(--gold); }
+.topbar .tb-current { font-weight: 800; color: var(--on-key); background: var(--key); border: 1px solid var(--key); padding: 6px 10px; border-radius: 999px; min-height: 32px; display: inline-flex; align-items: center; max-width: 100%; }
 
 /* ---------- 머리 인장 ---------- */
 .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -515,7 +528,7 @@ input:focus {
   .yt-sub { background: var(--card); border-color: var(--line); }
 }
 .yt-sub .yt-lead { margin: 0; font-size: 14px; line-height: 1.7; color: var(--quiet); max-width: 32em; }
-.yt-sub .yt-lead b { color: var(--text); font-weight: 800; }
+.yt-sub .yt-lead b, .yt-sub .yt-lead strong { color: var(--text); font-weight: 800; }
 .yt-sub .yt-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 18px; border-radius: 14px;
@@ -619,11 +632,12 @@ input:focus {
 <div class="wrap">
   <nav class="topbar" aria-label="함께 보면 좋은 무료 웹앱">
     <span class="tb-label">무료 웹앱</span>
+    <span class="tb-current" aria-current="page">✍️ 태준선생 성명학</span>
     <a href="https://pkh70837083.github.io/baby-naming/" target="_blank" rel="noopener">👶 태준선생 작명 재능기부</a>
-    <a href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener">🔮 2027 신년운세</a>
-    <a href="https://pkh70837083.github.io/gift/" target="_blank" rel="noopener">🎁 연말연시 선물함</a>
-    <a href="https://pkh70837083.github.io/fuel/" target="_blank" rel="noopener">⛽ 4km 최저가 주유·충전</a>
-    <a href="https://pkh70837083.github.io/food/" target="_blank" rel="noopener">🍽️ 주변 맛집</a>
+    <a href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener">🔮 태준선생 2027 신년운세</a>
+    <a href="https://pkh70837083.github.io/fuel/" target="_blank" rel="noopener">⛽ 태준선생 4km 최저가 주유·충전</a>
+    <a href="https://pkh70837083.github.io/food/" target="_blank" rel="noopener">🍽️ 태준선생 주변 맛집</a>
+    <a href="https://pkh70837083.github.io/gift/" target="_blank" rel="noopener">🎁 태준선생 연말연시 선물함</a>
   </nav>
 
   <header class="header">
@@ -649,12 +663,16 @@ input:focus {
     </div>
 
     <div id="strokeArea" style="margin-top: 12px;">
+      <div id="hanjaComboWrap" class="combo-wrap hidden">
+        <p class="combo-head">🈶 글자별 한자 고르기 — 원획 사전의 한자를 누르면 바로 넣고, 81수리 4격·음양·발음오행까지 자동 계산합니다</p>
+        <div id="hanjaCombo" class="combo-grid"></div>
+      </div>
       <div class="field" style="margin-bottom: 8px;">
         <label for="hanjaFullInput">한자 이름 (선택 · 넣으면 81수리 4격 자동 계산)</label>
         <input id="hanjaFullInput" type="text" maxlength="4" placeholder="예: 朴兌峻" autocomplete="off">
       </div>
       <div id="strokeInputs" class="stroke-grid"></div>
-      <p class="hint">※ 각 칸에 한자나 원획 숫자를 넣으셔도 됩니다. 모르면 비워 두고 발음오행만 보셔도 됩니다.</p>
+      <p class="hint">※ 위 콤보에서 한자를 고르면 바로 채워집니다. 사전에 없는 한자나 획수는 <b>직접 입력</b>을 골라 쓰거나 각 칸에 넣으셔도 됩니다. 모르면 비워 두고 발음오행만 보셔도 됩니다.</p>
     </div>
 
     <button id="analyzeBtn" class="btn-primary" type="button">성명 풀이 보기</button>
@@ -725,7 +743,7 @@ input:focus {
   </section>
 
   <section class="yt-sub" aria-label="유튜브 태준 선생 구독 안내">
-    <p class="yt-lead">다음엔 또 어떤 무료 앱이 나올까 궁금하시다면 — 유튜브 <b>‘태준 선생’</b>을 구독해 주세요.<br>새로운 무료 도구와 생활에 보탬 되는 지혜를 가장 먼저 만나 보실 수 있게 가까이서 챙겨 드리겠습니다.</p>
+    <p class="yt-lead">다음엔 또 어떤 무료 앱이 나올까 궁금하시다면 —<br>유튜브 <strong>‘태준 선생’</strong>을 구독해 주세요.<br><span style="display:block;height:6px"></span>새로운 무료 도구와 생활에 보탬 되는 지혜를<br>가장 먼저 만나 보실 수 있게 가까이서 챙겨 드리겠습니다.</p>
     <a class="yt-btn" href="https://www.youtube.com/@taejun7499" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 유튜브 ‘태준 선생’ 구독하러 가기 →</a>
   </section>
 
@@ -884,10 +902,18 @@ const HANJA_WONHOEK = {
   "鐘":20,"鍾":17,"主":5,"竹":6,"中":4,"重":9,"知":8,"地":6,"鎭":18,"贊":19,
   "燦":17,"澈":16,"清":12,"初":7,"台":5,"澤":17,"天":4,"必":5,"學":16,"韓":17,
   "恒":10,"香":9,"現":12,"協":8,"炯":9,"衡":16," 호":8,"洪":10,"和":8,"孝":7,
-  "勳":16,"曉":16,"厚":9,"薰":20,"炫":9,"皓":12,"晃":10,"暉":13,"訓":10,"昕":8
+  "勳":16,"曉":16,"厚":9,"薰":20,"炫":9,"皓":12,"晃":10,"暉":13,"訓":10,"昕":8,
+  "博":12,"彬":11
 };
 // 정리: 공백/한글 키 제거
 Object.keys(HANJA_WONHOEK).forEach(k => { if (!/^[\u4e00-\u9fff]$/.test(k)) delete HANJA_WONHOEK[k]; });
+
+// 한자 독음(읽는 소리) 매핑 — 글자별 한자 콤보 후보를 찾는 데 씁니다.
+const HANJA_READING = {"金":"김","李":"이","朴":"박","崔":"최","鄭":"정","姜":"강","趙":"조","尹":"윤","張":"장","林":"임","韓":"한","吳":"오","申":"신","徐":"서","權":"권","黃":"황","安":"안","宋":"송","柳":"유","洪":"홍","全":"전","高":"고","文":"문","楊":"양","孫":"손","裵":"배","曺":"조","白":"백","許":"허","劉":"유","南":"남","沈":"심","盧":"노","丁":"정","郭":"곽","成":"성","車":"차","朱":"주","禹":"우","具":"구","田":"전","閔":"민","嚴":"엄","蔡":"채","元":"원","千":"천","方":"방","孔":"공","康":"강","玄":"현","咸":"함","卞":"변","廉":"염","邊":"변","秋":"추","都":"도","蘇":"소","宣":"선","羅":"라","陳":"진","奇":"기","琴":"금","奉":"봉","史":"사","吉":"길","延":"연","魏":"위","表":"표","明":"명","潘":"반","兌":"태","峻":"준","俊":"준","泰":"태","太":"태","京":"경","浩":"호","鎬":"호","景":"경","慶":"경","敬":"경","光":"광","廣":"광","圭":"규","奎":"규","根":"근","基":"기","達":"달","大":"대","德":"덕","東":"동","茂":"무","美":"미","民":"민","敏":"민","珉":"민","瑞":"서","恩":"은","智":"지","志":"지","宇":"우","賢":"현","炫":"현","昊":"호","溫":"온","彩":"채","英":"영","永":"영","秀":"수","道":"도","河":"하","洙":"수","潤":"윤","海":"해","泳":"영","洋":"양","淵":"연","演":"연","源":"원","漢":"한","澤":"택","濟":"제","江":"강","清":"청","淑":"숙","淳":"순","準":"준","濬":"준","浚":"준","花":"화","芳":"방","芬":"분","榮":"영","華":"화","蓮":"연","蘭":"난","芝":"지","菊":"국","荷":"하","福":"복","祿":"록","祥":"상","祐":"우","禮":"례","祖":"조","神":"신","宗":"종","定":"정","正":"정","政":"정","貞":"정","禎":"정","靜":"정","晶":"정","廷":"정","庭":"정","珍":"진","眞":"진","振":"진","鎮":"진","進":"진","昌":"창","哲":"철","澈":"철","春":"춘","忠":"충","平":"평","亨":"형","憲":"헌","惠":"혜","慧":"혜","好":"호","弘":"홍","煥":"환","輝":"휘","熙":"희","喜":"희","興":"흥","曦":"희","錫":"석","善":"선","世":"세","昭":"소","壽":"수","順":"순","承":"승","時":"시","信":"신","新":"신","先":"선","仙":"선","鮮":"선","旋":"선","選":"선","碩":"석","石":"석","雪":"설","愛":"애","雅":"아","玉":"옥","完":"완","龍":"용","容":"용","月":"월","裕":"유","銀":"은","義":"의","益":"익","仁":"인","日":"일","在":"재","宰":"재","載":"재","周":"주","珠":"주","夏":"하","希":"희","建":"건","健":"건","國":"국","貴":"귀","均":"균","男":"남","年":"년","度":"도","亮":"양","烈":"열","模":"모","範":"범","柄":"병","炳":"병","寶":"보","相":"상","城":"성","盛":"성","聖":"성","星":"성","松":"송","修":"수","勝":"승","植":"식","實":"실","心":"심","妍":"연","藝":"예","伍":"오","鈺":"옥","王":"왕","友":"우","雄":"웅","有":"유","允":"윤","融":"융","殷":"은","音":"음","儀":"의","二":"이","一":"일","子":"자","材":"재","才":"재","財":"재","典":"전","傳":"전","點":"점","精":"정","朝":"조","鐘":"종","鍾":"종","主":"주","竹":"죽","中":"중","重":"중","知":"지","地":"지","鎭":"진","贊":"찬","燦":"찬","初":"초","台":"태","天":"천","必":"필","學":"학","恒":"항","香":"향","現":"현","協":"협","炯":"형","衡":"형","和":"화","孝":"효","勳":"훈","曉":"효","厚":"후","薰":"훈","皓":"호","晃":"황","暉":"휘","訓":"훈","昕":"흔","博":"박","彬":"빈"};
+// 콤보 안에서 자주 쓰는 인명용 한자를 앞쪽에 보여 주기 위한 선호 순서
+const HANJA_PREF = "朴博泰兌太台俊峻準濬浚敏珉民閔彬惠慧善先宣仙鮮秀修洙壽珍眞振鎭進陳賢炫現玄浩昊鎬皓好英永榮泳成星聖盛城正貞定政靜晶廷庭禎精景慶京敬恩銀殷智志知芝宇祐友禹妍延淵蓮演允潤宰在載才材財錫碩石熙喜曦希輝暉煥憲哲澈昌河夏荷龍容相祥雅義儀花華和基奇東美朱周珠主大信新時順淳承勝世瑞仁日光月";
+let comboEls = [];
+let syncingFromFull = false;
 
 function parseStrokeInput(raw) {
   const s = (raw || "").trim();
@@ -910,16 +936,36 @@ const strokeInputs = document.getElementById("strokeInputs");
 const errMsg = document.getElementById("errMsg");
 let showStrokes = true;
 
+// '한자 이름' 칸 → 글자별 칸으로 자리 순서대로 반영 (빈 자리는 · 구분자)
 function syncHanjaFull() {
-  const hs = [...hanjaFullInput.value.trim()].filter(c => /^[\u4e00-\u9fff]$/.test(c));
-  if (!hs.length) return;
+  const raw = [...hanjaFullInput.value.replace(/\s+/g, "")];
+  if (!raw.length) return;
   const ins = strokeInputs.querySelectorAll("input");
-  hs.forEach((ch, i) => {
-    if (ins[i]) {
-      ins[i].value = ch;
-      ins[i].dispatchEvent(new Event("input"));
-    }
-  });
+  if (!ins.length) return;
+  syncingFromFull = true;
+  try {
+    let pos = 0;
+    raw.forEach(t => {
+      if (t === "·" || t === "?" || t === "-") { pos++; return; }
+      if (/^[\u4e00-\u9fff]$/.test(t)) {
+        if (ins[pos]) {
+          ins[pos].value = t;
+          ins[pos].dispatchEvent(new Event("input"));
+        }
+        pos++;
+      }
+    });
+  } finally { syncingFromFull = false; }
+}
+
+// 글자별 칸·콤보에서 고른 한자를 '한자 이름' 칸에 자리 순서대로 다시 적어 줍니다.
+function rebuildHanjaFull() {
+  const ins = [...strokeInputs.querySelectorAll("input")];
+  if (!ins.length) { hanjaFullInput.value = ""; return; }
+  const parts = ins.map(inp => { const p = parseStrokeInput(inp.value); return p.hanja || ""; });
+  if (!parts.some(Boolean)) { hanjaFullInput.value = ""; return; }
+  if (parts.every(Boolean)) { hanjaFullInput.value = parts.join(""); return; }
+  hanjaFullInput.value = parts.map(h => h || "·").join("").replace(/·+$/, "");
 }
 
 function buildStrokeFields() {
@@ -927,8 +973,9 @@ function buildStrokeFields() {
   const chars = [...name].slice(0, 4);
   const prevVals = [...strokeInputs.querySelectorAll("input")].map(x => x.value);
   strokeInputs.innerHTML = "";
+  comboEls = [];
   strokeInputs.className = chars.length === 4 ? "stroke-grid four" : "stroke-grid";
-  if (chars.length < 2) return;
+  if (chars.length < 2) { buildHanjaCombos(); rebuildHanjaFull(); return; }
   chars.forEach((ch, idx) => {
     const wrap = document.createElement("div");
     wrap.className = "stroke-item";
@@ -941,6 +988,8 @@ function buildStrokeFields() {
       else if (p.missing) { msg.textContent = `${p.hanja} 미수록·숫자입력`; msg.style.color = "var(--warn)"; }
       else if (p.val) { msg.textContent = `${p.val}획`; msg.style.color = "var(--quiet)"; }
       else { msg.textContent = ""; }
+      setComboFromRaw(idx, inp.value);
+      if (!syncingFromFull) rebuildHanjaFull();
     });
     if (prevVals[idx]) {
       inp.value = prevVals[idx];
@@ -948,6 +997,7 @@ function buildStrokeFields() {
     }
     strokeInputs.appendChild(wrap);
   });
+  buildHanjaCombos();
   syncHanjaFull();
 }
 
@@ -959,6 +1009,139 @@ hanjaFullInput.addEventListener("paste", () => setTimeout(syncHanjaFull, 20));
 nameInput.addEventListener("input", () => {
   buildStrokeFields();
 });
+
+// ---------- 한글 이름 → 글자별 한자 콤보(드롭다운) ----------
+function hanjaPrefRank(h) {
+  const i = HANJA_PREF.indexOf(h);
+  return i < 0 ? 9999 : i;
+}
+function hanjaCandidates(syl) {
+  const out = [];
+  Object.keys(HANJA_WONHOEK).forEach(h => { if (HANJA_READING[h] === syl) out.push(h); });
+  out.sort((a, b) => {
+    const d = hanjaPrefRank(a) - hanjaPrefRank(b);
+    if (d) return d;
+    const st = HANJA_WONHOEK[a] - HANJA_WONHOEK[b];
+    if (st) return st;
+    return a.charCodeAt(0) - b.charCodeAt(0);
+  });
+  return out;
+}
+
+function setComboFromRaw(idx, raw) {
+  const c = comboEls.find(x => x.idx === idx);
+  if (!c) return;
+  const s = (raw == null ? "" : String(raw)).trim();
+  if (!s) { c.sel.value = ""; c.cin.value = ""; c.cin.classList.add("hidden"); return; }
+  const first = [...s][0];
+  const has = [...c.sel.options].some(o => o.value === first);
+  if (has) { c.sel.value = first; c.cin.value = ""; c.cin.classList.add("hidden"); }
+  else { c.sel.value = "__custom__"; c.cin.value = s; c.cin.classList.remove("hidden"); }
+}
+
+let comboTimer = null;
+function autoAnalyzeFromCombo() {
+  const name = nameInput.value.trim().replace(/\s+/g, "");
+  const chars = [...name];
+  if (chars.length < 2 || chars.length > 4 || chars.some(c => !getElement(c))) return;
+  const ins = [...strokeInputs.querySelectorAll("input")];
+  const complete = ins.length === chars.length && ins.every(inp => parseStrokeInput(inp.value).val !== null);
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(() => { runAnalysis(complete); }, 50);
+}
+
+function applyComboValue(idx, val) {
+  const ins = strokeInputs.querySelectorAll("input");
+  if (!ins[idx]) return;
+  ins[idx].value = val;
+  ins[idx].dispatchEvent(new Event("input"));
+  rebuildHanjaFull();
+  autoAnalyzeFromCombo();
+}
+
+function onComboSelect(idx) {
+  const c = comboEls.find(x => x.idx === idx);
+  if (!c) return;
+  const v = c.sel.value;
+  if (v === "__custom__") {
+    c.cin.classList.remove("hidden");
+    c.cin.focus();
+    return;
+  }
+  c.cin.classList.add("hidden");
+  c.cin.value = "";
+  applyComboValue(idx, v);
+}
+
+function onComboCustom(idx) {
+  const c = comboEls.find(x => x.idx === idx);
+  if (!c) return;
+  const ins = strokeInputs.querySelectorAll("input");
+  if (!ins[idx]) return;
+  ins[idx].value = c.cin.value.trim();
+  ins[idx].dispatchEvent(new Event("input"));
+  rebuildHanjaFull();
+  autoAnalyzeFromCombo();
+}
+
+function buildHanjaCombos() {
+  const name = nameInput.value.trim().replace(/\s+/g, "");
+  const chars = [...name].slice(0, 4);
+  const wrap = document.getElementById("hanjaComboWrap");
+  const grid = document.getElementById("hanjaCombo");
+  if (!wrap || !grid) return;
+  grid.innerHTML = "";
+  comboEls = [];
+  if (chars.length < 2) { wrap.classList.add("hidden"); return; }
+  wrap.classList.remove("hidden");
+  grid.className = chars.length === 4 ? "combo-grid four" : "combo-grid";
+  const ins = strokeInputs.querySelectorAll("input");
+  chars.forEach((ch, idx) => {
+    const cands = hanjaCandidates(ch);
+    const item = document.createElement("div");
+    item.className = "combo-item";
+    const sel = document.createElement("select");
+    sel.className = "combo-select";
+    sel.id = "hanjaCombo" + idx;
+    sel.setAttribute("data-cidx", idx);
+    sel.setAttribute("aria-label", `${ch} 글자 한자 고르기`);
+    const o0 = document.createElement("option");
+    o0.value = "";
+    o0.textContent = cands.length ? "한자 선택" : "사전에 없음 · 직접 입력";
+    sel.appendChild(o0);
+    cands.forEach(h => {
+      const o = document.createElement("option");
+      o.value = h;
+      o.textContent = `${h} (${HANJA_WONHOEK[h]}획)`;
+      sel.appendChild(o);
+    });
+    const oc = document.createElement("option");
+    oc.value = "__custom__";
+    oc.textContent = "✏️ 직접 입력";
+    sel.appendChild(oc);
+    const lab = document.createElement("label");
+    lab.className = "combo-label";
+    lab.setAttribute("for", sel.id);
+    lab.innerHTML = `<b>${esc(ch)}</b><span class="combo-sub">${idx === 0 ? "성" : "이름"}</span>`;
+    const cin = document.createElement("input");
+    cin.type = "text";
+    cin.maxLength = 2;
+    cin.className = "combo-custom hidden";
+    cin.placeholder = "한자·획수 숫자";
+    cin.setAttribute("data-custom", idx);
+    cin.setAttribute("aria-label", `${ch} 글자 한자·획수 직접 입력`);
+    cin.setAttribute("autocomplete", "off");
+    item.appendChild(lab);
+    item.appendChild(sel);
+    item.appendChild(cin);
+    grid.appendChild(item);
+    comboEls.push({ idx, sel, cin });
+    setComboFromRaw(idx, ins[idx] ? ins[idx].value : "");
+    sel.addEventListener("change", () => onComboSelect(idx));
+    cin.addEventListener("input", () => onComboCustom(idx));
+    if (!cands.length) { sel.value = "__custom__"; cin.classList.remove("hidden"); }
+  });
+}
 
 function loadHistory() {
   try {
@@ -988,9 +1171,9 @@ function renderHistory() {
     btn.addEventListener("click", () => {
       nameInput.value = item.name;
       hanjaFullInput.value = item.hanjaFull || "";
+      buildStrokeFields();
+      const ins = strokeInputs.querySelectorAll("input");
       if (item.strokes && item.strokes.length) {
-        buildStrokeFields();
-        const ins = strokeInputs.querySelectorAll("input");
         item.strokes.forEach((v, i) => { if (ins[i]) { ins[i].value = v || ""; ins[i].dispatchEvent(new Event("input")); } });
       }
       runAnalysis(false);
