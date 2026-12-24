@@ -2252,30 +2252,11 @@ function renderPrint() {
         <p class="ps-line">한자 이름과 원획(획수)을 넣으면 81수리 4격과 음양을 함께 진단합니다.</p>
       </section>`;
 
-  let sajuHtml = "";
-  if (r.saju) {
-    const sj = r.saju;
-    const solarTxt = `양력 ${sj.solar.y}.${sj.solar.m}.${sj.solar.d}`;
-    const lunarTxt = sj.lunar ? ` · 음력 ${sj.lunar.y}.${sj.lunar.leap ? "윤" : ""}${sj.lunar.m}.${sj.lunar.d}` : "";
-    const hourTxt = sj.hourIdx === null ? "출생시간 모름 (연·월·일 3주 6자)" : SAJU_HOUR_LABELS[sj.hourIdx];
-    sajuHtml = `
-      <section class="ps-block">
-        <h3>4. 사주 간지(四柱干支) · 오행 분포와 보완</h3>
-        <p class="ps-line"><b>생년월일시</b> ${esc(solarTxt + lunarTxt)} · ${esc(hourTxt)}</p>
-        <div class="ps-pillars">
-          ${sj.pillars.map(p => `<div class="ps-pillar"><span class="pn">${esc(p.label)} ${esc(p.hanja)}</span><span class="pchar" style="color:${SAJU_EL_HEX[p.stemEl]}">${esc(p.stem)}</span><span class="pchar" style="color:${SAJU_EL_HEX[p.branchEl]}">${esc(p.branch)}</span><span class="pel">${esc(p.stemEl)} · ${esc(p.branchEl)}</span></div>`).join("")}
-          ${sj.pillars.length < 4 ? `<div class="ps-pillar"><span class="pn">시주 時柱</span><span class="pel" style="padding:12px 0 10px;">모름</span></div>` : ""}
-        </div>
-        <div class="ps-el-dist">
-          ${SAJU_EL_ORDER.map(e => `<div class="ps-el-cell"><b style="color:${SAJU_EL_HEX[e]}">${e}</b>${sj.counts[e]}개 · ${esc(sajuStrengthLabel(sj.counts[e]))}</div>`).join("")}
-        </div>
-        ${(sj.notes || []).map(n => `<p class="ps-saju-note">· ${esc(n)}</p>`).join("")}
-      </section>`;
-  }
-
+  // A4 감명서(인쇄본)에는 4. 사주 간지 섹션을 넣지 않는다 (화면 결과에는 그대로 표시).
+  // 사주 항목이 빠진 만큼 뒤의 종합 총평은 4번으로 번호를 이어 준다.
   el.innerHTML = `<div class="ps">
       <header class="ps-head">
-        <div class="ps-label">전통 성명학 · 사주 간지 · 81수리 상세 풀이</div>
+        <div class="ps-label">전통 성명학 · 81수리 상세 풀이</div>
         <h1>태준선생 성명학</h1>
         <h2>감명서(鑑名書)</h2>
         <div class="ps-meta">
@@ -2294,13 +2275,12 @@ function renderPrint() {
       </section>
       ${hanjaHtml}
       ${suriHtml}
-      ${sajuHtml}
       <section class="ps-block ps-verdict">
-        <h3>5. 종합 총평 <span class="ps-badge ${r.level}">${esc(r.badge)}</span></h3>
+        <h3>4. 종합 총평 <span class="ps-badge ${r.level}">${esc(r.badge)}</span></h3>
         <p class="ps-summary">${esc(r.summary)}</p>
         ${r.showRename ? `<p class="ps-rename">개명 검토 안내 — ${esc(r.renameMsg)}</p>` : ""}
       </section>
-      <div class="ps-disclaimer">안내: 발음오행·81수리 4격·사주 간지는 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택입니다. 생년월일시는 이 기기 브라우저 안에서만 계산되었습니다.</div>
+      <div class="ps-disclaimer">안내: 발음오행·81수리 4격은 한국에서 널리 쓰이는 전통 성명학 관례를 바탕으로 정리한 참고 자료이며, 과학적 인과나 미래·성공·건강을 보장하지 않습니다. 이름을 바꿀지 말지는 오직 본인의 선택입니다.</div>
       <footer class="ps-sign">
         <div class="ps-sign-left">
           <span class="ps-issued">태준선생 성명학 · 발행일 ${esc(today)}</span>
