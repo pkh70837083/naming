@@ -457,14 +457,21 @@ input:focus {
 /* ---------- 한자 콤보 (글자별 원획 사전 드롭다운) ---------- */
 .combo-wrap { margin-bottom: 12px; }
 .combo-head { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
-.combo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 560px) { .combo-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.combo-item { display: grid; gap: 5px; min-width: 0; }
-.combo-label { display: flex; align-items: baseline; gap: 5px; font-size: 14px; font-weight: 800; color: var(--text); }
-.combo-label .combo-sub { font-size: 11px; font-weight: 600; color: var(--faint); }
-.combo-select { width: 100%; min-height: 46px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--fill); color: var(--text); font: inherit; font-size: 15px; }
+.combo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; align-items: start; }
+.combo-grid.names-1 { grid-template-columns: minmax(0, 1fr); }
+.combo-grid.names-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.combo-item { display: flex; flex-direction: column; gap: 5px; min-width: 0; align-items: stretch; }
+.combo-item.is-surname { grid-column: 1 / -1; }
+.combo-label { position: static; display: flex; align-items: baseline; gap: 5px; margin: 0; padding: 0; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--text); }
+.combo-label .combo-sub { font-size: 11px; font-weight: 600; color: var(--faint); line-height: 1.3; }
+.combo-select { display: block; width: 100%; min-height: 44px; margin: 0; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--fill); color: var(--text); font: inherit; font-size: 15px; line-height: 1.3; }
 .combo-select:focus { outline: 2px solid var(--gold); outline-offset: 0; }
-.combo-custom { width: 100%; min-height: 44px; text-align: center; }
+.combo-custom { width: 100%; min-height: 44px; margin: 0; text-align: center; }
+@media (max-width: 480px) {
+  .combo-grid.names-3 { gap: 10px 6px; }
+  .combo-grid.names-3 .combo-select { padding: 8px 2px 8px 5px; font-size: 13px; }
+  .combo-grid.names-3 .combo-custom { padding: 8px 4px; font-size: 13px; }
+}
 
 /* ---------- 상단 무료 웹앱 상호 링크 ---------- */
 .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 2px 4px; font-size: 12px; color: var(--quiet); }
@@ -607,15 +614,16 @@ input:focus {
 .ps-summary { margin: 0; font-size: 11pt; line-height: 1.65; color: #16181D; }
 .ps-rename { margin: 6px 0 0; font-size: 9.5pt; line-height: 1.55; color: #B91C1C; }
 .ps-disclaimer { margin-top: 12px; padding-top: 8px; border-top: 1px dotted #D2C29C; font-size: 8.4pt; line-height: 1.55; color: #5C626D; }
-.ps-sign { break-inside: avoid; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 3px solid #162436; }
-.ps-sign-left { display: grid; gap: 3px; }
+.ps-sign { break-inside: avoid; page-break-inside: avoid; margin-top: 16px; padding-top: 14px; border-top: 3px solid #162436; }
+.ps-sign-left { display: grid; gap: 3px; justify-items: start; }
+.ps-sign-row { display: flex; align-items: center; gap: 12px; }
 .ps-issued { font-size: 9.5pt; color: #5C626D; letter-spacing: .02em; }
 .ps-signature { font-family: Hahmlet, "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", "바탕", serif; font-size: 30pt; font-weight: 800; letter-spacing: .2em; color: #162436; line-height: 1.2; }
 .ps-url { font-size: 9pt; color: #8C929C; }
 .ps-yt { font-size: 9pt; color: #45413A; }
 .ps-yt b { color: #162436; }
 .ps-seal { flex: none; }
-.ps-seal svg { display: block; width: 32mm; height: 32mm; }
+.ps-seal svg { display: block; width: 15mm; height: 15mm; }
 
 @media print {
   @page { size: A4; margin: 12mm 11mm 10mm; }
@@ -735,7 +743,7 @@ input:focus {
     <div class="link-grid">
       <a class="link-card" href="https://pkh70837083.github.io/baby-naming/" target="_blank" rel="noopener"><span class="ic">👶</span><span><b>태준선생 작명 재능기부</b><span>무료 아기 작명 · 위인 이름 추천 · A4 작명서</span></span></a>
       <a class="link-card" href="https://pkh70837083.github.io/fortune/" target="_blank" rel="noopener"><span class="ic">🔮</span><span><b>태준선생 2027 신년운세</b><span>토정비결·타로·기문·별자리</span></span></a>
-      <a class="link-card" href="https://pkh70837083.github.io/gift/" target="_blank" rel="noopener"><span class="ic">🎁</span><span><b>태준선생 연말연시 선물함</b><span>무료 앱 4종과 연말 체크리스트</span></span></a>
+      <a class="link-card" href="https://pkh70837083.github.io/gift/" target="_blank" rel="noopener"><span class="ic">🎁</span><span><b>태준선생 연말연시 선물함</b><span>무료 앱 5종과 연말 체크리스트</span></span></a>
       <a class="link-card" href="https://pkh70837083.github.io/fuel/" target="_blank" rel="noopener"><span class="ic">⛽</span><span><b>4km 최저가 주유·충전</b><span>내 위치 반경 4km 최저가</span></span></a>
       <a class="link-card" href="https://pkh70837083.github.io/food/" target="_blank" rel="noopener"><span class="ic">🍽️</span><span><b>태준선생 주변 맛집</b><span>국내·해외 인기 맛집</span></span></a>
       <a class="link-card" href="https://kmong.com/@태준선생" target="_blank" rel="noopener"><span class="ic">📚</span><span><b>크몽 전자책</b><span>태준선생의 실무·인생 시리즈</span></span></a>
@@ -1094,12 +1102,12 @@ function buildHanjaCombos() {
   comboEls = [];
   if (chars.length < 2) { wrap.classList.add("hidden"); return; }
   wrap.classList.remove("hidden");
-  grid.className = chars.length === 4 ? "combo-grid four" : "combo-grid";
+  grid.className = "combo-grid names-" + (chars.length - 1);
   const ins = strokeInputs.querySelectorAll("input");
   chars.forEach((ch, idx) => {
     const cands = hanjaCandidates(ch);
     const item = document.createElement("div");
-    item.className = "combo-item";
+    item.className = idx === 0 ? "combo-item is-surname" : "combo-item";
     const sel = document.createElement("select");
     sel.className = "combo-select";
     sel.id = "hanjaCombo" + idx;
@@ -1445,11 +1453,13 @@ function renderPrint() {
       <footer class="ps-sign">
         <div class="ps-sign-left">
           <span class="ps-issued">태준선생 성명학 · 발행일 ${esc(today)}</span>
-          <span class="ps-signature">태준선생</span>
+          <div class="ps-sign-row">
+            <span class="ps-signature">태준선생</span>
+            <div class="ps-seal">${SEAL_SVG}</div>
+          </div>
           <span class="ps-url">https://pkh70837083.github.io/naming/</span>
           <span class="ps-yt">다음 무료 앱 소식 — 유튜브 <b>‘태준 선생’</b> 구독 · youtube.com/@taejun7499</span>
         </div>
-        <div class="ps-seal">${SEAL_SVG}</div>
       </footer>
     </div>`;
 }
