@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <title>태준선생 성명학</title>
 <meta name="description" content="한글 이름만 넣으면 발음오행 상생·상극을 무료로 확인하고, 한자 원획을 넣으면 전통 81수리 4격과 음양까지 진단합니다. A4 감명서(鑑名書) PDF 저장·이메일·카톡 공유까지 로그인·앱 설치 없이 무료로.">
 <meta property="og:type" content="website">
@@ -11,6 +13,7 @@
 <meta property="og:url" content="https://pkh70837083.github.io/naming/">
 <style>
 :root {
+  color-scheme: light only;
   --ground: #F5F4F0;
   --card: #FFFFFF;
   --fill: #F0EFEA;
@@ -63,6 +66,7 @@
   }
 }
 * { box-sizing: border-box; }
+html, body { color-scheme: light only; }
 body {
   margin: 0;
   background: var(--ground);
@@ -764,12 +768,40 @@ input:focus {
 .hidden { display: none !important; }
 
 @media print {
-  @page { size: A4; margin: 10mm 11mm 8mm; }
-  html, body { background: #fff !important; background-image: none !important; }
-  body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  @page { size: A4; margin: 10mm 11mm 8mm; background: #ffffff; }
+  html, body {
+    color-scheme: light only !important;
+    forced-color-adjust: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1e1a14 !important;
+  }
+  body * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
   .wrap, .toast { display: none !important; }
-  #printSheet { display: block !important; }
+  #printSheet {
+    display: block !important;
+    color-scheme: light only !important;
+    background: #ffffff !important;
+    color: #1e1a14 !important;
+    --ground: #F5F4F0; --card: #FFFFFF; --fill: #F0EFEA; --line: #E4E2DA;
+    --text: #16181D; --quiet: #5C626D; --faint: #8C929C; --key: #162436;
+    --on-key: #FFFFFF; --gold: #B8872F; --gold-bg: rgb(184 135 47 / .12);
+    --seal: #B83227; --seal-bg: rgb(184 50 39 / .07);
+    --good: #15803D; --good-bg: rgb(21 128 61 / .10); --mid: #B45309; --mid-bg: rgb(180 83 9 / .11);
+    --warn: #B91C1C; --warn-bg: rgb(185 28 28 / .09);
+    --wood: #2D7A4D; --fire: #C2410C; --earth: #A16207; --metal: #475569; --water: #1D4ED8;
+  }
+  #printSheet .ps { background: #ffffff !important; color: #1e1a14 !important; }
+  #printSheet .ps-nameblock, #printSheet .ps-geok-def, #printSheet .ps-pillar { background: #FAF9F5 !important; }
+  #printSheet .ps-flow, #printSheet .ps-yy { background: #F5F4F0 !important; }
+  #printSheet .ps-suri, #printSheet .ps-arrow { background: #FFFFFF !important; }
+  #printSheet .ps-verdict, #printSheet .ps-sign { background: #FFFFFF !important; }
   .ps-block, .ps-sign, .ps-nameblock { break-inside: avoid; page-break-inside: avoid; }
 }
 </style>
